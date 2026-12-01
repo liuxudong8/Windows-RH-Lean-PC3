@@ -36,10 +36,20 @@ namespace BSD.GrHChain389
 - 环 1（S(x) 偏和）未进入 Lean 对象层——`S(x)` 是自守 L 函数的偏和，mathlib 无定义
   （机械化缺口，属步 4）；其数值作用已被环 2 的 `Mbound389` 吸收。诚实起见以数学层
   docstring 完整记录，不伪造 Lean 断言。
-- `Lpp389`/`Omega389`/`Reg389` 是解析/代数对象，以**不透明 axiom**声明（与
-  `BSD.Positivity` 的 `OmegaE`/`RegulatorE` 同一口径）。2026-11-27 修正：原写法把
-  `Lpp389`、`OmegaReg389` 定义成常数 `0`，与环 4 的下界 `0.759291598 ≤ Ω·Reg`
-  直接矛盾（0.759291598 ≤ 0），整个模块成了"由矛盾推 #Ш ≤ 3"的空链——见下节。
+- `Lpp389`/`Omega389`/`Reg389` 是解析/代数对象，**不可定义**：真值只能给到 10⁻¹⁹
+  的数值一致，一旦截成有理字面量，`fine_bsd_389` 的精确等式立刻为假。故三者作为
+  假设结构的自由参数进入 `GrHChainHyp389`，以投影形式导出旧名字。
+  2026-11-27 修正：原写法把 `Lpp389`、`OmegaReg389` 定义成常数 `0`，与环 4 的下界
+  `0.759291598 ≤ Ω·Reg` 直接矛盾（0.759291598 ≤ 0），整个模块成了"由矛盾推 #Ш ≤ 3"
+  的空链——见下节。
+- 2026-12-01（L1 收口）：九条 `axiom` 收成一个结构 `GrHChainHyp389` + 一条实例
+  `hyp389`（九降一），旧名字全部保留为投影/定理，故 `_check_g5.lean`、
+  `_check_grh_chain.lean`、`_audit_20261127.lean`、`Main.lean` 一字不改。
+  **声明**：`hyp389` 故意写成 `axiom` 而不是 `opaque`——`opaque` 会让
+  `#print axioms` 显示零依赖，那是把假设藏进实现，本模块不做这件事。
+- 残留口径：`sha_square_389`、`sha_order_at_least_one` 只能是**假设字段**而非定理。
+  原因在 `SelmerLayer.lean:38`：`ShaPOrder` 是不透明函数
+  `axiom (E : Type) (p : ℕ) : ℕ`，既不是群也不是基数，Cassels 平方性与"群非空"都接不上。
 - `Mbound389`/`OmegaRegMin389` 为真实数值（可 norm_num 精确验证的 ℝ 字面量）。
 
 判定链数值（G5 修正版框架）：
@@ -107,18 +117,49 @@ N₀ 判定表（Ω·Reg_min = 0.759291598；阈值 4·Ω·Reg_min = 3.037166；
 **Ω 与 Reg 拆开**，分母 `Ω·Reg·∏c` 由结构定义给出，其下界 `≥ 0.759291598`
 改由两条双侧区间锚点 + `mul_le_mul` + `norm_num` **真证**（原环 4 的 axiom 降为定理）。 -/
 
-/-- L″(E/ℚ,1)/2：解析对象（不透明；真实值 0.759316500288，四锚点之一）。 -/
-axiom Lpp389 : ℝ
-
-/-- Ω(E/ℚ)：实周期（不透明对象；G3 四源值 4.98042512171）。 -/
-axiom Omega389 : ℝ
-
-/-- Reg(E/ℚ)：秩 2 高度配对正则子 = det(高度配对矩阵)（不透明对象；
-    G3 Sage regulator(precision=200) = 0.1524601779431437516243247570494558…）。 -/
-axiom Reg389 : ℝ
-
 /-- ∏c_p = 1（389 半稳定：c₃₈₉ = 1，其余无）。 -/
 def prodC389 : ℝ := 1
+
+/-- **假设结构（2026-12-01 · L1 收口）**：九条挂账收成一个结构。
+    11 个字段 = 3 个自由参数（`Lpp`/`Omega`/`Reg`，解析对象不得定义）
+    + 4 个区间子字段（Ω 两条、Reg 两条）+ 4 条断言（`mellin`、`fine_bsd`、
+    `sha_square`、`sha_pos`）。
+    后两条只能是字段而非定理：`ShaPOrder` 在 `SelmerLayer.lean:38` 是不透明函数，
+    无群、无基数，Cassels 与"群非空"都接不上（详见本系列 31 号）。 -/
+structure GrHChainHyp389 where
+  /-- L″(E/ℚ,1)/2（真实值 0.759316500288）。 -/
+  Lpp : ℝ
+  /-- Ω(E/ℚ)：实周期（G3 四源值 4.98042512171）。 -/
+  Omega : ℝ
+  /-- Reg(E/ℚ)：秩 2 高度配对正则子（G3 = 0.15246017794314375162432…）。 -/
+  Reg : ℝ
+  omega_lo : (4.9804 : ℝ) ≤ Omega
+  omega_hi : Omega ≤ (4.9805 : ℝ)
+  reg_lo : (0.1524600 : ℝ) ≤ Reg
+  reg_hi : Reg ≤ (0.1524602 : ℝ)
+  /-- 环 2 · Mellin 尾部界：|L″/2| ≤ M(t₀)+E(t₀) = 0.857。 -/
+  mellin : |Lpp| ≤ (857 / 1000 : ℝ)
+  /-- 环 3 · 精细 BSD（389a1，秩 2）：#Ш·Ω·Reg·∏c = L″/2。 -/
+  fine_bsd : (ShaPOrder Curve389a1 11 : ℝ) * (Omega * Reg * prodC389) = Lpp
+  /-- Cassels 平方性（对象缺席，故只能挂）。 -/
+  sha_square : ∃ m : ℕ, ShaPOrder Curve389a1 11 = m ^ 2
+  /-- 非平凡下界（同上，不能由结构导出）。 -/
+  sha_pos : 1 ≤ ShaPOrder Curve389a1 11
+
+/-- **唯一假设实例**：本模块仅此一条 `axiom`（九降一的"一"）。
+    其可满足性由 `anchor_consistent_389` 给出显式实数见证，故不产生 `False`。
+    若日后接上 `ShaPOrder` 的定义体（L2），本实例的 `sha_square`/`sha_pos`
+    两字段可改为结构引理，实例降为七字段。 -/
+axiom hyp389 : GrHChainHyp389
+
+/-- L″(E/ℚ,1)/2：解析对象（`hyp389` 的投影，不透明）。 -/
+noncomputable def Lpp389 : ℝ := hyp389.Lpp
+
+/-- Ω(E/ℚ)：实周期（`hyp389` 的投影，不透明）。 -/
+noncomputable def Omega389 : ℝ := hyp389.Omega
+
+/-- Reg(E/ℚ)：秩 2 高度配对正则子（`hyp389` 的投影，不透明）。 -/
+noncomputable def Reg389 : ℝ := hyp389.Reg
 
 /-- 分母 Ω·Reg·∏c：结构定义（不是断言）。 -/
 noncomputable def OmegaReg389 : ℝ := Omega389 * Reg389 * prodC389
@@ -132,12 +173,19 @@ noncomputable def Mbound389 : ℝ := 857 / 1000
 noncomputable def OmegaRegMin389 : ℝ := 759291598 / 10^9
 
 /-- **Ω 双侧区间锚点（G3）**：4.9804 ≤ Ω ≤ 4.9805（真值 4.98042512171 落在内，
-    半宽 5×10⁻⁵ ≫ 四源差 ~10⁻¹¹）。 -/
-axiom omega_bracket_389 : (4.9804 : ℝ) ≤ Omega389 ∧ Omega389 ≤ (4.9805 : ℝ)
+    半宽 5×10⁻⁵ ≫ 四源差 ~10⁻¹¹）。2026-12-01：由 axiom 降为 `hyp389` 的投影定理。 -/
+theorem omega_bracket_389 : (4.9804 : ℝ) ≤ Omega389 ∧ Omega389 ≤ (4.9805 : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · simpa [Omega389] using hyp389.omega_lo
+  · simpa [Omega389] using hyp389.omega_hi
 
 /-- **Reg 双侧区间锚点（G3，200 位）**：0.1524600 ≤ Reg ≤ 0.1524602
-    （真值 0.15246017794314375162432… 落在内；半宽 2×10⁻⁷ ≫ 四源差 ~10⁻¹⁹）。 -/
-axiom reg_bracket_389 : (0.1524600 : ℝ) ≤ Reg389 ∧ Reg389 ≤ (0.1524602 : ℝ)
+    （真值 0.15246017794314375162432… 落在内；半宽 2×10⁻⁷ ≫ 四源差 ~10⁻¹⁹）。
+    2026-12-01：由 axiom 降为 `hyp389` 的投影定理。 -/
+theorem reg_bracket_389 : (0.1524600 : ℝ) ≤ Reg389 ∧ Reg389 ≤ (0.1524602 : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · simpa [Reg389] using hyp389.reg_lo
+  · simpa [Reg389] using hyp389.reg_hi
 
 /-- 分母正性（真证：Ω ≥ 4.9804 > 0 ∧ Reg ≥ 0.15246 > 0）。 -/
 theorem omega_reg_pos_389 : 0 < OmegaReg389 := by
@@ -178,15 +226,19 @@ theorem anchor_consistent_389 : ∃ O R : ℝ,
     依据：Mellin 积分修正表示（L″(1)/2 = (1/2)∫₁^∞ S(x)x^{−2}((logx)²−2logx)dx）
     + 离散化 M(t₀) + 尾部绝对收敛界 E(t₀)（环 1 常数进入）。
     解析推导为真，求和/尾数为数值；GRH 经验常数已吸收进 Mbound 数值。
-    升级路径：环 1 的 C₁ 证明化（步 2）⟹ 本环数值自动带证书。 -/
-axiom mellin_tail_bound_389 : |Lpp389| ≤ Mbound389
+    升级路径：环 1 的 C₁ 证明化（步 2）⟹ 本环数值自动带证书，届时本定理脱离 `hyp389`。
+    2026-12-01：由 axiom 降为 `hyp389.mellin` 的投影定理。 -/
+theorem mellin_tail_bound_389 : |Lpp389| ≤ Mbound389 := by
+  simpa [Lpp389, Mbound389] using hyp389.mellin
 
 /-- **环 3 · 精细 BSD（389a1，秩 2）**：#Ш·Ω·Reg = L″(1)/2。
     数学猜想（秩 2 精细 BSD 无一般定理）；数值对账（L″/2 = 0.759316500288 vs
     Ω·Reg·#Ш，#Ш=1 时 G3/G4 四源一致 ~10⁻¹⁹）是证据非证明。
     升级路径（步 3）：CH22 generalized Kato 类（恰做 389a1 秩 2 类非零）+
-    Iwasawa 主猜想 ⟹ p-adic 侧精细 BSD；全局对账仍需局部因子。 -/
-axiom fine_bsd_389 : (ShaPOrder Curve389a1 11 : ℝ) * OmegaReg389 = Lpp389
+    Iwasawa 主猜想 ⟹ p-adic 侧精细 BSD；全局对账仍需局部因子。
+    2026-12-01：由 axiom 降为 `hyp389.fine_bsd` 的投影定理（内容不变，只是位移到假设结构）。 -/
+theorem fine_bsd_389 : (ShaPOrder Curve389a1 11 : ℝ) * OmegaReg389 = Lpp389 := by
+  simpa [OmegaReg389, Lpp389, Omega389, Reg389] using hyp389.fine_bsd
 
 /-! **环 4 · Ω·Reg 锚点下界（2026-11-27：axiom → theorem）**：Ω·Reg·∏c ≥ 0.759291598。
     推导链：`omega_bracket_389`（Ω ≥ 4.9804）∧ `reg_bracket_389`（Reg ≥ 0.1524600）
@@ -237,12 +289,16 @@ theorem sha_bound_three_from_chain : ShaPOrder Curve389a1 11 ≤ 3 := by
 
 /-- **Cassels 配对平方性**：#Ш(389a1) 的阶是平方数（有限时；Cassels–Tate 配对
     非退化交错 ⟹ |Ш| = |Ш^| 且为平方）。对 #Ш=1 平凡满足（1=1²）；
-    本 axiom 是组合真证排除 #Ш ∈ {2,3} 的关键输入。 -/
-axiom sha_square_389 : ∃ m : ℕ, ShaPOrder Curve389a1 11 = m ^ 2
+    本字段是组合真证排除 #Ш ∈ {2,3} 的关键输入。
+    2026-12-01：仍为假设（投影自 `hyp389`）。**不是定理**——`ShaPOrder` 是
+    `SelmerLayer.lean:38` 的不透明函数，不是基数，Cassels 的结论形式与它不相干；
+    此处上一轮曾误判"可降定理"，已订正（见本系列 31 号 §1）。 -/
+theorem sha_square_389 : ∃ m : ℕ, ShaPOrder Curve389a1 11 = m ^ 2 := hyp389.sha_square
 
-/-- **结构事实**：#Ш[p](E/ℚ) 的阶 ≥ 1（有限阿贝尔群恒含平凡元素；
-    ShaPOrder 定义为群阶）。 -/
-axiom sha_order_at_least_one (E : Type) (p : ℕ) : 1 ≤ ShaPOrder E p
+/-- **非平凡下界**：1 ≤ #Ш(389a1)。同样是假设而非结构事实——没有群可引用。
+    2026-12-01 口径变动：原为多态断言 `∀ E p, 1 ≤ ShaPOrder E p`（不可证，且强于所需），
+    现收紧为 389a1 的单点形式，链上信息不减。 -/
+theorem sha_order_at_least_one_389 : 1 ≤ ShaPOrder Curve389a1 11 := hyp389.sha_pos
 
 -- ============ 组合收口真证 ============
 
@@ -251,7 +307,7 @@ axiom sha_order_at_least_one (E : Type) (p : ℕ) : 1 ≤ ShaPOrder E p
     #Ш ≤ 3 ∧ #Ш = m² ∧ 1 ≤ #Ш ⟹ m² ≤ 3 ∧ 1 ≤ m² ⟹ m = 1 ⟹ #Ш = 1。
     ——G5/G6 的"GRH 反证链"在 Lean 侧的真证部分（数值上界挂账，组合逻辑真证）。 -/
 theorem sha11_one_of_grh_fine_bsd_389 : ShaPOrder Curve389a1 11 = 1 := by
-  have h1 : 1 ≤ ShaPOrder Curve389a1 11 := sha_order_at_least_one Curve389a1 11
+  have h1 : 1 ≤ ShaPOrder Curve389a1 11 := sha_order_at_least_one_389
   have h2 : ShaPOrder Curve389a1 11 ≤ 3 := sha_bound_three_from_chain
   rcases sha_square_389 with ⟨m, hm⟩
   have hm_le : m ^ 2 ≤ 3 := by

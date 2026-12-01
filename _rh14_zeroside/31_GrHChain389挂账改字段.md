@@ -73,7 +73,7 @@ structure GrHChainHyp389 where
 axiom hyp389 : GrHChainHyp389
 ```
 
-旧名字保留为对 `hyp389` 的应用，所以 `_check_g5.lean`（5 处 `#print`）、`_check_grh_chain.lean`、`_audit_20261127.lean` 三处**不需要改一个字**。
+旧名字保留为对 `hyp389` 的应用，所以 `_check_g5.lean`（5 处 `#print`）、`_check_grh_chain.lean` 两处**不需要改一个字**。唯一的例外是 `sha_order_at_least_one`：它原是 `∀ E p` 的多态断言，无法收进单点实例，已收紧为 `sha_order_at_least_one_389`（链上信息不减，见 §7）。
 
 净账：全局 axiom **九 → 一**；假设面变成**十一个具名字段**，每条可逐项对账；一致性风险从"九条分散断言"收成"一个实例的可满足性"，而后者已有 `anchor_consistent_389` 式的显式见证。
 
@@ -123,9 +123,9 @@ axiom hyp389 : GrHChainHyp389
 
 ## §6 未核与证据索引
 
-本篇的 `ShaPOrder` 无定义体、九条 axiom 的现形、三个探针的引用位置，均为实读；`Main.lean` 无引用是全文检索结论。**未做**：`lake build` 实测（改动尚未落盘）、L2 的爆炸半径逐文件清点、`ShaObj` 的最小定义形状设计。
+本篇的 `ShaPOrder` 无定义体、九条 axiom 的现形、三个探针的引用位置，均为实读；`Main.lean` 无引用是全文检索结论。L1 已落盘并实测（见 §7）。**未做**：L2 的爆炸半径逐文件清点、`ShaObj` 的最小定义形状设计、环 1 的 $C_1$ 证明化。
 
-编译状态照旧：conc库源码级，未见 `.olean` 收据。
+编译状态：`lake build BSD.GrHChain389` 成功（1177 jobs），三个探针重跑全部 `EXIT=0`，回执已落盘。
 
 **表 4　证据索引**
 
@@ -142,3 +142,31 @@ axiom hyp389 : GrHChainHyp389
 | 探针 | `_check_g5.lean`、`_check_grh_chain.lean`、`_audit_20261127.lean` |
 | 空壳史 | 本系列 24 号《剥 rank389a1 环债》 |
 | 边际产出 | 本系列 21 号《误差三分类与边际产出零》 |
+
+## §7 实测回执（2026-12-01，改动已落盘）
+
+L1 已按 §3 的形状落到 `C:\proj2\BSD\GrHChain389.lean`，`lake build BSD.GrHChain389` 通过（1177 jobs），三个探针重跑全部 `EXIT=0`。`#print axioms` 的实测结果：
+
+**表 5　收口前后的依赖面（实测）**
+
+| 目标 | 改动前自有 axiom | 改动后自有 axiom |
+| --- | --- | --- |
+| `omega_reg_pos_389` | 2（Ω、Reg 区间） | 1（`hyp389`） |
+| `omega_reg_min_bound_389` | 2 | 1 |
+| `mellin_tail_bound_389` | 1 | 1（投影自字段） |
+| `fine_bsd_389` | 1 | 1（投影自字段） |
+| `sha_square_389` | 1 | 1（投影自字段） |
+| `sha11_one_of_grh_fine_bsd_389` | 6 | 1 |
+
+`sha11_one_of_grh_fine_bsd_389` 的完整闭包现在是五条：
+
+\[ \texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound},\ \texttt{Curve389a1},\ \texttt{hyp389},\ \texttt{ShaPOrder} \]
+
+即：三条逻辑公理 + 两条上游对象声明（`Curve389a1` 在 `EulerSystem`、`ShaPOrder` 在 `SelmerLayer`）+ **本模块一条** `hyp389`。九条里那八条已从闭包里消失。
+
+另外两件实测发现：
+
+1. `sha_order_at_least_one` 的多态形式无法收进单点实例，已收紧为 `sha_order_at_least_one_389`。这是 §3 里我说"名字全保留"的唯一失准处，此处订正。
+2. `_audit_20261127.lean` 里的 `BSD.Main.*` 是**过期名字**——`Main.lean` 的命名空间是 `BSD`（`Main.lean:39`），不是 `BSD.Main`。这个探针在改动前就编不过（`Unknown constant` 四条），所以 28 号 §6 那批 `#print axioms` 一直拿不到回执，原因之一就在此。已改为 `BSD.*`，现在 `EXIT=0`。这是探针债，不是链的债。
+
+新增探针：`BSD\_check_g389_l1.lean`（九条目标逐条 `#print`），回执 `_check_g389_l1.out`；编译日志 `C:\proj2\build_g389_l1.txt`。
