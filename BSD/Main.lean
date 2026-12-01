@@ -249,7 +249,7 @@ theorem rank_E_Q_ge_one : 1 ≤ mwRank Curve37a1 ℚ := by
 axiom sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2
 
 /-- rank E(ℚ) ≤ 1：**真证**（2-descent 阶上界 + |Sel₂| = 2，纯 `Nat` 算术）。
-    链：`RankTwo389.sel2_rank_bound Curve37a1 ℚ` 给出 `2^rank ≤ #Sel₂`；
+    链：`RankTwo389.sel2_rank_bound Curve37a1` 给出 `2^rank ≤ #Sel₂`；
     `sel2_order_two_37a1` 把 `#Sel₂` 钉成 2 ⟹ `2^rank ≤ 2^1` ⟹ `rank ≤ 1`
     （`Nat.pow_le_pow_iff_right`）。
     2026-11-27：本条由 `axiom` 降为 theorem，闭包不再含 `rank_E_Q_le_one` 本身，
@@ -257,7 +257,7 @@ axiom sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2
     注：`mwRank` 已是 `EulerSystem.Rank` 的定义别名，故 `simpa [mwRank]` 收口。 -/
 theorem rank_E_Q_le_one : mwRank Curve37a1 ℚ ≤ 1 := by
   have hb : 2 ^ EulerSystem.Rank Curve37a1 ℚ ≤ Sha11_389.SelPOrder Curve37a1 2 :=
-    RankTwo389.sel2_rank_bound Curve37a1 ℚ
+    RankTwo389.sel2_rank_bound Curve37a1
   rw [sel2_order_two_37a1] at hb
   have hb2 : 2 ^ EulerSystem.Rank Curve37a1 ℚ ≤ 2 ^ 1 := by simpa using hb
   have hle : EulerSystem.Rank Curve37a1 ℚ ≤ 1 :=

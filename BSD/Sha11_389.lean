@@ -29,7 +29,7 @@ namespace BSD.Sha11_389
 `sha11_order_one_of_sel11` 对 `EulerSystem.rank_389a1`（over K）的依赖。
 下面保留同名 `abbrev` 别名，旧路径 `BSD.Sha11_389.SelDim` 等继续可用。 -/
 
-noncomputable abbrev SelDim (E : Type) : ℕ := BSD.SelmerLayer.SelDim E
+noncomputable abbrev SelDim (E : Type) (p : ℕ) : ℕ := BSD.SelmerLayer.SelDim E p
 
 noncomputable abbrev ShaCorank (E : Type) (p : ℕ) : ℕ := BSD.SelmerLayer.ShaCorank E p
 
@@ -39,21 +39,21 @@ noncomputable abbrev ShaPOrder (E : Type) (p : ℕ) : ℕ := BSD.SelmerLayer.Sha
 
 noncomputable abbrev SelPOrder (E : Type) (p : ℕ) : ℕ := BSD.SelmerLayer.SelPOrder E p
 
-abbrev sel_dim_eq_rank_add_sha_corank (E : Type) (K : Type) (p : ℕ) :
-    SelDim E = Rank E K + ShaCorank E p :=
-  BSD.SelmerLayer.sel_dim_eq_rank_add_sha_corank E K p
+abbrev sel_dim_eq_rank_add_sha_corank (E : Type) (p : ℕ) :
+    SelDim E p = Rank E Rat + ShaCorank E p :=
+  BSD.SelmerLayer.sel_dim_eq_rank_add_sha_corank E p
 
-abbrev sha_p_descent_order (E : Type) (K : Type) (p : ℕ) :
-    ShaPOrder E p = SelPOrder E p / (p ^ Rank E K) :=
-  BSD.SelmerLayer.sha_p_descent_order E K p
+abbrev sha_p_descent_order (E : Type) (p : ℕ) :
+    ShaPOrder E p = SelPOrder E p / (p ^ Rank E Rat) :=
+  BSD.SelmerLayer.sha_p_descent_order E p
 
-abbrev sel_p_order_eq_p_pow_dim (E : Type) (K : Type) (p : ℕ) :
-    ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E :=
-  BSD.SelmerLayer.sel_p_order_eq_p_pow_dim E K p
+abbrev sel_p_order_eq_p_pow_dim (E : Type) (p : ℕ) :
+    ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E p :=
+  BSD.SelmerLayer.sel_p_order_eq_p_pow_dim E p
 
-abbrev sel2_rank_bound (E : Type) (K : Type) :
-    2 ^ Rank E K ≤ SelPOrder E 2 :=
-  BSD.SelmerLayer.sel2_rank_bound E K
+abbrev sel2_rank_bound (E : Type) :
+    2 ^ Rank E Rat ≤ SelPOrder E 2 :=
+  BSD.SelmerLayer.sel2_rank_bound E
 
 -- ============ CH22 条件层（389a1 / p=11 / K=ℚ(√−2)，已核验） ============
 
@@ -278,13 +278,13 @@ axiom kato_nonzero_of_theta_order :
 /-- CH22 Corollary C：Thm-A 假设 ∧ κ_{α,α⁻¹} ≠ 0 ⟹ dim Sel(ℚ,V₁₁E) = 2。 -/
 axiom sel_dim_two_of_kato_nonzero :
     LTwistNonzero389 → LEKChi2Nonzero389 → ResidualIrreducible389 →
-    NSquarefree389 → RamifiedAtQ389 → KatoNonzero389 → SelDim Curve389a1 = 2
+    NSquarefree389 → RamifiedAtQ389 → KatoNonzero389 → SelDim Curve389a1 11 = 2
 
 -- ============ 组合真证 ============
 
 /-- dim Sel(ℚ, V₁₁(389a1)) = 2：由 §5 主定理公式 + Corollary C 组合
     （数值前提 ThetaOrderTwo389 + Thm-A 假设五项全部提供）。 -/
-theorem sel_dim_two_389 : SelDim Curve389a1 = 2 :=
+theorem sel_dim_two_389 : SelDim Curve389a1 11 = 2 :=
   sel_dim_two_of_kato_nonzero l_twist_nonzero_389 l_ek_chi2_nonzero_389
     residual_irreducible_389 n_squarefree_389 ramified_at_q_389
     (kato_nonzero_of_theta_order l_twist_nonzero_389 l_ek_chi2_nonzero_389
@@ -322,7 +322,7 @@ axiom sel2_order_four_389 : SelPOrder Curve389a1 2 = 4
 /-- rank_{ℚ}(389a1) ≤ 2：`2^rank ≤ #Sel₂ = 4 = 2²`，pow 单调双向（**真证**）。 -/
 theorem rank_le_two_389_Q : Rank Curve389a1 Rat ≤ 2 := by
   have hb : 2 ^ Rank Curve389a1 Rat ≤ SelPOrder Curve389a1 2 :=
-    sel2_rank_bound Curve389a1 Rat
+    sel2_rank_bound Curve389a1
   have hb' : 2 ^ Rank Curve389a1 Rat ≤ 2 ^ 2 := by
     rw [sel2_order_four_389] at hb
     simpa using hb
@@ -335,7 +335,7 @@ theorem rank_389a1_Q : Rank Curve389a1 Rat = 2 :=
 
 /-- corank_{ℤ₁₁} Ш[11^∞](389a1) = 0：dim = 2 ∧ rank_{ℚ} = 2 在 descent 序列下的推论（Nat 算术真证）。 -/
 theorem sha_corank_zero_389 : ShaCorank Curve389a1 11 = 0 := by
-  have hd := sel_dim_eq_rank_add_sha_corank Curve389a1 Rat 11
+  have hd := sel_dim_eq_rank_add_sha_corank Curve389a1 11
   have hd' : 2 = 2 + ShaCorank Curve389a1 11 := by
     rw [sel_dim_two_389, rank_389a1_Q] at hd
     exact hd
@@ -396,7 +396,7 @@ G2a 的数值保留作**交叉验证**：两条独立通道同时给 1。 -/
     原先的 `rw … rank_389a1`（`EulerSystem` axiom，over K）已**退出闭包**。 -/
 theorem sha11_order_one_of_sel11 (h : SelPOrder Curve389a1 11 = 11^2) :
     ShaPOrder Curve389a1 11 = 1 := by
-  rw [sha_p_descent_order Curve389a1 Rat 11, h, rank_389a1_Q]
+  rw [sha_p_descent_order Curve389a1 11, h, rank_389a1_Q]
   decide
 
 /-- **#Sel₁₁(389a1) = 11²（真推导，非数据锚点）**：
@@ -405,7 +405,7 @@ theorem sha11_order_one_of_sel11 (h : SelPOrder Curve389a1 11 = 11^2) :
     这正是 g2b_result.md 缺失的 `h`——但**不是** 11-descent 算出来的，
     而是 dim = 2 ∧ corank = 0 的必然推论（见该文件"11-descent 无任何现成工具"）。 -/
 theorem sel11_order_389 : SelPOrder Curve389a1 11 = 11 ^ 2 := by
-  rw [sel_p_order_eq_p_pow_dim Curve389a1 K389a1 11 sha_corank_zero_389,
+  rw [sel_p_order_eq_p_pow_dim Curve389a1 11 sha_corank_zero_389,
       sel_dim_two_389]
 
 /-- **#Ш[11](389a1) = 1（现已为真证）**：G2 收口。
@@ -439,7 +439,7 @@ G4 用纯 Python（标准库 + fractions，无 numpy/sympy）从类空间定义�
 /-- **组合真证**：#Ш[2](389a1) = 1：由 |Sel₂| = 4（G4 数据锚点）+ descent 阶关系 + rank_{ℚ}=2 推出
     （#Ш[2] = #Sel₂ / 2^rank = 4/4 = 1；与 Magma Sha(E)[2] trivial 一致，独立 Lean 链闭合）。 -/
 theorem sha2_order_one_389 : ShaPOrder Curve389a1 2 = 1 := by
-  rw [sha_p_descent_order Curve389a1 Rat 2, sel2_order_four_389, rank_389a1_Q]
+  rw [sha_p_descent_order Curve389a1 2, sel2_order_four_389, rank_389a1_Q]
   decide
 
 -- ============ G3 挂账：Reg 全精度（2026-10-16） ============

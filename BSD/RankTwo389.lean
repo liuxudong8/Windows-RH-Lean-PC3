@@ -39,10 +39,11 @@ torsion reduction 点计数（N₅=9, N₇=13, gcd=1）为 2026-10-16 纯枚举�
 -- ============ 结构 axiom：2-descent 阶上界（2026-11-27 下沉至 SelmerLayer） ============
 
 /-- 2-descent 阶上界（**已下沉** `BSD.SelmerLayer.sel2_rank_bound`）：此处保留同名别名，
-    以维持既有调用路径 `BSD.RankTwo389.sel2_rank_bound`。 -/
-abbrev sel2_rank_bound (E : Type) (K : Type) :
-    2 ^ Rank E K ≤ SelPOrder E 2 :=
-  BSD.SelmerLayer.sel2_rank_bound E K
+    以维持既有调用路径 `BSD.RankTwo389.sel2_rank_bound`。
+    2026-12-01（C 收口）：`SelmerLayer` 已把该 axiom 收紧到 ℚ（去掉 `K`），故别名同步去 `K`。 -/
+abbrev sel2_rank_bound (E : Type) :
+    2 ^ Rank E Rat ≤ SelPOrder E 2 :=
+  BSD.SelmerLayer.sel2_rank_bound E
 
 -- ============ 数据锚点：两独立无限阶点（挂账） ============
 
@@ -76,18 +77,24 @@ theorem rank_ge_two_389 : 2 ≤ Rank Curve389a1 K389a1 :=
 
 -- ============ 组合真证 ============
 
-/-- rank ≤ 2：2^rank ≤ #Sel₂ = 4 = 2² ⟹ rank ≤ 2（真证：pow 单调双向）。 -/
-theorem rank_le_two_389 : Rank Curve389a1 K389a1 ≤ 2 := by
-  have hb : 2 ^ Rank Curve389a1 K389a1 ≤ SelPOrder Curve389a1 2 :=
-    sel2_rank_bound Curve389a1 K389a1
+/-- rank ≤ 2 over K：**2026-12-01 起前提显式**。
+    原先直接吃 `sel2_rank_bound Curve389a1 K389a1`，而那条 `∀E ∀K` 的形式在数学上是
+    假陈述（C 收口已把它收紧为 ℚ 侧）。K 侧上界没有 ℚ 侧工具可推——秩在扩域上会增长，
+    所以"ℚ 侧 ≤ 2"推不出"K 侧 ≤ 2"。此处把该前提摆到明面上：
+    `2^rank(E/K) ≤ #Sel₂(E/ℚ)` 成立时，才有 `rank(E/K) ≤ 2`。 -/
+theorem rank_le_two_389 (h : 2 ^ Rank Curve389a1 K389a1 ≤ SelPOrder Curve389a1 2) :
+    Rank Curve389a1 K389a1 ≤ 2 := by
   have hb' : 2 ^ Rank Curve389a1 K389a1 ≤ 2 ^ 2 := by
-    rw [sel2_order_four_389] at hb
-    simpa using hb
+    rw [sel2_order_four_389] at h
+    simpa using h
   exact (Nat.pow_le_pow_iff_right (a := 2) (by decide)).mp hb'
 
-/-- **rank(389a1) = 2**（组合真证：rank ≤ 2 ∧ rank ≥ 2 ⟹ = 2；
-    `EulerSystem.rank_389a1`（axiom）的证明型替代）。 -/
-theorem rank_two_389 : Rank Curve389a1 K389a1 = 2 :=
-  le_antisymm rank_le_two_389 rank_ge_two_389
+/-- **rank(389a1) = 2 over K**（条件式：K 侧 descent 上界 + rank ≥ 2 ⟹ = 2）。
+    2026-12-01 口径变动：由"无条件真证"降为"前提显式"，原因是它所依赖的
+    `sel2_rank_bound` 在 `∀K` 形式下为假（见 C 收口与本系列 32 号 §4-§5）。
+    K 侧的 `rank = 2` 仍有 `EulerSystem.rank_389a1`（axiom）作锚点，内容不丢。 -/
+theorem rank_two_389 (h : 2 ^ Rank Curve389a1 K389a1 ≤ SelPOrder Curve389a1 2) :
+    Rank Curve389a1 K389a1 = 2 :=
+  le_antisymm (rank_le_two_389 h) rank_ge_two_389
 
 end BSD.RankTwo389

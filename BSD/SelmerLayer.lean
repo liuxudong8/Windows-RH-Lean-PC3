@@ -24,8 +24,11 @@ namespace BSD.SelmerLayer
   所以 `BSD.Sha11_389.SelPOrder` 这类旧路径仍然可用。
 -/
 
-/-- dim_{ℚ_p} Sel(ℚ, V_pE)：p-adic Selmer 群的 ℚ_p-维数。 -/
-axiom SelDim (E : Type) : ℕ
+/-- dim_{ℚ_p} Sel(ℚ, V_pE)：p-adic Selmer 群的 ℚ_p-维数。
+    2026-12-01（C 收口）：补上 `p` 形参。原本不带 `p`，却出现在对所有 `p` 成立的
+    等式 `SelDim E = Rank E K + ShaCorank E p` 里，形式上等价于"corank 与 p 无关"，
+    真实对象上为假（不同 p 的 p-primary corank 本就不同）。 -/
+axiom SelDim (E : Type) (p : ℕ) : ℕ
 
 /-- corank_{ℤ_p} Ш[p^∞](E/ℚ)：Tate–Shafarevich p-primary 部分的 corank。 -/
 axiom ShaCorank (E : Type) (p : ℕ) : ℕ
@@ -41,33 +44,37 @@ axiom ShaPOrder (E : Type) (p : ℕ) : ℕ
 axiom SelPOrder (E : Type) (p : ℕ) : ℕ
 
 /-- descent 序列（ℚ 侧）：0 → E(ℚ)⊗ℚ_p → Sel(ℚ,V_pE) → T_p(Ш)⊗ℚ_p → 0
-    的维数形式。`K` 参数在数学上应取 ℚ（秩按 ℚ 计），保留形参只为兼容既有调用点。 -/
-axiom sel_dim_eq_rank_add_sha_corank (E : Type) (K : Type) (p : ℕ) :
-    SelDim E = Rank E K + ShaCorank E p
+    的维数形式。
+    2026-12-01（C 收口）：**去掉 `K` 形参，秩固定按 ℚ 计**。原式
+    `SelDim E = Rank E K + ShaCorank E p` 对**所有** `K` 成立，形式上等价于
+    "秩不随扩域增长"（`E: y² = x³ − x` 在 ℚ(i) 上秩从 0 升到 2），真实对象上为假。
+    `SelDim` 同时补 `p`，使等式两侧的 p 依赖对上。 -/
+axiom sel_dim_eq_rank_add_sha_corank (E : Type) (p : ℕ) :
+    SelDim E p = Rank E Rat + ShaCorank E p
 
 /-- descent 正合列 0 → E(ℚ)/pE(ℚ) → Sel_p(E) → Ш[p] → 0 的阶形式：
     E[p](ℚ) = 0 时 E(ℚ)/pE(ℚ) ≅ (ℤ/p)^rank，故 #Ш[p] = #Sel_p / p^rank。
-    `K` 参数同上：数学上应取 ℚ。 -/
-axiom sha_p_descent_order (E : Type) (K : Type) (p : ℕ) :
-    ShaPOrder E p = SelPOrder E p / (p ^ Rank E K)
+    2026-12-01（C 收口）：去掉 `K` 形参。理由同上——右侧 `Rank E K` 随 `K` 变，
+    左侧 `ShaPOrder E p` 不变，`∀K` 形式为假。 -/
+axiom sha_p_descent_order (E : Type) (p : ℕ) :
+    ShaPOrder E p = SelPOrder E p / (p ^ Rank E Rat)
 
 /-- Selmer 群阶与维数的桥（结构 axiom，定理级）：Ш 的 p-部分 corank = 0 时，
     #Sel_p = p^{dim Sel(ℚ,V_pE)}。
     依据：E[p](ℚ) = 0 且 corank_{ℤ_p} Ш = 0 时，Sel_p(E) 是 F_p-向量空间、
     且 Sel(V_pE) = Sel_p(E) ⊗ ℚ_p，故 #Sel_p = p^dim（Silverman X §4 /
     Greenberg 控制定理的有限层版本；mathlib 无 Selmer 理论故挂账）。
-    备注：`SelDim` 与 p 无关，故本桥对每个 p 都要单独喂 `ShaCorank E p = 0`；
-    p = 2 处（corank 未证）不会触发，故与 `sel2_order_four_389` 无冲突。 -/
-axiom sel_p_order_eq_p_pow_dim (E : Type) (K : Type) (p : ℕ) :
-    ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E
+    2026-12-01（C 收口）：去掉 `K`（本式两侧本就不含 `K`，原形参是死参数），
+    `SelDim` 补 `p`，使 `p ^ SelDim E p` 的指数有 p 依赖。 -/
+axiom sel_p_order_eq_p_pow_dim (E : Type) (p : ℕ) :
+    ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E p
 
-/-- 2-descent 阶上界：E(ℚ) 无 2-扭 ⟹ 2^rank(E) ≤ #Sel₂(E)。
+/-- 2-descent 阶上界：E(ℚ) 无 2-扭 ⟹ 2^rank(E/ℚ) ≤ #Sel₂(E)。
     数学来源：0 → E(ℚ)/2E(ℚ) → Sel₂(E) → Ш[2] → 0，
     |E(ℚ)/2E(ℚ)| = 2^{rank + dim E(ℚ)[2]}；E(ℚ)[2] = 0 ⟹ 2^rank | #Sel₂。
-    ⚠ 审计注：`K` 形参在数学上必须取 ℚ——秩在扩域上会增长，取 K = 大扩域时
-    `2^rank(E/K)` 可能超过 #Sel₂(E/ℚ)，本式会**假**。所有调用点（37a1、389a1）
-    目前都传 ℚ 或 K389a1（后者 rank 与 ℚ 同值 2，恰好不触发反例）。
-    2026-11-27：本 axiom 从 `RankTwo389` 下沉至此，供 ℚ 侧秩上界使用。 -/
-axiom sel2_rank_bound (E : Type) (K : Type) : 2 ^ Rank E K ≤ SelPOrder E 2
+    2026-12-01（C 收口）：**去掉 `K` 形参，秩固定按 ℚ 计**。原式 `∀E ∀K` 是假陈述
+    （旧 docstring 自认：取 `K` = 大扩域时 `2^rank(E/K)` 可能超过 `#Sel₂(E/ℚ)`）。
+    收紧后该缺口消失；调用点（37a1、389a1）本就传 ℚ，语义不变。 -/
+axiom sel2_rank_bound (E : Type) : 2 ^ Rank E Rat ≤ SelPOrder E 2
 
 end BSD.SelmerLayer

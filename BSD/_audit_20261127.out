@@ -203,7 +203,6 @@
  Classical.choice,
  Quot.sound,
  BSD.EulerSystem.Curve389a1,
- BSD.EulerSystem.K389a1,
  BSD.EulerSystem.Rank,
  BSD.SelmerLayer.SelDim,
  BSD.SelmerLayer.SelPOrder,
@@ -249,3 +248,4 @@
  BSD.EulerSystem.Curve389a1,
  BSD.GrHChain389.hyp389,
  BSD.SelmerLayer.ShaPOrder]
+
