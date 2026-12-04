@@ -68,10 +68,11 @@ if ($LASTEXITCODE -ge 8) { Write-Host "robocopy archive FAILED ($LASTEXITCODE)" 
 # 6) C:\proj2\BSD Lean 项目源 → 仓库 BSD\（robocopy /E 增量，不删历史）
 #    为什么补这一步：原脚本同步 QRH / A5CharQ5 / OrderPreservingBijection / archive，
 #    唯独漏了 BSD\，导致 BSD 侧的 Lean 改动只能手工拷进仓库，跑脚本会静默漏推。
-#    /XD .lake：构建产物不入库（与根 .gitignore 的 /.lake/ 同一口径）。
+#    /XD .lake _tmp_doc：构建产物与渲染临时目录不入库；
+#    /XF build_*.txt *.err *.out：日志/错误转储不入库。
 $bsdSrc = "C:\proj2\BSD"
 if (Test-Path -LiteralPath $bsdSrc) {
-    & "C:\Windows\System32\robocopy.exe" $bsdSrc (Join-Path $repo "BSD") /E /XD .lake /NFL /NDL /NJH /NJS /NP | Out-Null
+    & "C:\Windows\System32\robocopy.exe" $bsdSrc (Join-Path $repo "BSD") /E /XD .lake _tmp_doc /XF "build_*.txt" "*.err" "*.out" /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { Write-Host "robocopy BSD FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
     Write-Host ("  BSD: 本地 {0} 个 .lean / {1} 个文件 → 仓库 BSD\" -f (Get-ChildItem $bsdSrc -Filter *.lean -Recurse).Count, (Get-ChildItem $bsdSrc -Recurse -File).Count)
 } else {
