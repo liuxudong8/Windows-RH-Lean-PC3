@@ -12,3 +12,4 @@ import BSD.LPrime43
 import BSD.LSeries5_43
 import BSD.aE_table_43
 import BSD.aE5_table_43
+import BSD.Turan2.Turan2Main
