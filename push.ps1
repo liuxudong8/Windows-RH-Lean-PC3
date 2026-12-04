@@ -65,6 +65,19 @@ if ($LASTEXITCODE -ge 8) { Write-Host "robocopy new-chat FAILED ($LASTEXITCODE)"
 & "C:\Windows\System32\robocopy.exe" "C:\proj2\archive" (Join-Path $repo "archive") /E /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "robocopy archive FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
 
+# 6) C:\proj2\BSD Lean 项目源 → 仓库 BSD\（robocopy /E 增量，不删历史）
+#    为什么补这一步：原脚本同步 QRH / A5CharQ5 / OrderPreservingBijection / archive，
+#    唯独漏了 BSD\，导致 BSD 侧的 Lean 改动只能手工拷进仓库，跑脚本会静默漏推。
+#    /XD .lake：构建产物不入库（与根 .gitignore 的 /.lake/ 同一口径）。
+$bsdSrc = "C:\proj2\BSD"
+if (Test-Path -LiteralPath $bsdSrc) {
+    & "C:\Windows\System32\robocopy.exe" $bsdSrc (Join-Path $repo "BSD") /E /XD .lake /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { Write-Host "robocopy BSD FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
+    Write-Host ("  BSD: 本地 {0} 个 .lean / {1} 个文件 → 仓库 BSD\" -f (Get-ChildItem $bsdSrc -Filter *.lean -Recurse).Count, (Get-ChildItem $bsdSrc -Recurse -File).Count)
+} else {
+    Write-Host "  ⚠ 源目录 BSD 不存在，跳过" -ForegroundColor Yellow
+}
+
 Write-Host "`n===== 2/5 Check local changes =====" -ForegroundColor Cyan
 $changes = & $gitExe -C $repo status --porcelain
 if ([string]::IsNullOrWhiteSpace($changes)) {

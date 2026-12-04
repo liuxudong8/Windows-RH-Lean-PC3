@@ -157,6 +157,18 @@ if ($LASTEXITCODE -ge 8) { Write-Host "robocopy new-chat FAILED ($LASTEXITCODE)"
 & "$env:SystemRoot\System32\robocopy.exe" "C:\proj2\archive" (Join-Path $repo "archive") /E /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "robocopy archive FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
 
+# 6) C:\proj2\BSD Lean 项目源 → 仓库 BSD\（robocopy /E 增量，不删历史）
+#    与 push.ps1 同一条补丁：两者原来都漏了 BSD\，只同步 QRH / A5CharQ5 / OrderPreservingBijection。
+#    /XD .lake：构建产物不入库（与根 .gitignore 的 /.lake/ 同一口径）。
+$bsdSrc = "C:\proj2\BSD"
+if (Test-Path -LiteralPath $bsdSrc) {
+    & "$env:SystemRoot\System32\robocopy.exe" $bsdSrc (Join-Path $repo "BSD") /E /XD .lake /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { Write-Host "robocopy BSD FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
+    Write-Host ("  BSD: 本地 {0} 个 .lean / {1} 个文件 → 仓库 BSD\" -f (Get-ChildItem $bsdSrc -Filter *.lean -Recurse).Count, (Get-ChildItem $bsdSrc -Recurse -File).Count)
+} else {
+    Write-Host "  ⚠ 源目录 BSD 不存在，跳过" -ForegroundColor Yellow
+}
+
 Write-Host "`n===== 2/5 Check local changes =====" -ForegroundColor Cyan
 $changes = & $gitExe -C $repo status --porcelain
 if ([string]::IsNullOrWhiteSpace($changes)) {
