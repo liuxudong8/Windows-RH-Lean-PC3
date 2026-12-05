@@ -1,0 +1,226 @@
+{
+ "Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.lean:60:2: warning: Try this: \n  haveI̵\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nF:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.lean:156:5: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nF:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.lean:163:22: error(lean.unknownIdentifier): Unknown identifier `eGamE`\nF:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.lean:163:79: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Nat.card ℤˣ\nin the target expression\n  ?m.26 * ?m.26 * (?m.26 * ?m.26) = 2 ^ (s + 2)\n\ns : ℕ\n⊢ ?m.26 * ?m.26 * (?m.26 * ?m.26) = 2 ^ (s + 2)\nF:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.lean:310:24: error(lean.unknownIdentifier): Unknown identifier `eGamE`\n"
+ ],
+ "Formalism\\TameInertiaTowers\\FinalGroup.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\FinalGroup.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\TameInertiaTowers\\CentralOrderTwo\\NegOneNeOneUnitsZmodFour.olean' of module Formalism.TameInertiaTowers.CentralOrderTwo.NegOneNeOneUnitsZmodFour does not exist\n"
+ ],
+ "Formalism\\TameInertiaTowers\\TowerFieldFoundations.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\TameInertiaTowers\\TowerFieldFoundations.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\TameInertiaTowers\\FinalGroup.olean' of module Formalism.TameInertiaTowers.FinalGroup does not exist\n"
+ ],
+ "Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\Galois.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\Galois.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\TameInertiaTowers\\TowerFieldFoundations.olean' of module Formalism.TameInertiaTowers.TowerFieldFoundations does not exist\n"
+ ],
+ "Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\FrobMulInertia.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\FrobMulInertia.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\TameInertiaTowers\\TowerFieldFoundations.olean' of module Formalism.TameInertiaTowers.TowerFieldFoundations does not exist\n"
+ ],
+ "Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\ConjReal.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\ConjReal.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\TameInertiaTowers\\TowerFieldFoundations.olean' of module Formalism.TameInertiaTowers.TowerFieldFoundations does not exist\n"
+ ],
+ "Formalism\\FrobeniusOrbits\\RealSubfieldLeCompositum.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\FrobeniusOrbits\\RealSubfieldLeCompositum.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\FrobeniusOrbits\\FrobeniusOrbitsProofs\\Galois.olean' of module Formalism.FrobeniusOrbits.FrobeniusOrbitsProofs.Galois does not exist\n"
+ ],
+ "Formalism\\GaloisCohomology\\Statement.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\GaloisCohomology\\Statement.lean:97:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HasQuotient ((v : ↥D.S) → H2 (MonoidHom.comp (zlTw D (e + 1)) (locFam D.S D.A v)))\n    (Submodule ℤ_[l] ((v : ↥D.S) → H2 (MonoidHom.comp (zlTw D (e + 1)) (locFam D.S D.A v))))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataHost.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataHost.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\FrobeniusOrbits\\RealSubfieldLeCompositum.olean' of module Formalism.FrobeniusOrbits.RealSubfieldLeCompositum does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\LevelLetterCocycles\\DataN.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\LevelLetterCocycles\\DataN.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataLevel.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataLevel.lean:137:26: error: failed to synthesize\n  HSMul ↥(intV E v)\n    ↥(latS (HeightOneSpectrum.adicCompletion F v) (intV E v) (Submodule.span (𝓞 E) (dualSet (↑⋯.sig) sp.gram0 Lb)))\n    ?m.702\n(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached\n\nNote: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataJet.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataJet.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataForms.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataForms.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataTheta.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataTheta.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\CuspSpanNormBounds\\RelevantZeroGramTerms.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\CuspSpanNormBounds\\RelevantZeroGramTerms.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataDIV.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataDIV.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataParams₂.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataParams₂.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataNChoice.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataNChoice.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\PrincipalHermitianLattice.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\PrincipalHermitianLattice.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\GlobalSchurBounds\\GeneralLinearActions\\GapAtLeast.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\GeneralLinearActions\\GapAtLeast.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataBu.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataBu.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataGatTies.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataGatTies.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataLevelD.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataLevelD.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\GrowthBounds\\IsResidueClassZero.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\GrowthBounds\\IsResidueClassZero.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataIdx.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataIdx.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataDIV.olean' of module Formalism.LocalRingCardinality.DataDIV does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataParams.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataParams.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\ElevenLe.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\ElevenLe.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataNChTie.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataNChTie.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataNChoice.olean' of module Formalism.LocalRingCardinality.DataNChoice does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataAmbForm.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataAmbForm.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\PrincipalHermitianLattice.olean' of module Formalism.LocalRingCardinality.PrincipalHermitianLattice does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataParamsS.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataParamsS.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\DFam.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\DFam.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataForced.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataForced.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\FamCore.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\FamCore.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\DFam.olean' of module Formalism.SharpRestriction.DFam does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\GrowthBounds\\DefsInst.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\GrowthBounds\\DefsInst.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\GrowthBounds\\IsResidueClassZero.olean' of module Formalism.SharpRestriction.GrowthBounds.IsResidueClassZero does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataLatDefs.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataLatDefs.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataDIVDefs.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataDIVDefs.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataDIV.olean' of module Formalism.LocalRingCardinality.DataDIV does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataParamsT.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataParamsT.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParams.olean' of module Formalism.LocalRingCardinality.DataParams does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataTies.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataTies.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataParamsS.olean' of module Formalism.LocalRingCardinality.DataParamsS does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataKap.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataKap.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataDIV.olean' of module Formalism.LocalRingCardinality.DataDIV does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataErr.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataErr.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataDIVDefs.olean' of module Formalism.LocalRingCardinality.DataDIVDefs does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataKerP.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataKerP.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataGatTies.olean' of module Formalism.LocalRingCardinality.DataGatTies does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataKerI.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataKerI.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataKerP.olean' of module Formalism.LocalRingCardinality.DataKerP does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\KernelPlaceMeanBound.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\KernelPlaceMeanBound.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataKap.olean' of module Formalism.LocalRingCardinality.DataKap does not exist\n"
+ ],
+ "Formalism\\LocalRingCardinality\\DataExtra.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalRingCardinality\\DataExtra.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataLevelD.olean' of module Formalism.LocalRingCardinality.DataLevelD does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\ParConsts.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\ParConsts.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\FamCore.olean' of module Formalism.SharpRestriction.FamCore does not exist\n"
+ ],
+ "Formalism\\SharpRestriction\\GlobalSchurBounds\\StandardLattice.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\StandardLattice.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist\n"
+ ],
+ "Formalism\\LocalToGlobal\\BesselHermitianTheta\\IsAutFunDef.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalToGlobal\\BesselHermitianTheta\\IsAutFunDef.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalRingCardinality\\DataTheta.olean' of module Formalism.LocalRingCardinality.DataTheta does not exist\n"
+ ],
+ "Formalism\\LocalToGlobal\\BesselHermitianTheta\\DefsReal.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Formalism\\LocalToGlobal\\BesselHermitianTheta\\DefsReal.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\LocalToGlobal\\BesselHermitianTheta\\IsAutFunDef.olean' of module Formalism.LocalToGlobal.BesselHermitianTheta.IsAutFunDef does not exist\n"
+ ],
+ "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\SymbolCongr.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\SymbolCongr.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist\n"
+ ],
+ "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\ProdXEqMonomial.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\ProdXEqMonomial.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist\n"
+ ],
+ "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\SymmetrisationEquivariant.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\SymmetrisationEquivariant.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist\n"
+ ],
+ "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\ProdPLinIsHomogeneous.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\ProdPLinIsHomogeneous.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist\n"
+ ],
+ "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\UgMemSpanListProd.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\UgMemSpanListProd.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist\n"
+ ],
+ "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\SymmetrisationInjective.lean": [
+  1,
+  "F:\\F\\BSD_GRH_RH\\RH_14\\lean\\src\\Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\SymmetrisationInjective.lean:1:0: error: object file 'F:\\F\\BSD_GRH_RH\\RH_14\\lean\\.lake\\build\\lib\\lean\\Formalism\\SharpRestriction\\Divisibility\\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist\n"
+ ]
+}

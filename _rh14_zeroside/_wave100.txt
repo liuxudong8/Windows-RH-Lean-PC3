@@ -1,0 +1,112 @@
+MODE=every N=100
+[  1/100] OK     18.5s     14080 Formalism\LocalToGlobal\GaloisLevelStructure\DefsGal.lean
+[  2/100] OK     17.9s     20368 Formalism\PeriodIntegrals\DiagRank.lean
+[  3/100] OK     17.8s     20296 Formalism\LocalToGlobal\SiegelLatticeTheory\HaarTransversals\UnitaryHaarProducts\UnipLat.lean
+[  4/100] FAIL    0.6s         0 Formalism\PeriodIntegrals\SymDist.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\PeriodIntegrals\SymDist.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\RealPlaceAnalysis\Complexify.olean' of module Formalism.RealPlaceAnalysis.Complexify does not exist
+[  5/100] OK     18.1s     34032 Lemmata\GeneralBFactLeftExtra\Imports.lean
+[  6/100] OK     18.1s     22560 Formalism\PeriodIntegrals\MinorSpanCompl.lean
+[  7/100] OK     18.6s     71136 Lemmata\PeriodicFunctions\PeriodicApplyMulAdd.lean
+[  8/100] OK     18.6s     94464 Development\AbelianVarietyTheory\Proofs\CoherentCohomologyProofs\MemSaturationOfPowSmulMem.lean
+[  9/100] OK     18.7s     58856 Lemmata\GeneralBFact\Imports.lean
+[ 10/100] OK     18.6s     61840 Development\AutomorphicSpectrum\Proofs\BlockDecomposition\FiniteImageCompactOpenQuotient.lean
+[ 11/100] OK     18.5s     86872 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\ValPrimeOfLt.lean
+[ 12/100] OK     18.6s     50400 Development\AbelianVarietyTheory\Proofs\GlobalInterpolation\ExistsComapPrime.lean
+[ 13/100] OK     19.1s    131904 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\DetSqEqOneOfPreservesBilin.lean
+[ 14/100] OK     18.9s     40480 Development\AbelianVarietyTheory\Definitions\Divisors\ZetaPair.lean
+[ 15/100] OK     19.2s     26968 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\CardFiber.lean
+[ 16/100] OK     19.4s    121544 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\AevalIntertwining.lean
+[ 17/100] OK     19.3s    110320 Development\AbelianVarietyTheory\Proofs\InertiaEigenvalues\TransportMatrixIdentityInjectiveRingHom.lean
+[ 18/100] OK     18.9s    101184 GroundTheory\TateCohomology\DoubleCosetSum.lean
+[ 19/100] OK     18.8s    106096 Development\AbelianVarietyTheory\Proofs\SatakeParameters\EndomorphismIndecomposableNilpotentOrBijective.lean
+[ 20/100] OK     18.9s     88496 ReciprocityTheory\AnalyticForms\MaIntEmpty.lean
+[ 21/100] OK     18.9s     44096 Development\AutomorphicSpectrum\Proofs\BlockDecomposition\MultisetAntitoneEnumeration.lean
+[ 22/100] OK     19.3s    132168 Development\AbelianVarietyTheory\Proofs\DivisorProofs\RingOfIntegersTraceMulLeftNondegenerate.lean
+[ 23/100] OK     18.4s     36312 Formalism\PeriodIntegrals\UnitaryDense.lean
+[ 24/100] OK     18.8s     54808 Development\AbelianVarietyTheory\Proofs\InertiaEigenvalues\ExistsIsNonarchimedeanLocalFieldSpectralNorm.lean
+[ 25/100] OK     18.9s    145024 Lemmata\GeneralBFactThirdBisAlt\Imports.lean
+[ 26/100] OK     19.1s    124376 Development\AbelianVarietyTheory\Proofs\InertiaEigenvalues\SumMulLeftTransversal.lean
+[ 27/100] OK     19.0s    149712 Development\AbelianVarietyTheory\Proofs\InertiaEigenvalues\FiniteSqEqOneOfFiniteAlgebra.lean
+[ 28/100] OK     19.2s    103496 Formalism\LocalToGlobal\SiegelLatticeTheory\ClosedLocalOrbits\GaugeLatticeShifts\VolumeZeroFintype.lean
+[ 29/100] OK     19.9s    119624 Development\AbelianVarietyTheory\Proofs\CharacterTheory\OneMemOfMulMemOfForallPrimeNotDvd.lean
+[ 30/100] OK     19.1s     93176 ReciprocityTheory\ReductiveGroups\ArithmeticGeometry\ExtensionDescent\ChartPullbacks\BaseChangeKernels\AffineBCSt.lean
+[ 31/100] OK     19.4s    199216 Development\AbelianVarietyTheory\Proofs\DivisorProofs\MemMatLat.lean
+[ 32/100] OK     19.4s    166384 Lemmata\GeneralBFactSecondSide\Imports.lean
+[ 33/100] OK     18.7s    241560 Development\AbelianVarietyTheory\Definitions\KeyFormula\DegProd.lean
+[ 34/100] OK     19.1s     49360 Development\AbelianVarietyTheory\BlockTheory\TorsionBlocks\FlatZetaIntegral.lean
+[ 35/100] OK     19.2s    192544 Development\AbelianVarietyTheory\Proofs\DivisorProofs\ExistsGlobalUniformiserAbovePrime.lean
+[ 36/100] OK     19.5s     91664 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\LocalHeightDeterminant.lean
+[ 37/100] OK     19.3s    190016 Development\AbelianVarietyTheory\Proofs\DivisorProofs\ExistsIdempotentOfClopen.lean
+[ 38/100] OK     19.3s    197576 Development\AbelianVarietyTheory\Proofs\InertiaEigenvalues\NotSqMulUnit.lean
+[ 39/100] OK     19.2s    159144 Development\AbelianVarietyTheory\Proofs\InertiaEigenvalues\ExistsGeneratorsOfCardHomResidueFieldLe.lean
+[ 40/100] OK     19.4s    106096 Development\AbelianVarietyTheory\Proofs\DivisorProofs\IsProperEighthFibrePowerOver.lean
+[ 41/100] OK     19.0s    178944 Lemmata\GeneralBFactSecondVersion\Imports.lean
+[ 42/100] OK     19.5s    392072 Development\AbelianVarietyTheory\Proofs\DivisorProofs\InstPreorder.lean
+[ 43/100] OK     18.5s     68672 Formalism\CyclotomicNorms\DiscardKernel.lean
+[ 44/100] OK     19.4s    204512 Development\AutomorphicSpectrum\Proofs\BlockDecomposition\FourierInversionFiniteDim.lean
+[ 45/100] OK     19.3s    255144 Development\AbelianVarietyTheory\Proofs\UniformizationProofs\ExistsLimitOfSuccessiveCorrections.lean
+[ 46/100] OK     18.7s    124384 GroundTheory\ArithmeticGeometry\SchemeCohomology\ProperCohomology\RestrictIso.lean
+[ 47/100] OK     19.5s    165752 Development\WeilBound\RepresentationTheoryGL\ArchimedeanBaseChange\DiscreteSeriesTopClasses\IsMQEmpty.lean
+[ 48/100] OK     19.6s    319984 Development\AbelianVarietyTheory\Proofs\FoundationProofs\ExistsLowDegreeCoordsModMul.lean
+[ 49/100] OK     19.7s    624800 GroundTheory\PowerSubgroups\CountableNeighbourhoods\SlopeVcCountableNeighbourhoods.lean
+[ 50/100] OK     19.5s    137056 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\SummableAbsNormRpowInv.lean
+[ 51/100] OK     19.6s    164888 Development\AbelianVarietyTheory\Proofs\DivisorProofs\IntegralMulConvolutionEq.lean
+[ 52/100] OK     19.5s    206440 ReciprocityTheory\Chebotarev\NormCongr.lean
+[ 53/100] OK     20.3s    288632 Formalism\SharpRestriction\CuspSpanNormBounds\UnimodularSchurMeasures\RrkDiag.lean
+[ 54/100] OK     20.8s    314128 Development\AbelianVarietyTheory\Proofs\DivisorProofs\SchwartzShiftIteratedFDerivBound.lean
+[ 55/100] OK     19.7s    205408 Development\AbelianVarietyTheory\BlockTheory\TorsionBlocks\IwahoriSubgroup.lean
+[ 56/100] FAIL    0.7s         0 Formalism\SizeWindowBrackets\QuotientSlopeBoundsWith.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SizeWindowBrackets\QuotientSlopeBoundsWith.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\RankGapBounds\MeanBoundSecondForm.olean' of module Formalism.RankGapBounds.MeanBoundSecondForm does not e
+[ 57/100] FAIL    0.7s         0 Formalism\HermitianCurvature\HermitianCurvatureProofs\TransferProductMonic.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\HermitianCurvature\HermitianCurvatureProofs\TransferProductMonic.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\HermitianCurvature\StatementI.olean' of module Formalism.HermitianCurvature.Stateme
+[ 58/100] OK     19.6s    192936 Development\WeilBound\RepresentationTheoryGL\UnitaryDualProof\CompactOrbits\NilpotentOrbits\OrbitIntegrals\ModulusInduction\Imports.lean
+[ 59/100] OK     19.7s    362224 Formalism\GrowthSums\FactorialBaseGrowth\KapPrime.lean
+[ 60/100] OK     19.3s    357904 Development\AbelianVarietyTheory\Proofs\DivisorProofs\DoubleCosetOperatorsCommOfAntiInvolution.lean
+[ 61/100] OK     19.6s    306552 Development\AbelianVarietyTheory\Proofs\FlagMeasures\ImportsLast.lean
+[ 62/100] OK     19.1s    180616 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\PartialDerivMonomialLaplace.lean
+[ 63/100] OK     18.6s    339072 Development\WeilBound\CoreStatements\PadicHodgeComparison\EtaleCohomologyComparison\BocksteinBaseChange\SmoothGaloisGeometry\RelDim.lean
+[ 64/100] OK     22.2s    565336 Development\AbelianVarietyTheory\Proofs\DivisorProofs\AnnihilatorLiftOfMulEqP.lean
+[ 65/100] OK     19.2s    511504 Formalism\LocalToGlobal\CharacterGerms\GeNatCast.lean
+[ 66/100] OK     22.1s    651872 Formalism\LandauZeroFreeBounds\ExceptionalZeroBounds\AbsZeroTermSecondDifferenceLe.lean
+[ 67/100] OK     19.4s    389832 Development\AbelianVarietyTheory\Proofs\DivisorProofs\MaximalIdealSpanImageUniformizer.lean
+[ 68/100] OK     19.0s    315936 Formalism\SharpRestriction\GrowthBounds\ColumnSpanDensity\TensorKP.lean
+[ 69/100] FAIL    0.7s         0 Formalism\LatticeLocalGlobal\LatticeLocalGlobalOfGlobal.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LatticeLocalGlobal\LatticeLocalGlobalOfGlobal.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LatticeLocalGlobal\Statement.olean' of module Formalism.LatticeLocalGlobal.Statement does not exist
+[ 70/100] OK     19.3s    334008 ReciprocityTheory\ReductiveGroups\ArithmeticGeometry\HeightTheory\Hadamard.lean
+[ 71/100] OK     19.1s    308064 Development\AbelianVarietyTheory\Proofs\DivisorProofs\CommuteOfCommuteSeparableCharpoly.lean
+[ 72/100] OK     20.2s    505312 Development\WeilBound\CoreStatements\AutomorphicKernels\SiegelWeilFormula\HolomorphicTheta\IntHol.lean
+[ 73/100] OK     19.3s    334936 Development\AutomorphicSpectrum\Proofs\BlockDecomposition\ExponentialPolynomialSolutionSpace.lean
+[ 74/100] OK     20.4s    468424 Development\AbelianVarietyTheory\Proofs\DegenerationProofs\ExistsRingHomPowerSeriesRoot.lean
+[ 75/100] OK     19.0s    169048 Formalism\LocalToGlobal\TorsionIntegrality\WeierstrassTwoTorsion\StatementF.lean
+[ 76/100] OK     20.1s    447568 Formalism\GL3MeanSquares\GenusMeanAsymptotics\JacobiCharacterSums\TailKernel.lean
+[ 77/100] OK     19.5s    327368 ReciprocityTheory\GroupCohomology\MemZpowersQuot.lean
+[ 78/100] OK     19.5s    539624 Formalism\PeriodIntegrals\UnfoldEquiv.lean
+[ 79/100] OK     20.3s    527224 Formalism\PeriodIntegrals\UnitaryGroupMassFormula\TensorFrameConstruction\ContinuousOnTensOp.lean
+[ 80/100] OK     19.8s    381360 Development\AbelianVarietyTheory\Proofs\GlobalInterpolation\CompletedLFunctionNeZeroOfReNonpos.lean
+[ 81/100] OK     19.9s    437504 Development\AbelianVarietyTheory\BlockTheory\TwistedDiscreteSeries\AdjointRadical.lean
+[ 82/100] OK     19.7s    711552 Development\AbelianVarietyTheory\Proofs\DivisorProofs\ExistsIdealSheafDataOfCompatible.lean
+[ 83/100] OK     19.5s    514248 GroundTheory\LocalFields\FilteredSurj.lean
+[ 84/100] OK     19.7s    714632 Development\AutomorphicArithmetic\IntegralCasts\CapelliIdentities\SymmetricShiftIsUnit.lean
+[ 85/100] OK     19.3s    359840 Formalism\RealPlaceAnalysis\StatementA.lean
+[ 86/100] FAIL   27.6s         0 Development\AbelianVarietyTheory\Proofs\DivisorProofs\RTensorInjectiveOfPowSmulEqBot.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\DivisorProofs\RTensorInjectiveOfPowSmulEqBot.lean:93:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+[ 87/100] OK     19.6s    544784 GroundTheory\ArithmeticGeometry\SchemeCohomology\RegularLocalDomain.lean
+[ 88/100] OK     20.2s    600136 ReciprocityTheory\ReductiveGroups\ArithmeticGeometry\ExtensionDescent\ChartPullbacks\BaseChangeKernels\SurjOfCover.lean
+[ 89/100] OK     21.1s   1253760 GroundTheory\HeightsAndTheta\Heights\HermitianLattice.lean
+[ 90/100] OK     19.7s    715800 GroundTheory\HeightsAndTheta\Heights\FiniteCovolume\PUnipotentModulusMatrix.lean
+[ 91/100] OK     20.9s    813664 Development\AbelianVarietyTheory\Proofs\DivisorProofs\ExistsPrimitiveAnnihilator.lean
+[ 92/100] OK     19.8s    404408 GroundTheory\GlobalFields\TateThesis\DegreeOnePrimes.lean
+[ 93/100] OK     20.5s   1185336 Development\WeilBound\ThetaLifts\LatticeBasics\MemLam.lean
+[ 94/100] OK     21.2s    962048 Formalism\PeriodIntegrals\UnitaryGroupMassFormula\StabilizerVolume\LBSubm.lean
+[ 95/100] OK     20.0s    631408 ReciprocityTheory\NeutralLocalFields\LocalFieldComparison\TendstoPrimeIdealZetaSumUniv.lean
+[ 96/100] OK     19.7s    771704 GroundTheory\GlobalFields\ComplexMultiplication\Residue.lean
+[ 97/100] OK     22.5s   1641112 GroundTheory\PAdicHodge\Admissible.lean
+[ 98/100] FAIL   21.6s         0 Development\AbelianVarietyTheory\BlockTheory\TwistedDiscreteSeries\MinorOrderedEntries.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\BlockTheory\TwistedDiscreteSeries\MinorOrderedEntries.lean:239:29: error: Application type mismatch: The argument
+[ 99/100] FAIL    0.7s         0 Formalism\HermitianCurvature\HermitianCurvatureProofs\RuleGD.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\HermitianCurvature\HermitianCurvatureProofs\RuleGD.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\HermitianCurvature\StatementR.olean' of module Formalism.HermitianCurvature.StatementR does not e
+[100/100] FAIL   22.6s         0 Development\AbelianVarietyTheory\Proofs\TwistedOperators\DegreeSingleAdd.lean
+        F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\DegreeSingleAdd.lean:121:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+
+=== SUMMARY: 92/100 OK, 8 FAIL, total 1863.2s (31.1 min) ===
+WROTE C:\proj2\_rh14_zeroside\_wave_results.json

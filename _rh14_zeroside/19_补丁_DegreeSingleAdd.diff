@@ -1,0 +1,26 @@
+--- src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/DegreeSingleAdd.lean
++++ src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/DegreeSingleAdd.lean (patched)
+@@ -116,11 +116,20 @@
+ lemma strip_apply (s : Finset ι) (x : g) : strip e c s x = x - ∑ j ∈ s, c j x • e j := by
+   simp [strip, LinearMap.sum_apply]
+ 
+ def straighten (δ : g →ₗ[R] Module.End R (MvPolynomial ι R ⊗[R] V)) (i : ι) :
+-    g →ₗ[R] Module.End R (MvPolynomial ι R ⊗[R] V) :=
+-  (LinearMap.mulLeft R (rho c δ (e i)) ∘ₗ δ -
+-    rho c δ ∘ₗ (LieAlgebra.ad R g (e i))) ∘ₗ strip e c (Finset.univ.filter (· ≤ i))
++    g →ₗ[R] Module.End R (MvPolynomial ι R ⊗[R] V) where
++  toFun x :=
++    LinearMap.mulLeft R (rho c δ (e i))
++        (δ (strip e c (Finset.univ.filter (· ≤ i)) x)) -
++      rho c δ (LieAlgebra.ad R g (e i) (strip e c (Finset.univ.filter (· ≤ i)) x))
++  map_add' x y := by
++    simp only [map_add]
++    abel
++  map_smul' r x := by
++    ext m
++    simp [map_smul]
++    rw [smul_sub]
+ 
+ lemma straighten_apply (δ : g →ₗ[R] Module.End R (MvPolynomial ι R ⊗[R] V)) (i : ι) (x m) :
+     straighten e c δ i x m =
+       rho c δ (e i) (δ (strip e c (Finset.univ.filter (· ≤ i)) x) m) +

@@ -79,6 +79,21 @@ if (Test-Path -LiteralPath $bsdSrc) {
     Write-Host "  ⚠ 源目录 BSD 不存在，跳过" -ForegroundColor Yellow
 }
 
+# 7) C:\proj2\_rh14_zeroside 零点侧文档与探针 → 仓库 _rh14_zeroside\（robocopy /E 增量，不删历史）
+#    为什么补这一步：01–36 号文档、三个 M1 探针（kappa / divisibility / etatower / jsep）
+#    与其 png/json 只在本机，脚本会静默漏推。
+#    /XD __pycache__：Python 缓存不入库；
+#    /XF ~$* *.pkl _rowsrc_frontier.json _main_closure.txt _rowsrc_closure.txt：
+#    Word 锁文件、pickle 索引与三份可再生的闭包转储（合计约 130 MB）不入库。
+$rh14Src = "C:\proj2\_rh14_zeroside"
+if (Test-Path -LiteralPath $rh14Src) {
+    & "C:\Windows\System32\robocopy.exe" $rh14Src (Join-Path $repo "_rh14_zeroside") /E /XD __pycache__ /XF "~`$*" "*.pkl" "_rowsrc_frontier.json" "_main_closure.txt" "_rowsrc_closure.txt" /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { Write-Host "robocopy _rh14_zeroside FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
+    Write-Host ("  _rh14_zeroside: {0} 个文件 → 仓库 _rh14_zeroside\" -f (Get-ChildItem $rh14Src -Recurse -File).Count)
+} else {
+    Write-Host "  ⚠ 源目录 _rh14_zeroside 不存在，跳过" -ForegroundColor Yellow
+}
+
 Write-Host "`n===== 2/5 Check local changes =====" -ForegroundColor Cyan
 $changes = & $gitExe -C $repo status --porcelain
 if ([string]::IsNullOrWhiteSpace($changes)) {

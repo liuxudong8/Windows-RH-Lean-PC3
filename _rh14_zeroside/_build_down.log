@@ -1,0 +1,437 @@
+targets need build: 245
+OK   1350904   32.1s-acc Statement.lean
+OK   1919544   33.7s-acc DecompositionSubgroupIndex.lean
+OK   1235144   33.7s-acc CompactCasimirHighestWeight.lean
+OK   1541584   33.7s-acc Galois.lean
+OK   1178984   34.5s-acc GlobalB.lean
+ERR        0   38.8s-acc NegOneNeOneUnitsZmodFour.lean
+OK    456512   61.1s-acc IndefiniteUnitaryPreservesForm.lean
+OK    960736   64.4s-acc SpanNatCastLeComap.lean
+OK    481896   65.0s-acc Statement.lean
+OK    819296   65.9s-acc IsCompactInvariantOrthogonalInf.lean
+OK   1742992   67.8s-acc FractionFieldToGenericStalkAlgebraMapEq.lean
+OK    301800   72.7s-acc Statement.lean
+OK   2936848  100.6s-acc ContinuousConstSMulQuotient.lean
+OK    673152  100.6s-acc IsCompactInvariantCompactSpan.lean
+OK    583912  100.6s-acc ConjEqInvOfPowEqOne.lean
+OK    382504  100.6s-acc NormalOrderTwoCentral.lean
+OK    144168  100.6s-acc StatementC.lean
+OK   2133656  107.0s-acc StatementPC.lean
+OK    348112  128.5s-acc CasKHW.lean
+OK    116664  128.9s-acc KoszulLowersPower.lean
+OK    516120  129.6s-acc HalfSumRootsStandard.lean
+OK    336720  130.7s-acc CasimirCommutation.lean
+OK    182008  132.1s-acc StatementB.lean
+OK    109440  140.2s-acc FockPairGl.lean
+OK    257736  158.8s-acc QuadraticInequalityBoundHolds.lean
+OK    132608  158.8s-acc StatementHerm.lean
+OK     27224  158.8s-acc TopsChoiceSecondBound.lean
+OK     39520  159.3s-acc StatementD.lean
+OK  31044928  295.0s-acc DataNLoc.lean
+OK   1076288  295.0s-acc OddEqOneOfSubOneMem.lean
+OK   1079376  295.0s-acc Global.lean
+OK   1125344  295.0s-acc GenusMassVolumes.lean
+OK   1898408  295.0s-acc TruncLogEqOfPowEqZero.lean
+OK   1345800  295.0s-acc RealCyclotomicSubfield.lean
+OK    267920  295.0s-acc StatementA.lean
+OK    507864  295.0s-acc StatementLat.lean
+OK    701576  295.0s-acc HWDiag.lean
+OK    409224  295.0s-acc ProdFactorialSupportSubSingle.lean
+OK    361144  295.0s-acc StatementC.lean
+OK    144664  295.0s-acc GoodOrbitIntervalTileCondition.lean
+OK    449728  295.0s-acc ZsmulGeneratorEqZeroOfProjection.lean
+OK    175984  295.0s-acc DiscrMaximalRealCyclotomic.lean
+OK    314832  295.0s-acc DataCD.lean
+OK    361784  295.0s-acc GeneratorPowUpperVanishHolds.lean
+OK    121720  306.9s-acc StatementE.lean
+OK   1212624  308.1s-acc PsiEDef.lean
+OK    105640  308.1s-acc StatementC.lean
+OK     57104  309.0s-acc InstMeasurableSpaceUJ.lean
+OK    111344  314.4s-acc HostOrbitsPlaces.lean
+OK     73272  325.2s-acc HostDiffSupport.lean
+OK    154880  334.1s-acc TrPowSumFilterZero.lean
+ERR        0  334.1s-acc FinalGroup.lean
+OK     33432  334.7s-acc CasComm.lean
+OK   1567848  372.7s-acc Kernel.lean
+OK    891552  372.7s-acc GeneratorCommutatorQuantumDet.lean
+OK    533720  372.7s-acc StatementU.lean
+OK    988640  372.7s-acc Section.lean
+OK    955192  373.5s-acc CharId.lean
+OK   1315928  376.2s-acc EqZeroOfPMulEqZero.lean
+OK   1589560  406.3s-acc ConjEMemHostFIff.lean
+OK    743512  406.3s-acc ShiftedGeneratorEqIteSmulAdd.lean
+OK    172976  406.3s-acc StatementC.lean
+OK    376984  406.3s-acc LBidetdomLemmas.lean
+OK    381976  406.6s-acc ModularCharacterEqOneOnExpHermitian.lean
+OK   1200952  411.3s-acc GalCohDefs.lean
+OK    601632  441.3s-acc DeRhamMap.lean
+OK    472304  441.3s-acc LRowstLemmas.lean
+OK    411328  441.3s-acc LNondomLemmas.lean
+OK    393656  441.3s-acc DomPow.lean
+OK    201776  441.3s-acc HostThickExists.lean
+OK    700528  445.7s-acc QuantumDetHighestWeightHolds.lean
+OK    308088  472.3s-acc FrameTransport.lean
+OK    166120  472.3s-acc StatementTheta.lean
+OK    108232  472.3s-acc StatementDS.lean
+OK     95832  472.3s-acc StatementB.lean
+OK    152064  473.5s-acc DefsCS.lean
+OK    342504  489.9s-acc LFocksLemmas.lean
+OK     82744  503.3s-acc SmoothVectorGrowthBound.lean
+OK    160760  504.0s-acc LBidetLemmas.lean
+OK    134384  504.4s-acc LHwrowLemmas.lean
+OK     55440  504.4s-acc StatementW.lean
+ERR        0  504.4s-acc TowerFieldFoundations.lean
+OK     55024  506.4s-acc LRowdivLemmas.lean
+OK    195992  524.5s-acc LSatLemmas.lean
+OK     63592  535.0s-acc RowNuSum.lean
+OK     36920  535.1s-acc LFockbLemmas.lean
+OK    233808  535.5s-acc EvalFrameOrd.lean
+OK     34128  535.6s-acc FockWeightOrth.lean
+OK     28440  536.6s-acc HostOrbitCountSg.lean
+OK      5640  556.2s-acc FockHerm.lean
+OK   1679912  598.1s-acc FirstSlotSliceSlotMixedCasimirZero.lean
+OK   1832680  598.1s-acc ExistsFactorialMulEqPow.lean
+ERR        0  598.1s-acc Galois.lean
+OK    681240  598.1s-acc Statement.lean
+OK   1327512  598.1s-acc DeRham.lean
+OK    649384  598.1s-acc GalCoh.lean
+OK    327008  614.6s-acc SmoothOnGVIff.lean
+OK    427392  625.9s-acc StatementMaj.lean
+OK    899992  626.2s-acc TwoColumn.lean
+OK    563400  628.3s-acc Embedding.lean
+OK    490000  631.5s-acc LHwinLemmas.lean
+OK    444216  632.1s-acc RowDivStable.lean
+OK    318992  650.1s-acc MinorExpLt.lean
+OK    491688  660.0s-acc LGradedLemmas.lean
+OK    592592  661.4s-acc DualWeylNonDom.lean
+OK    281360  661.4s-acc LCcompLemmas.lean
+OK    362960  666.2s-acc LCpleadLemmas.lean
+OK    336288  666.8s-acc FockDiagBound.lean
+ERR        0  672.3s-acc FrobMulInertia.lean
+OK    257288  694.7s-acc ThirdArithmeticHolds.lean
+OK    294320  694.8s-acc HWRowWeight.lean
+OK    165744  695.1s-acc LCssytLemmas.lean
+OK    249320  698.9s-acc LBidetMinor.lean
+OK    436176  700.4s-acc Params.lean
+ERR        0  700.4s-acc ConjReal.lean
+OK    239864  726.5s-acc DualWeylRowGraded.lean
+OK    278680  726.6s-acc HWRaise.lean
+OK    186192  726.7s-acc LeadInterlaced.lean
+OK    191648  727.0s-acc ColLexInitMinor.lean
+OK    122920  731.5s-acc LFockqLemmas.lean
+OK    171776  733.2s-acc DualWeylPoint.lean
+OK    109728  759.4s-acc LCdegLemmas.lean
+OK     71512  759.4s-acc WeylRowDivStable.lean
+OK     38352  759.4s-acc BideterminantDominance.lean
+OK     91656  759.4s-acc FockSubAdj.lean
+OK     80704  764.5s-acc LeadComp.lean
+OK     35704  766.4s-acc ColumnLexBideterminant.lean
+OK     43424  791.8s-acc WeylLeDual.lean
+OK    218096  792.0s-acc LCpeelLemmas.lean
+OK     92320  792.0s-acc HighestWeightVectorNeZero.lean
+OK     75864  792.3s-acc ColSums.lean
+OK     34440  797.8s-acc FockPos.lean
+OK     72880  800.3s-acc DualWeylSat.lean
+OK     47080  819.7s-acc DualWeylRowStable.lean
+OK     44040  821.2s-acc DualWeylMap.lean
+OK     18224  821.2s-acc DualWeylMul.lean
+OK      7528  821.2s-acc StandardMonomialSpanOf.lean
+OK   2713408  861.9s-acc NoncompactGeneratorRaisesPfil.lean
+OK   1980776  861.9s-acc NoncompactArrFiniteDimensional.lean
+OK   1252584  861.9s-acc VectorComplexifiedDerivativeCommutator.lean
+ERR        0  861.9s-acc RealSubfieldLeCompositum.lean
+OK    292632  861.9s-acc StatementPl.lean
+OK    514352  861.9s-acc Action.lean
+OK    617424  877.5s-acc SSYTPeel.lean
+OK   4473080  889.3s-acc DataRows.lean
+OK    399960  890.0s-acc CompactHaarRightInvariantInst.lean
+OK    744776  890.0s-acc PeelDegBound.lean
+OK   1221216  890.0s-acc DataKernels.lean
+ERR        0  901.2s-acc Statement.lean
+OK    581640  913.5s-acc LieOperatorConjHolds.lean
+OK    741160  924.8s-acc CompactExponentialSurjective.lean
+OK    245800  924.8s-acc DataCoeff.lean
+OK    355424  924.8s-acc IsRightTranslationIsometric.lean
+OK    244624  924.8s-acc PeelHomog.lean
+OK    147080  934.8s-acc StatementMass.lean
+OK    232984  946.8s-acc SumIcoTsubTelescope.lean
+OK    240568  952.2s-acc PeelLead.lean
+OK    250048  953.2s-acc DualWeylDominanceOf.lean
+OK   1126200  953.2s-acc DataS.lean
+OK    270632  955.8s-acc SSYTExists.lean
+OK    238864  968.7s-acc PeelDecomp.lean
+OK    153968  979.5s-acc EvalDeg.lean
+OK    114144  983.3s-acc FockRowAdj.lean
+OK     80512  984.2s-acc DualWeylIntRat.lean
+OK     24528  984.2s-acc BideterminantMem.lean
+OK     68320  986.5s-acc HWInClosed.lean
+OK     70288 1000.8s-acc RowDivClosedGraded.lean
+OK     23936 1008.0s-acc CompDeg.lean
+OK     12224 1010.8s-acc FockQBilin.lean
+OK     10368 1011.6s-acc FockQPos.lean
+ERR        0 1031.2s-acc DataHost.lean
+OK    673944 1047.9s-acc FockQRowDivAdj.lean
+OK   1947024 1047.9s-acc DataSpaces.lean
+OK    147264 1047.9s-acc StatementFrame.lean
+OK    285536 1047.9s-acc QuotRealize.lean
+OK     52624 1047.9s-acc DualWeylDominanceOf.lean
+OK     33624 1064.4s-acc QuotientSettingHolds.lean
+OK     92432 1073.9s-acc Acris0.lean
+ERR        0 1092.2s-acc DataN.lean
+OK   1262768 1108.7s-acc LHwlineLemmas.lean
+OK    416800 1108.7s-acc StatementIO.lean
+ERR        0 1126.7s-acc DataLevel.lean
+OK    623592 1126.7s-acc DataArith.lean
+OK    590096 1126.7s-acc InstIsAdicCompleteOCSpanSingletonSetCast.lean
+OK    164832 1127.0s-acc SMSAssembly.lean
+OK    107744 1136.2s-acc NablaTallZero.lean
+OK    190600 1137.9s-acc LClosedeqLemmas.lean
+ERR        0 1137.9s-acc DataJet.lean
+OK     17272 1138.9s-acc WeylEqNablaQ.lean
+OK    399768 1172.8s-acc StatementRP.lean
+ERR        0 1172.8s-acc DataForms.lean
+OK    583320 1173.3s-acc WeylRationalOf.lean
+OK    345136 1173.5s-acc ClosedEqNabla.lean
+OK    205984 1173.6s-acc HWLine.lean
+OK    725424 1174.0s-acc LocTied.lean
+OK     44808 1193.1s-acc HWLineTall.lean
+OK     12688 1222.9s-acc FinalB.lean
+OK    299032 1253.3s-acc FinalC.lean
+OK    329376 1283.9s-acc StatementD.lean
+OK    874432 1315.9s-acc UnramifiedQuadraticSetting.lean
+OK   1035568 1348.2s-acc DataG.lean
+ERR        0 1366.2s-acc RhoDetPrimeEqMuTildeMulChiPow.lean
+OK    522024 1378.3s-acc DataGChain.lean
+ERR        0 1394.8s-acc DataTheta.lean
+ERR        0 1394.8s-acc RelevantZeroGramTerms.lean
+ERR        0 1394.8s-acc DataDIV.lean
+ERR        0 1394.8s-acc DataParams₂.lean
+ERR        0 1394.8s-acc DataNChoice.lean
+ERR        0 1394.9s-acc PrincipalHermitianLattice.lean
+ERR        0 1395.2s-acc GapAtLeast.lean
+ERR        0 1395.2s-acc DataBu.lean
+ERR        0 1395.2s-acc DataGatTies.lean
+ERR        0 1395.2s-acc DataLevelD.lean
+ERR        0 1412.9s-acc SchurIrreducible.lean
+ERR        0 1412.9s-acc IsResidueClassZero.lean
+ERR        0 1412.9s-acc DataIdx.lean
+ERR        0 1412.9s-acc DataParams.lean
+ERR        0 1412.9s-acc ElevenLe.lean
+ERR        0 1412.9s-acc DataNChTie.lean
+ERR        0 1412.9s-acc DataAmbForm.lean
+ERR        0 1412.9s-acc DataParamsS.lean
+ERR        0 1412.9s-acc DFam.lean
+ERR        0 1414.7s-acc DataForced.lean
+ERR        0 1414.7s-acc FamCore.lean
+ERR        0 1414.7s-acc DefsInst.lean
+ERR        0 1414.8s-acc DataLatDefs.lean
+ERR        0 1431.3s-acc DataDIVDefs.lean
+ERR        0 1431.3s-acc DataParamsT.lean
+ERR        0 1431.3s-acc DataTies.lean
+ERR        0 1433.0s-acc DataKap.lean
+ERR        0 1433.0s-acc DataErr.lean
+ERR        0 1433.0s-acc DataKerP.lean
+ERR        0 1434.6s-acc DataKerI.lean
+ERR        0 1434.6s-acc KernelPlaceMeanBound.lean
+ERR        0 1436.0s-acc DataExtra.lean
+ERR        0 1437.5s-acc ParConsts.lean
+ERR        0 1438.9s-acc StandardLattice.lean
+ERR        0 1440.3s-acc IsAutFunDef.lean
+ERR        0 1441.8s-acc DefsReal.lean
+ERR        0 1460.9s-acc SymbolCongr.lean
+ERR        0 1476.9s-acc ProdXEqMonomial.lean
+ERR        0 1476.9s-acc SymmetrisationEquivariant.lean
+ERR        0 1476.9s-acc ProdPLinIsHomogeneous.lean
+ERR        0 1476.9s-acc UgMemSpanListProd.lean
+ERR        0 1495.3s-acc SymmetrisationInjective.lean
+==== elapsed 24.9 min ====
+built: -56
+FAILED: 56
+--- Formalism\TameInertiaTowers\CentralOrderTwo\NegOneNeOneUnitsZmodFour.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\TameInertiaTowers\CentralOrderTwo\NegOneNeOneUnitsZmodFour.lean:60:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\TameInertiaTowers\CentralOrderTwo\NegOneNeOneUnitsZmodFour.lean:156:5: error: (deterministic) timeout at `whnf`, maximum number o
+--- Formalism\TameInertiaTowers\FinalGroup.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\TameInertiaTowers\FinalGroup.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\TameInertiaTowers\CentralOrderTwo\NegOneNeOneUnitsZmodFour.olean' of module Formalism.TameInertiaTowers.CentralOrderTwo.NegOneNeOneUnitsZmodFour does not exist
+
+--- Formalism\TameInertiaTowers\TowerFieldFoundations.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\TameInertiaTowers\TowerFieldFoundations.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\TameInertiaTowers\FinalGroup.olean' of module Formalism.TameInertiaTowers.FinalGroup does not exist
+
+--- Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\Galois.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\Galois.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\TameInertiaTowers\TowerFieldFoundations.olean' of module Formalism.TameInertiaTowers.TowerFieldFoundations does not exist
+
+--- Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\FrobMulInertia.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\FrobMulInertia.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\TameInertiaTowers\TowerFieldFoundations.olean' of module Formalism.TameInertiaTowers.TowerFieldFoundations does not exist
+
+--- Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\ConjReal.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\ConjReal.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\TameInertiaTowers\TowerFieldFoundations.olean' of module Formalism.TameInertiaTowers.TowerFieldFoundations does not exist
+
+--- Formalism\FrobeniusOrbits\RealSubfieldLeCompositum.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\FrobeniusOrbits\RealSubfieldLeCompositum.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\FrobeniusOrbits\FrobeniusOrbitsProofs\Galois.olean' of module Formalism.FrobeniusOrbits.FrobeniusOrbitsProofs.Galois does not exist
+
+--- Formalism\GaloisCohomology\Statement.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\GaloisCohomology\Statement.lean:97:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasQuotient ((v : ↥D.S) → H2 (MonoidHom.comp (zlTw D (e + 1)) (locFam D.S D.A v)))
+    (Submodule ℤ_[l] ((v : ↥D.S) → H2 (MonoidHom.comp (zlTw D (e + 1)) (locFam D.S D.A v))))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+--- Formalism\LocalRingCardinality\DataHost.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataHost.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\FrobeniusOrbits\RealSubfieldLeCompositum.olean' of module Formalism.FrobeniusOrbits.RealSubfieldLeCompositum does not exist
+
+--- Formalism\SharpRestriction\LevelLetterCocycles\DataN.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\LevelLetterCocycles\DataN.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist
+
+--- Formalism\LocalRingCardinality\DataLevel.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataLevel.lean:137:26: error: failed to synthesize
+  HSMul ↥(intV E v)
+    ↥(latS (HeightOneSpectrum.adicCompletion F v) (intV E v) (Submodule.span (𝓞 E) (dualSet (↑⋯.sig) sp.gram0 Lb)))
+    ?m.702
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using
+--- Formalism\LocalRingCardinality\DataJet.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataJet.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist
+
+--- Formalism\LocalRingCardinality\DataForms.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataForms.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist
+
+--- Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataHost.olean' of module Formalism.LocalRingCardinality.DataHost does not exist
+
+--- Formalism\LocalRingCardinality\DataTheta.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataTheta.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\SharpRestriction\CuspSpanNormBounds\RelevantZeroGramTerms.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\CuspSpanNormBounds\RelevantZeroGramTerms.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\DataDIV.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataDIV.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\DataParams₂.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataParams₂.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\DataNChoice.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataNChoice.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\PrincipalHermitianLattice.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\PrincipalHermitianLattice.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\SharpRestriction\GlobalSchurBounds\GeneralLinearActions\GapAtLeast.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\GlobalSchurBounds\GeneralLinearActions\GapAtLeast.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\DataBu.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataBu.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\DataGatTies.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataGatTies.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalRingCardinality\DataLevelD.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataLevelD.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\SharpRestriction\Divisibility\SchurIrreducible.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\Divisibility\SchurIrreducible.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\SharpRestriction\GrowthBounds\IsResidueClassZero.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\GrowthBounds\IsResidueClassZero.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\LocalRingCardinality\DataIdx.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataIdx.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataDIV.olean' of module Formalism.LocalRingCardinality.DataDIV does not exist
+
+--- Formalism\LocalRingCardinality\DataParams.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataParams.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\SharpRestriction\ElevenLe.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\ElevenLe.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\LocalRingCardinality\DataNChTie.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataNChTie.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataNChoice.olean' of module Formalism.LocalRingCardinality.DataNChoice does not exist
+
+--- Formalism\LocalRingCardinality\DataAmbForm.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataAmbForm.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\PrincipalHermitianLattice.olean' of module Formalism.LocalRingCardinality.PrincipalHermitianLattice does not exist
+
+--- Formalism\LocalRingCardinality\DataParamsS.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataParamsS.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\SharpRestriction\DFam.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\DFam.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\LocalRingCardinality\DataForced.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataForced.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\SharpRestriction\FamCore.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\FamCore.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\DFam.olean' of module Formalism.SharpRestriction.DFam does not exist
+
+--- Formalism\SharpRestriction\GrowthBounds\DefsInst.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\GrowthBounds\DefsInst.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\GrowthBounds\IsResidueClassZero.olean' of module Formalism.SharpRestriction.GrowthBounds.IsResidueClassZero does not exist
+
+--- Formalism\LocalRingCardinality\DataLatDefs.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataLatDefs.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams₂.olean' of module Formalism.LocalRingCardinality.DataParams₂ does not exist
+
+--- Formalism\LocalRingCardinality\DataDIVDefs.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataDIVDefs.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataDIV.olean' of module Formalism.LocalRingCardinality.DataDIV does not exist
+
+--- Formalism\LocalRingCardinality\DataParamsT.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataParamsT.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParams.olean' of module Formalism.LocalRingCardinality.DataParams does not exist
+
+--- Formalism\LocalRingCardinality\DataTies.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataTies.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataParamsS.olean' of module Formalism.LocalRingCardinality.DataParamsS does not exist
+
+--- Formalism\LocalRingCardinality\DataKap.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataKap.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataDIV.olean' of module Formalism.LocalRingCardinality.DataDIV does not exist
+
+--- Formalism\LocalRingCardinality\DataErr.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataErr.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataDIVDefs.olean' of module Formalism.LocalRingCardinality.DataDIVDefs does not exist
+
+--- Formalism\LocalRingCardinality\DataKerP.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataKerP.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataGatTies.olean' of module Formalism.LocalRingCardinality.DataGatTies does not exist
+
+--- Formalism\LocalRingCardinality\DataKerI.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataKerI.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataKerP.olean' of module Formalism.LocalRingCardinality.DataKerP does not exist
+
+--- Formalism\LocalRingCardinality\KernelPlaceMeanBound.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\KernelPlaceMeanBound.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataKap.olean' of module Formalism.LocalRingCardinality.DataKap does not exist
+
+--- Formalism\LocalRingCardinality\DataExtra.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalRingCardinality\DataExtra.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataLevelD.olean' of module Formalism.LocalRingCardinality.DataLevelD does not exist
+
+--- Formalism\SharpRestriction\ParConsts.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\ParConsts.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\FamCore.olean' of module Formalism.SharpRestriction.FamCore does not exist
+
+--- Formalism\SharpRestriction\GlobalSchurBounds\StandardLattice.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\SharpRestriction\GlobalSchurBounds\StandardLattice.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\RhoDetPrimeEqMuTildeMulChiPow.olean' of module Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow does not exist
+
+--- Formalism\LocalToGlobal\BesselHermitianTheta\IsAutFunDef.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalToGlobal\BesselHermitianTheta\IsAutFunDef.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalRingCardinality\DataTheta.olean' of module Formalism.LocalRingCardinality.DataTheta does not exist
+
+--- Formalism\LocalToGlobal\BesselHermitianTheta\DefsReal.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Formalism\LocalToGlobal\BesselHermitianTheta\DefsReal.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\LocalToGlobal\BesselHermitianTheta\IsAutFunDef.olean' of module Formalism.LocalToGlobal.BesselHermitianTheta.IsAutFunDef does not exist
+
+--- Development\AbelianVarietyTheory\Proofs\TwistedOperators\SymbolCongr.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\SymbolCongr.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\Divisibility\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist
+
+--- Development\AbelianVarietyTheory\Proofs\TwistedOperators\ProdXEqMonomial.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\ProdXEqMonomial.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\Divisibility\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist
+
+--- Development\AbelianVarietyTheory\Proofs\TwistedOperators\SymmetrisationEquivariant.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\SymmetrisationEquivariant.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\Divisibility\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist
+
+--- Development\AbelianVarietyTheory\Proofs\TwistedOperators\ProdPLinIsHomogeneous.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\ProdPLinIsHomogeneous.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\Divisibility\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist
+
+--- Development\AbelianVarietyTheory\Proofs\TwistedOperators\UgMemSpanListProd.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\UgMemSpanListProd.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\Divisibility\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist
+
+--- Development\AbelianVarietyTheory\Proofs\TwistedOperators\SymmetrisationInjective.lean rc 1
+F:\F\BSD_GRH_RH\RH_14\lean\src\Development\AbelianVarietyTheory\Proofs\TwistedOperators\SymmetrisationInjective.lean:1:0: error: object file 'F:\F\BSD_GRH_RH\RH_14\lean\.lake\build\lib\lean\Formalism\SharpRestriction\Divisibility\SchurIrreducible.olean' of module Formalism.SharpRestriction.Divisibility.SchurIrreducible does not exist
+
