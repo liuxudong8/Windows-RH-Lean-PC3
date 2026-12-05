@@ -1,0 +1,16 @@
+# 行尾统一：文本一律 LF 入库、检出也 LF；Windows 批处理保留 CRLF。
+# 2026-12-05 由 autocrlf=true 改为显式属性，消除"入库 LF / 检出 CRLF / 回拷再变"的往返抖动。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.gz binary
+*.zip binary
+*.olean binary
