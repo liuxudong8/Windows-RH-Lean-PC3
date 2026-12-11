@@ -87,7 +87,7 @@ if (Test-Path -LiteralPath $bsdSrc) {
 #    Word 锁文件、pickle 索引与三份可再生的闭包转储（合计约 130 MB）不入库。
 $rh14Src = "C:\proj2\_rh14_zeroside"
 if (Test-Path -LiteralPath $rh14Src) {
-    & "C:\Windows\System32\robocopy.exe" $rh14Src (Join-Path $repo "_rh14_zeroside") /E /XD __pycache__ /XF "~`$*" "*.pkl" "_rowsrc_frontier.json" "_main_closure.txt" "_rowsrc_closure.txt" /NFL /NDL /NJH /NJS /NP | Out-Null
+    & "C:\Windows\System32\robocopy.exe" $rh14Src (Join-Path $repo "_rh14_zeroside") /E /XD __pycache__ pari-win /XF "~`$*" "*.pkl" "_rowsrc_frontier.json" "_main_closure.txt" "_rowsrc_closure.txt" /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { Write-Host "robocopy _rh14_zeroside FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
     Write-Host ("  _rh14_zeroside: {0} 个文件 → 仓库 _rh14_zeroside\" -f (Get-ChildItem $rh14Src -Recurse -File).Count)
 } else {
@@ -114,6 +114,12 @@ Write-Host "`n=== 4/5 git commit ===" -ForegroundColor Cyan
 
 Write-Host "`n=== 5/5 git push origin main ===" -ForegroundColor Cyan
 & $gitExe -C $repo push origin main
+if ($LASTEXITCODE -ne 0) {
+    Write-Host ""
+    Write-Host "push FAILED (exit $LASTEXITCODE) -- 未推送到远端，勿当作已完成。" -ForegroundColor Red
+    Write-Host "常见原因：单文件 >100 MB（GitHub 硬上限）、被杀软锁文件、SSH 认证失败。" -ForegroundColor Yellow
+    exit 1
+}
 
 Write-Host "`n✅ Push completed!" -ForegroundColor Green
 $lastHash = & $gitExe -C $repo rev-parse --short HEAD
