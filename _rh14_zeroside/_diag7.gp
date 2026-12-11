@@ -1,0 +1,10 @@
+print("W1 while");
+d=-10001; while(d>-10006, print(d); d--);
+print("W2 forstep-break");
+forstep(d,-10003,-10005,-1, break);
+print("W3 forstep-print");
+forstep(d,-10003,-10005,-1, print(d));
+print("W4 while-print");
+d=-10003; while(d>-10006, print(d); d--);
+print("W5 done");
+quit;

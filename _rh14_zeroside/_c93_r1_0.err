@@ -1,0 +1,14 @@
+  ***   Warning: new stack size = 900000000 (858.307 Mbytes).
+  ***   Warning: new maximum stack size = 1800000000 (1716.614 Mbytes).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...&&kronecker(d,67)==-1,n++;
+  ***                               ^-
+... skipping file 'C:\proj2\_rh14_zeroside\_c93_r1_0.gp'
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...rint(d,"|2|",cv,"|0|0|0"),
+  ***                               ^-
+  ***   syntax error, unexpected ')', expecting end of file: 
+  ***   ...(exponent(abs(s-cs*cs)))))
+  ***                               ^-
+  ***   syntax error, unexpected ')', expecting end of file: );d--);
+  ***                                                        ^-------

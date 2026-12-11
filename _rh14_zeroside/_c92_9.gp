@@ -1,0 +1,16 @@
+default(parisize,2000000000);
+default(parisizemax,4000000000);
+default(realprecision,50);
+E=ellinit([0,1,1,0,0]);
+Lc=lfuncreate(E);
+T=ellminimalmodel(ellinit(elltwist(E,-3431)));
+R=ellrank(T,2);
+pts=R[4];
+L2=lfun(lfuntwist(Lc,-3431),1.0,2);
+Om=T.omega[1]*if(T.disc>0,2,1);
+tam=ellglobalred(T)[3];
+Reg=matdet(ellheightmatrix(T,pts));
+sha=L2/(2*Om*Reg*tam);
+print("-3431|",round(sqrt(sha)),"|",tam,"|",sqrt(sha)-
+round(sqrt(sha)),"|",R[1],R[2]);
+quit;

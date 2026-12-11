@@ -1,0 +1,30 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+  ***   Warning: new maximum stack size = 24000000000 (22888.184 Mbytes).
+  *** ellpadicL: Warning: increasing stack size to 8000000000.
+  *** ellpadicL: Warning: increasing stack size to 16000000000.
+  *** ellpadicL: Warning: increasing stack size to 24000000000.
+  ***   at top-level: print("p11=",ellpadicL(E,11,2,0))
+  ***                              ^--------------------
+  *** ellpadicL: the PARI stack overflows !
+  current stack size: 24000000000 (22888.184 Mbytes)
+  [hint] you can increase 'parisizemax' using default()
+
+... skipping file 'C:\proj2\_rh14_zeroside\_e19all.gp'
+  ***   at top-level: print("p13=",ellpadicL(E,13,2,0))
+  ***                              ^--------------------
+  *** ellpadicL: the PARI stack overflows !
+  current stack size: 24000000000 (22888.184 Mbytes)
+  [hint] you can increase 'parisizemax' using default()
+
+  *** ellpadicL: Warning: increasing stack size to 8000000000.
+  *** ellpadicL: Warning: increasing stack size to 16000000000.
+  *** ellpadicL: Warning: increasing stack size to 24000000000.
+  ***   at top-level: print("p17=",ellpadicL(E,17,2,0))
+  ***                              ^--------------------
+  *** ellpadicL: the PARI stack overflows !
+  current stack size: 24000000000 (22888.184 Mbytes)
+  [hint] you can increase 'parisizemax' using default()
+
+  *** ellpadicL: Warning: increasing stack size to 8000000000.
+  *** ellpadicL: Warning: increasing stack size to 16000000000.
+  *** ellpadicL: Warning: increasing stack size to 24000000000.

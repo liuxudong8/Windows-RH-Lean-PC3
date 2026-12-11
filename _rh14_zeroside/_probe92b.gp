@@ -1,0 +1,13 @@
+default(parisize,1500000000);
+default(parisizemax,3500000000);
+default(realprecision,50);
+E=ellinit([0,1,1,0,0]);
+T=ellminimalmodel(ellinit(elltwist(E,-1919)));
+R=ellrank(T,2);
+print("len=",#R," type=",type(R));
+print("R=",R);
+print("--- ellsearch ---");
+S=ellsearch(T,200);
+print("npts=",#S);
+print(S);
+quit;

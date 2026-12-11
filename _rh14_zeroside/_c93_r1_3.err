@@ -1,0 +1,26 @@
+  ***   Warning: new stack size = 900000000 (858.307 Mbytes).
+  ***   Warning: new maximum stack size = 1800000000 (1716.614 Mbytes).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...&&kronecker(d,67)==-1,n++;
+  ***                               ^-
+... skipping file 'C:\proj2\_rh14_zeroside\_c93_r1_3.gp'
+  ***   at top-level: ...=ellminimalmodel(ellinit(elltwist(E,d)))
+  ***                                             ^---------------
+  *** elltwist: domain error in quadpoly: disc % 4 > 1
+  ***   at top-level: cv=#ell2cover(Tw)
+  ***                     ^-------------
+  *** ell2cover: incorrect type in checkell over Q (t_POL).
+  ***   syntax error, unexpected end of file, expecting )-> or ',' or ')': 
+  ***   ...rint(d,"|2|",cv,"|0|0|0"),
+  ***                               ^-
+  ***   at top-level: gg=ellglobalred(Tw);Om=Tw.omega[1]*if(Tw.disc>
+  ***                    ^-------------------------------------------
+  *** ellglobalred: incorrect type in checkell (t_POL).
+  ***   at top-level: s=L/Om/tam;cs=round(sqrt(abs(s)))
+  ***                                          ^--------
+  *** abs: incorrect type in gabs (t_RFRAC).
+  ***   syntax error, unexpected ')', expecting end of file: 
+  ***   ...(exponent(abs(s-cs*cs)))))
+  ***                               ^-
+  ***   syntax error, unexpected ')', expecting end of file: );d--);
+  ***                                                        ^-------

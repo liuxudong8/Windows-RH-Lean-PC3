@@ -1,0 +1,15 @@
+default(parisize,400000000);
+E=ellinit([0,0,1,-1,0]);
+t0=getwalltime();
+Tw=ellminimalmodel(ellinit(elltwist(E,-8)));
+print("cond ", ellglobalred(Tw)[1]);
+r=ellrank(Tw,1);
+print("d=-8  ", r, "  ms=", getwalltime()-t0);
+t0=getwalltime();
+Tw2=ellminimalmodel(ellinit(elltwist(E,-31000)));
+r2=ellrank(Tw2,1);
+print("d=-31000 ", r2, "  ms=", getwalltime()-t0);
+t0=getwalltime();
+Tw3=ellminimalmodel(ellinit(elltwist(E,-36)));
+print("d=-36 ", ellrank(Tw3,1), "  ms=", getwalltime()-t0);
+quit;

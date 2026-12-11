@@ -1,0 +1,8 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+  ***   Warning: new maximum stack size = 24000000000 (22888.184 Mbytes).
+  ***   syntax error, unexpected integer, expecting variable name: 
+  ***   ...14]?ellglobalred(E)[1]:0);
+  ***                               ^-
+... skipping file 'C:\proj2\_rh14_zeroside\_e19w.gp'
+  *** ellpadicL: Warning: increasing stack size to 8000000000.
+  *** ellpadicL: Warning: increasing stack size to 16000000000.

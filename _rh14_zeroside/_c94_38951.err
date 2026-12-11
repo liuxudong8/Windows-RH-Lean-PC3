@@ -1,0 +1,16 @@
+  ***   Warning: new stack size = 1200000000 (1144.409 Mbytes).
+  ***   Warning: new maximum stack size = 2000000000 (1907.349 Mbytes).
+  *** lfun: Warning: increasing stack size to 2000000000.
+  ***   at top-level: L2=lfun(lfuntwist(Lc,-38951),1.0,2)
+  ***                    ^--------------------------------
+  *** lfun: the PARI stack overflows !
+  current stack size: 2000000000 (1907.349 Mbytes)
+  [hint] you can increase 'parisizemax' using default()
+
+... skipping file 'C:\proj2\_rh14_zeroside\_c94_38951.gp'
+  ***   at top-level: m=if(sha>0,round(sqrt(sha)),-1)
+  ***                         ^-----------------------
+  *** _>_: forbidden comparison t_POL , t_INT.
+  ***   at top-level: ...m,"|",to,"|",m,"|",if(sha>0,sha-m*m,-1))
+  ***                                             ^---------------
+  *** _>_: forbidden comparison t_POL , t_INT.

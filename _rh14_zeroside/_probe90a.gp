@@ -1,0 +1,11 @@
+print("has ell2cover? ", #select(f->f=="ell2cover", names()));
+print("?ell2cover ->");
+print(ell2cover);
+print("---");
+E=ellinit([0,0,1,-1,0]);
+T=ellminimalmodel(ellinit(elltwist(E,-7)));
+print("T disc=",T.disc);
+C=ell2cover(T);
+print("type=",type(C)," len=",if(type(C)=="t_VEC",#C,"-"));
+print(C);
+quit;

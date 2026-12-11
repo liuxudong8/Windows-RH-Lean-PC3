@@ -1,0 +1,10 @@
+print("A start");
+forstep(d,-10003,-10009,-1, print(d));
+print("B start");
+forstep(d,-10003,-10009,-1, print("x",d));
+print("C start");
+forstep(d,-10003,-10009,-1, print("d=",d));
+print("D start");
+forstep(d,-10003,-10009,-1, print("d",d));
+print("done");
+quit;

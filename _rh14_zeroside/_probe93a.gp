@@ -1,0 +1,11 @@
+default(parisize,800000000)
+default(parisizemax,2000000000)
+default(realprecision,38)
+E1=ellinit([1,0,0,-2,1])
+print("cand A cond=",ellglobalred(E1)[1]," tors=",#elltors(E1)[1]," om=",E1.omega[1]," L(1)=",lfun(E1,1))
+E2=ellinit([0,1,1,-12,-21])
+print("cand B cond=",ellglobalred(E2)[1]," L(1)=",lfun(E2,1))
+E3=ellinit([0,1,1,-7,1])
+print("cand C cond=",ellglobalred(E3)[1]," L(1)=",lfun(E3,1))
+printf("61a1 tam="); E1m=ellminimalmodel(E1); print(ellglobalred(E1m)[3]," disc=",E1m.disc)
+quit

@@ -1,0 +1,11 @@
+E = ellinit([1,0,0,-2,-1]);
+print("curve=", [E.a1,E.a2,E.a3,E.a4,E.a6]);
+print("N=", ellglobalred(E)[1]);
+print("disc=", E.disc);
+print("omega=", E.omega[1]);
+print("Lp1=", ellL1(E,1));
+print("tors=", elltors(E)[1]);
+print("torsv=", elltors(E)[3]);
+print("root=", ellrootno(E));
+print("tam=", elltamagawa(E));
+print("local61=", elllocalred(E,61));

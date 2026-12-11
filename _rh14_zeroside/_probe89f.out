@@ -1,0 +1,32 @@
+sample Counter({'A_s0_even': 8, 'B_s0_odd': 8, 'C_s2_even': 8})
+got 24 err   ***   Warning: new stack size = 400000000 (381.470 Mbytes).
+  ***   Warning: new maximum stack size = 1500000000 (1430.511 Mbytes).
+
+
+group        cv        d tam_old tam_new
+A_s0_even    89    -8932      32      32 
+A_s0_even    89    -8447       2       2 
+A_s0_even    37    -6020       4       4 
+A_s0_even    37   -15143       4       4 
+A_s0_even    37   -15567       4       4 
+A_s0_even    37   -39283       4       4 
+A_s0_even    37   -24136       2       2 
+A_s0_even    43    -4084       2       2 
+B_s0_odd     37   -11523       4       4 
+B_s0_odd     37    -9960       2       2 
+B_s0_odd     43    -1739       8       8 
+B_s0_odd     37   -31956       1       1 
+B_s0_odd     43    -4692       2       2 
+B_s0_odd     37   -20599       1       1 
+B_s0_odd     43    -8483       2       2 
+B_s0_odd     37   -24891       1       1 
+C_s2_even    43    -4996       2       2 
+C_s2_even    37   -29715       4       4 
+C_s2_even    37   -17411       4       4 
+C_s2_even    37   -10219       4       4 
+C_s2_even    37   -11656       2       2 
+C_s2_even    89    -7919       2       2 
+C_s2_even    37    -2356       4       4 
+C_s2_even    37   -36227       4       4 
+
+mismatch 0 Counter()

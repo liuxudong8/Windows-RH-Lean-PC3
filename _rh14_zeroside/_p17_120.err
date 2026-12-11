@@ -1,0 +1,9 @@
+  ***   Warning: new stack size = 16000000000 (15258.789 Mbytes).
+  ***   Warning: new maximum stack size = 120000000000 (114440.918 Mbytes).
+  *** ellpadicL: Warning: increasing stack size to 32000000000.
+  *** ellpadicL: Warning: increasing stack size to 64000000000.
+  *** ellpadicL: Warning: increasing stack size to 120000000000.
+  ***   at top-level: print("p17 n=1: ",ellpadicL(E,17,1,0))
+  ***                                   ^--------------------
+  *** ellpadicL: not enough memory
+... skipping file 'C:\proj2\_rh14_zeroside\_e19_p17_120.gp'

@@ -1,0 +1,12 @@
+E = ellinit([0,1,1,0,0]);
+print("tors=", elltors(E));
+print("ison00=", ellisoncurve(E,[0,0]));
+print("h00=", ellheight(E,[0,0]));
+P = ellheegner(E);
+print("P=", P);
+print("isonP=", ellisoncurve(E,P));
+print("hP=", ellheight(E,P));
+print("P2=", ellmul(E,P,2));
+print("local43=", elllocalred(E,43));
+print("disc=", E.disc);
+print("cond=", ellglobalred(E)[1]);

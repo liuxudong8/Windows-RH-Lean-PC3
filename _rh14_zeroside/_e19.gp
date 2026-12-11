@@ -1,0 +1,13 @@
+default(parisize, 2G);
+default(parisizemax, 22G);
+E = ellinit([0,-1,1,-120,-2183]);
+print("N=", ellglobalred(E)[1]);
+p = 5;
+ap = ellap(E,p);
+print("ap=", ap, " ordinary=", ap%p!=0);
+gettime();
+L = ellpadicL(E, p, 3, 0);
+t = gettime();
+print("Lp=", L);
+print("v=", valuation(L));
+print("time_ms=", t);

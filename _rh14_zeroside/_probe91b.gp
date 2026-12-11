@@ -1,0 +1,18 @@
+default(parisize,1200000000);
+default(parisizemax,3000000000);
+default(realprecision,60);
+print("=== d=-1919 on 43a1 ===");
+E=ellinit([0,1,1,0,0]);
+Lc=lfuncreate(E);
+Lf=lfuntwist(Lc,-1919);
+print("L(0.9)=",lfun(Lf,0.9));
+print("L(1.0)=",lfun(Lf,1.0));
+print("L(1.1)=",lfun(Lf,1.1));
+print("L'(1)=",lfun(Lf,1.0,1));
+print("L''(1)=",lfun(Lf,1.0,2));
+print("ord0=",lfunorderzero(Lf));
+print("eps=",lfunlambda(Lf,1));
+print("=== control: d=-191 ===");
+Lg=lfuntwist(Lc,-191);
+print("L(1)=",lfun(Lg,1.0)," ord=",lfunorderzero(Lg));
+quit;

@@ -1,0 +1,14 @@
+print("V1");
+forstep(d,1,3,1,d);
+print("V2");
+for(d,1,3,d);
+print("V3");
+forstep(d,1,3,1,if(1,print(d)));
+print("V4");
+forstep(d,1,3,1,print(d));
+print("V5");
+for(d,1,3,print(d));
+print("V6");
+forstep(d,1,3,1, n++; n);
+print("end");
+quit;

@@ -1,0 +1,17 @@
+default(parisize,1500000000)
+default(parisizemax,2500000000)
+default(realprecision,50)
+E=ellinit([1,-2,0,0,1])
+T=ellminimalmodel(ellinit(elltwist(E,-2927)))
+R=ellrank(T,2)
+pts=R[4]
+print("pts=",pts)
+print("oncurve=",ellisoncurve(T,pts[1])," ",ellisoncurve(T,pts[2]))
+print("h1=",ellheight(T,pts[1])," h2=",ellheight(T,pts[2]))
+H=ellheightmatrix(T,pts)
+print("H=",H)
+print("det=",matdet(H))
+print("tam=",ellglobalred(T)[3]," cond=",ellglobalred(T)[1])
+print("nCv=",#ell2cover(T))
+print("disc_sign=",sign(T.disc)," om=",T.omega[1]," ncomp=",#T.omega)
+quit

@@ -1,0 +1,15 @@
+E = ellinit([0,0,1,1,0]);
+print("curve=", E.a1, E.a2, E.a3, E.a4, E.a6);
+G = ellglobalred(E);
+print("N=", G[1]);
+print("omega=", E.omega[1]);
+print("Lp1=", ellL1(E,1));
+print("L0=", ellL1(E,0));
+print("tors=", elltors(E)[1]);
+print("torsv=", elltors(E)[3]);
+print("root=", ellrootno(E));
+print("tam=", elltamagawa(E));
+P = ellheegner(E);
+print("P=", P);
+print("h=", ellheight(E,P));
+print("hP_prec64=", ellheight(E,P,64));

@@ -1,0 +1,10 @@
+default(parisize,800000000)
+default(parisizemax,2000000000)
+default(realprecision,38)
+E=ellinit([0,1,1,-12,-21])
+E=ellminimalmodel(E)
+print("67a1: cond=",ellglobalred(E)[1]," disc=",E.disc," tam=",ellglobalred(E)[3]," tors=",elltors(E)[1]," nTors=",#elltors(E)[1])
+print("  L(1)=",lfun(E,1)," Om=",E.omega[1]," rootno=",ellrootno(E))
+print("--- root numbers of twists ---")
+for(i=1,8, d=-([3,7,11,19,23,31,39,43][i]); if(isfundamental(d), print("  d=",d," kron(d,67)=",kronecker(d,67)," rootno(twist)=",ellrootno(ellinit(elltwist(E,d))))))
+quit

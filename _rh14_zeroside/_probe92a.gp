@@ -1,0 +1,12 @@
+default(parisize,1500000000);
+default(parisizemax,3500000000);
+default(realprecision,50);
+E=ellinit([0,1,1,0,0]);
+T=ellminimalmodel(ellinit(elltwist(E,-1919))); R=ellrank(T,2);
+print("d=-1919 bounds ",R[1]," ",R[2]," ; pts=",R[3]);
+print("  cond=",ellglobalred(T)[1]," tam=",ellglobalred(T)[3]," om=",T.omega[1]);
+T2=ellminimalmodel(ellinit(elltwist(E,-1835))); R2=ellrank(T2,2);
+print("d=-1835 bounds ",R2[1]," ",R2[2]," ; pts=",R2[3]);
+T3=ellminimalmodel(ellinit(elltwist(E,-1752))); R3=ellrank(T3,2);
+print("d=-1752 bounds ",R3[1]," ",R3[2]," ; pts=",R3[3]);
+quit;

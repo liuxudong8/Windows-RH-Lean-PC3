@@ -1,0 +1,16 @@
+default(parisize,1500000000);
+default(parisizemax,3500000000);
+default(realprecision,50);
+E37=ellinit([0,0,1,-1,0]);
+E43=ellinit([0,1,1,0,0]);
+E89=ellinit([1,-2,0,0,1]);
+L37=lfuncreate(E37);
+L43=lfuncreate(E43);
+L89=lfuncreate(E89);
+tt=getabstime(); Lf=lfuntwist(L43,-1919); o=lfunorderzero(Lf); print("43|-1919|",o,"|",getabstime()-tt);
+tt=getabstime(); Lf=lfuntwist(L43,-1835); o=lfunorderzero(Lf); print("43|-1835|",o,"|",getabstime()-tt);
+tt=getabstime(); Lf=lfuntwist(L37,-14735); o=lfunorderzero(Lf); print("37|-14735|",o,"|",getabstime()-tt);
+tt=getabstime(); Lf=lfuntwist(L37,-14664); o=lfunorderzero(Lf); print("37|-14664|",o,"|",getabstime()-tt);
+tt=getabstime(); Lf=lfuntwist(L37,-39944); o=lfunorderzero(Lf); print("37|-39944|",o,"|",getabstime()-tt);
+tt=getabstime(); Lf=lfuntwist(L37,-39860); o=lfunorderzero(Lf); print("37|-39860|",o,"|",getabstime()-tt);
+quit;

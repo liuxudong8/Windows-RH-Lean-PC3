@@ -1,0 +1,10 @@
+E=ellinit([0,0,1,-1,0]);
+Tw=ellminimalmodel(ellinit(elltwist(E,-4)));
+print("d=-4: ", elllocalred(Tw,2));
+print("global: ", ellglobalred(Tw));
+print("cond: ", Tw.conductor);
+Tw2=ellminimalmodel(ellinit(elltwist(E,-3)));
+print("d=-3 p=3: ", elllocalred(Tw2,3));
+print("d=-3 p=2: ", elllocalred(Tw2,2));
+print("cond: ", Tw2.conductor);
+quit;
