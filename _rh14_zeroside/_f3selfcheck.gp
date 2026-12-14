@@ -1,0 +1,16 @@
+read("_f3sat.gp");
+E0 = ellinit([0,0,1,-1,0]);
+d = -39944;
+Etw = elltwist(E0,d);
+ai = [Etw[1],Etw[2],Etw[3],Etw[4],Etw[5]];
+E = ellinit(Etw);
+NE = ellglobalred(E)[1];
+r = ellrank(E,2);
+P = r[4][1];
+T = ellmul(E,P,3);
+print("certify(P)  = ", certify(Etw,ai,P,d,NE));
+print("certify(3P) = ", certify(Etw,ai,T,d,NE));
+print("--- 逐素数检查 P ---");
+forprime(p=5,60, if(d%p!=0 && NE%p!=0, N=ellcard(Etw,p); g=ellgroup(Etw,p); if(N%3==0 && #g[1]==1, A=ellinit(ai,p); W=ellmul(A,P,N/3); print("p=",p," N=",N," W_is_O=",#W==1)); ));
+print("--- 逐素数检查 3P ---");
+forprime(p=5,60, if(d%p!=0 && NE%p!=0, N=ellcard(Etw,p); g=ellgroup(Etw,p); if(N%3==0 && #g[1]==1, A=ellinit(ai,p); W=ellmul(A,T,N/3); print("p=",p," N=",N," W_is_O=",#W==1)); ));

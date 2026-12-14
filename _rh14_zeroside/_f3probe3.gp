@@ -1,0 +1,14 @@
+E0 = ellinit([0,0,1,-1,0]);
+E = elltwist(E0,-95);
+print("E.a = ", E.a[1..5]);
+Ep = ellinit([E.a[1],E.a[2],E.a[3],E.a[4],E.a[5]], 7);
+print("card p=7 : ", ellcard(Ep));
+g = ellgroup(Ep,1);
+print("cyc=", g[1], "  gens=", g[2]);
+P1 = [-76,133]; P2 = [285,4465];
+g1 = g[2][1];
+print("ord(g1) = ", ellorder(Ep,g1));
+print("ord(P1) = ", ellorder(Ep,P1));
+print("ord(P2) = ", ellorder(Ep,P2));
+print("log P1 = ", elllog(Ep,P1,g1));
+print("log P2 = ", elllog(Ep,P2,g1));

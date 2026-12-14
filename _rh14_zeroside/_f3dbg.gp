@@ -1,0 +1,11 @@
+read("_f3sat.gp");
+E0 = ellinit([0,0,1,-1,0]);
+d = -39944;
+Etw = elltwist(E0,d);
+E = ellinit(Etw);
+print("E.a = ", [Etw[1],Etw[2],Etw[3],Etw[4],Etw[5]]);
+r = ellrank(E,2);
+print("r = ", r);
+print("#r[4] = ", #r[4]);
+NE = iferr(ellglobalred(E)[1], E, 0);
+print("NE = ", NE, "  type = ", type(NE));

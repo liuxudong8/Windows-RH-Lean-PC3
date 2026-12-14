@@ -1,0 +1,10 @@
+E0 = ellinit([0,0,1,-1,0]);
+print("E0 cond=", ellglobalred(E0)[1], " tors=", elltors(E0)[1]);
+E = elltwist(E0,-95);
+print("[elltwist] cond=", ellglobalred(E)[1], " tors=", elltors(E)[1], " ai=", ellinit(E).a);
+r = ellrank(E,2);
+print("rank=", r[1], " s=", r[2], " #pts=", #r[4]);
+for(i=1,#r[4], print("  P",i," = ", r[4][i]));
+Ep = ellinit(E,7);
+g = ellgroup(Ep,1);
+print("p=7 card=", ellcard(Ep), " cyc=", g[1], " gens=", g[2]);

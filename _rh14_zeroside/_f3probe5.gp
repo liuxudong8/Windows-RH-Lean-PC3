@@ -1,0 +1,14 @@
+plist = [5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149];
+E0 = ellinit([0,0,1,-1,0]);
+Em = vector(#plist, i, ellinit([0,0,1,-1,0], plist[i]));
+d = -95;
+E = elltwist(E0, d);
+r = ellrank(E,2);
+P1 = r[4][1]; P2 = r[4][2];
+print("P1=",P1,"  P2=",P2);
+for(j=1, #plist, p = plist[j]; Ep = elltwist(Em[j], d); N = ellcard(Ep); g = ellgroup(Ep,1); print("p=",p," N=",N," 3|N=",N%3==0," cyc=",g[1]," #gen=",#g[2]));
+S = elladd(E, ellmul(E,P1,1), ellmul(E,P2,1));
+print("S = ", S);
+Ep = elltwist(Em[3], d); print("p=11 N=",ellcard(Ep)," group=",ellgroup(Ep,1));
+G = ellgroup(Ep,1)[2][1];
+print("log = ", elllog(Ep, S, G), "  N = ", ellcard(Ep));
