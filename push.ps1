@@ -85,9 +85,14 @@ if (Test-Path -LiteralPath $bsdSrc) {
 #    /XD __pycache__：Python 缓存不入库；
 #    /XF ~$* *.pkl _rowsrc_frontier.json _main_closure.txt _rowsrc_closure.txt：
 #    Word 锁文件、pickle 索引与三份可再生的闭包转储（合计约 130 MB）不入库。
+#    2026-12-14 追加：本目录下 21,510 个文件里有 20,715 个是 PARI/GP 批量跑的瞬时产物
+#    （.gp 7405 / .out 6924 / .err 5998 / .res 377 / .log 11，占文件数 96.3%），
+#    逐批入 git 会把每次 commit 推到两万文件量级。按扩展名整体排除。
+#    这里刻意不用一条 "_*" 通配：那会连带清掉 _20_appendix.md、_20_draft.md（正文草稿）、
+#    420 个 _*.py（可复跑脚本）与 2 个 _*.pdf，这些是要留的。保留：_*.py/_*.md/_*.txt/_*.json/_*.png。
 $rh14Src = "C:\proj2\_rh14_zeroside"
 if (Test-Path -LiteralPath $rh14Src) {
-    & "C:\Windows\System32\robocopy.exe" $rh14Src (Join-Path $repo "_rh14_zeroside") /E /XD __pycache__ pari-win /XF "~`$*" "*.pkl" "_rowsrc_frontier.json" "_main_closure.txt" "_rowsrc_closure.txt" /NFL /NDL /NJH /NJS /NP | Out-Null
+    & "C:\Windows\System32\robocopy.exe" $rh14Src (Join-Path $repo "_rh14_zeroside") /E /XD __pycache__ pari-win /XF "~`$*" "*.pkl" "_rowsrc_frontier.json" "_main_closure.txt" "_rowsrc_closure.txt" "_*.gp" "_*.out" "_*.err" "_*.res" "_*.log" /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { Write-Host "robocopy _rh14_zeroside FAILED ($LASTEXITCODE)" -ForegroundColor Red; exit 1 }
     Write-Host ("  _rh14_zeroside: {0} 个文件 → 仓库 _rh14_zeroside\" -f (Get-ChildItem $rh14Src -Recurse -File).Count)
 } else {
