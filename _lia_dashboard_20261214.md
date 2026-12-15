@@ -1256,3 +1256,78 @@ C₁ < (1.518633 − 0.76121) / 0.12143 ≈ 6.24
 
 - `lake build BSD` 8851 jobs 通过；`sha_bound_one_from_chain`、`sha11_one_of_grh_fine_bsd_389`
   闭包仍为 `[propext, Classical.choice, Quot.sound] + Curve389a1 + hyp389 + ShaPOrder`。
+
+## §27 M(10⁷) 也做成证书（环 2 的 (d) 消掉）
+
+§26 里 `M = 0.76121` 还只是一个从 g5 判定表抄来的字面量。现在它和 `Ω`、`Reg` 同级：
+**外部复算 + JSON 证书 + Lean 侧只保留一个上界字面量**。
+
+### 27.1 数学口径
+
+Mellin 尾界里的 `M` 是
+
+```
+M(t₀) = ½ ∫₁^{t₀} S(x) d((log x)²/x)  = ½ Σ_{n<t₀} S(n) w(n),   S(n)=Σ_{m≤n} a_m
+```
+
+其中 `w(n) = f(n) − f(n+1)`、`f(x) = (log x)²/x`。关键实现选择：用望远镜
+
+```
+Σ_{n<t₀} S(n)(f(n) − f(n+1)) = Σ_{m<t₀} a_m (f(m) − f(t₀))
+```
+
+把"先求前缀和再逐点加权"变成**单次扫描**，每项一次 `log`。`a_n` 来自 PARI
+`lfunan(lfuncreate(E), 10^7)`（约 8.4 秒；抽查 `a₅=−3, a₇=−5, a₁₃=−3, a₃₈₉=+1` 全对）。
+
+### 27.2 三个 checkpoint（同一遍扫描同时取）
+
+| t₀ | M(t₀) | S(t₀−1) |
+|---|---|---|
+| 10⁵ | 0.78292811389264775829 | −15,242 |
+| 10⁶ | 0.75816566043168689900 | 31,628 |
+| 10⁷ | 0.76121001436094796273 | 235,509 |
+
+- 与 g5 表 `0.76121` 差 **+1.44×10⁻⁸**（表值只写到 5 位小数）；
+- 相邻差分 `M(10⁶)−M(10⁵) = −0.024762`、`M(10⁷)−M(10⁶) = +0.003044`，与
+  `O((log t₀)²/√t₀)` 的收敛速率同量级；
+- 经验上界 `C₁^emp = sup_{m≥3} |S(m)|/(√m log²m) = 1.4350654947353937`，
+  三个 checkpoint 数值相同 ⇒ 最大值在很早期就达到，`C₁ ≤ 5` 有 3.5 倍余量。
+
+### 27.3 一个必须改的方向问题
+
+真值 `0.7612100143…` **严格大于** `0.76121`。Lean 侧原来是 `Mnum389 := 76121/100000`，
+这会把 `Mbound389` 低估一点（虽然结论仍成立），但方向是错的——上界不能往下取整。
+已改为 **`76122/100000`**（上取整）：
+
+```
+M + E(5) ≤ 0.76122 + 0.6073 = 1.36852 ≤ 1.3686,   N₀ = 1.8024 < 2,   #Ш ≤ 1
+```
+
+docstring 里写明"方向是有意的"，免得以后有人看到 `76122` 以为是手抖。
+
+### 27.4 产物与验收
+
+- `certs/gen_mellin.py`（`--emit` 写 JSON，`--skip-compute` 复用 `certs/MELLIN-389.raw.txt`）；
+- `certs/MELLIN-389.json`，schema `bsd-mellin-m/0.1`，与 `NUMERIC-389.json` 同规格
+  （marks + chosen + 四项 check + 自哈希），`sha256` 前缀 `4c5d23f6c341db71…`；
+- 四项 check 全绿：`M < 0.76122`、`|M−0.76121| < 1e−5`、`M+E < 2·Ω·Reg_min`、`C₁^emp < 5`；
+- Lean 侧改动仅一个数字 + docstring；`lake build BSD` 8851 jobs 通过，
+  `sha_bound_one_from_chain` / `sha11_one_of_grh_fine_bsd_389` 闭包不变
+  （`[propext, Classical.choice, Quot.sound] + Curve389a1 + hyp389 + ShaPOrder`）。
+
+### 27.5 环 2 现在的欠账清单
+
+| 输入 | 状态 |
+|---|---|
+| `Ω`、`Reg` 的数值 | **已证书化**（`NUMERIC-389.json`，有理端点 + kernel 验） |
+| `M(10⁷)` | **已证书化**（`MELLIN-389.json`，本 §） |
+| (b) `|Σ_{n≤x}a_n| ≤ C₁√x log²x` | 真·分析缺口，mathlib 无显式公式/无零点区 |
+| (c) Mellin 积分恒等式 | 真·分析缺口，mathlib 无自守 L 的 Mellin 变换 |
+
+即：三个数值输入全部落地为可复算证书，剩下两个是纯分析，**不再是"数从哪来"的问题**。
+
+### 27.6 两个 GP 坑（记下来免得再踩）
+
+- `for(...)` **必须写在一行内**；跨行会被 GP 当成语句结束，报
+  `syntax error, unexpected end of file`，而 `gp -q` 的退出码仍是 0，脚本只会看到"没有 MARK 行"。
+- `Strprintf` + `fileopen` 用反斜杠路径会出错；改 `print("MARK ...")` 到 stdout 由 PowerShell 捕获。
