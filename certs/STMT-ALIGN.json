@@ -26,6 +26,10 @@
           "5": 9,
           "7": 13
         },
+        "claimed_heights": [
+          0.32700077365160496,
+          0.47671165934373955
+        ],
         "claimed_points_on_curve": [
           true,
           true
@@ -43,6 +47,11 @@
           ]
         ],
         "generators_equal_claimed": true,
+        "height_matrix_entries": [
+          0.32700077365160496,
+          0.058522674844878955,
+          0.47671165934373955
+        ],
         "minimal_ainvs": [
           0,
           1,
@@ -52,6 +61,7 @@
         ],
         "rank": 2,
         "rank_lower_via_descent": 2,
+        "real_period_full": 4.98042512171011,
         "regulator_det_height": "0.152460177943143751624324757049455823243727077486630817840281",
         "torsion_order": 1,
         "torsion_structure": "[]"
@@ -83,6 +93,9 @@
           "5": 8,
           "7": 9
         },
+        "claimed_heights": [
+          0.05111140823996884
+        ],
         "claimed_points_on_curve": [
           true
         ],
@@ -95,6 +108,11 @@
           ]
         ],
         "generators_equal_claimed": true,
+        "height_matrix_entries": [
+          0.05111140823996884,
+          0.05111140823996884,
+          0.05111140823996884
+        ],
         "minimal_ainvs": [
           0,
           0,
@@ -104,6 +122,7 @@
         ],
         "rank": 1,
         "rank_lower_via_descent": 1,
+        "real_period_full": 5.986917292463919,
         "regulator_det_height": "0.0511114082399688402358860997569420216095382022808529642492428",
         "torsion_order": 1,
         "torsion_structure": "[]"
@@ -130,8 +149,71 @@
     "none": "两侧都没有，属于引用（文献/LMFDB）",
     "par": "PARI/GP 2.19.x 复算，数值证据，不是证明"
   },
+  "lmfdb_anchors": {
+    "37a1": {
+      "L1": 0.305999773834,
+      "ainvs": [
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
+      "conductor": 37,
+      "cremona_label": "37a1",
+      "disc": 37,
+      "j_invariant": "110592/37",
+      "lmfdb_label": "37.a1",
+      "mwgens": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": 1,
+      "real_period": 5.98691729246392,
+      "regulator": 0.05111140824,
+      "sha_an": 1,
+      "sha_exact": true,
+      "tamagawa_product": 1,
+      "torsion_order": 1,
+      "url": "https://www.lmfdb.org/EllipticCurve/Q/37/a/1"
+    },
+    "389a1": {
+      "ainvs": [
+        0,
+        1,
+        1,
+        -2,
+        0
+      ],
+      "conductor": 389,
+      "cremona_label": "389a1",
+      "disc": 389,
+      "j_invariant": "1404928/389",
+      "lmfdb_label": "389.a1",
+      "mwgens": [
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "rank": 2,
+      "real_period": 4.98042512171,
+      "regulator": 0.152460177943,
+      "sha_an": 1,
+      "sha_exact": false,
+      "tamagawa_product": 1,
+      "torsion_order": 1,
+      "url": "https://www.lmfdb.org/EllipticCurve/Q/389/a/1"
+    }
+  },
   "schema": "bsd-stmt-align/0.1",
-  "sha256_of_body": "62798858c816810a5e4d9c790ecd03c89b53422d1c48069838cf8d584bb06f85",
+  "sha256_of_body": "2d9f3500a5df327a97a4200df043a6a8ed8ecb68713fc79a0543fe6bf0e75409",
   "toNat_trap": {
     "forbidden_form": "mwRank W = 2",
     "published_form": "mwRankCard W = (2 : Cardinal)，即 Module.rank ℤ E(ℚ) = 2",

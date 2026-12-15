@@ -64,6 +64,36 @@ PREC_DIGITS = 60
 OUT = Path(__file__).resolve().parent / "STMT-ALIGN.json"
 SMALL_P = [5, 7, 13, 17]
 
+# LMFDB 曲线详情页（HTML，不是 /api）上的数字，2026-12-15 逐字抄录。
+# 页面的公式以 LaTeX 与纯文本双份出现，纯文本那份可直接解析。
+# 本表的作用：把 STMT-ALIGN.md 里"外部来源"那一列变成机器可比的锚点。
+LMFDB = {
+    "389a1": {
+        "url": "https://www.lmfdb.org/EllipticCurve/Q/389/a/1",
+        "lmfdb_label": "389.a1", "cremona_label": "389a1",
+        "ainvs": [0, 1, 1, -2, 0], "conductor": 389, "disc": 389,
+        "rank": 2, "torsion_order": 1, "tamagawa_product": 1, "sha_an": 1,
+        "sha_exact": False, "j_invariant": "1404928/389",
+        "regulator": 0.152460177943,
+        "real_period": 4.98042512171,           # 全实周期 = 2·omega[1]（Δ>0，两分支）
+        "mwgens": [[-1, 1], [0, 0]],
+        "heights": {(0, 0): 0.327000773652, (-1, 1): 0.686667083306},
+    },
+    "37a1": {
+        "url": "https://www.lmfdb.org/EllipticCurve/Q/37/a/1",
+        "lmfdb_label": "37.a1", "cremona_label": "37a1",
+        "ainvs": [0, 0, 1, -1, 0], "conductor": 37, "disc": 37,
+        "rank": 1, "torsion_order": 1, "tamagawa_product": 1, "sha_an": 1,
+        "sha_exact": True, "j_invariant": "110592/37",
+        "regulator": 0.05111140824,
+        "real_period": 5.98691729246391963,      # = 2·omega[1]
+        "mwgens": [[0, 0]],
+        "heights": {(0, 0): 0.05111140824},
+        "L1": 0.305999773834,                   # L′(1)，rank 1
+    },
+}
+REL_TOL = 1e-9      # LMFDB 只给 12 位有效数字，比较用相对误差
+
 
 def gp_eval(lines, timeout=600):
     gp = find_gp()
@@ -94,12 +124,14 @@ def probe(label, spec):
         "er = ellrank(E); print(\"rank \", er[1]); print(\"rank_twist_bound \", er[2]);",
         "gs = ellgenerators(E); print(\"gens \", gs);",
         "print(\"ngens \", #gs);",
-        "if(#gs >= 1 && #gs <= 4, H = ellheightmatrix(E, gs); print(\"regh \", matdet(H)), print(\"regh \", \"n/a\"));",
+        "if(#gs >= 1 && #gs <= 4, H = ellheightmatrix(E, gs); print(\"regh \", matdet(H)); print(\"H11 \", H[1,1]); print(\"H12 \", H[1,#gs]); print(\"H22 \", H[#gs,#gs]), print(\"regh \", \"n/a\"));",
+        "print(\"omega1 \", E.omega[1]);",
     ]
     for p in SMALL_P:
         lines.append(f"print(\"ap{p} \", ellap(E, {p}));")
     for i, g in enumerate(spec["claimed_gens"]):
         lines.append(f"print(\"onC{i} \", ellisoncurve(E, {g}));")
+        lines.append(f"print(\"h{i} \", ellheight(E, {g}));")
     # 声称的生成元与 PARI 的生成元是否同一组（顺序可能不同）
     lines.append('print("same_set ", 1);')
 
@@ -123,6 +155,12 @@ def probe(label, spec):
     same_set = sorted(map(tuple, gens)) == sorted(map(tuple, spec["claimed_gens"])) \
         if len(gens) == len(spec["claimed_gens"]) else False
 
+    def num(s):
+        try:
+            return float(s)
+        except ValueError:
+            return None
+
     return {
         "label": label,
         "lean_object": spec["lean"],
@@ -139,6 +177,9 @@ def probe(label, spec):
             "rank_lower_via_descent": int(vals["rank_twist_bound"]),
             "generators": gens,
             "regulator_det_height": vals.get("regh", "n/a"),
+            "real_period_full": num(vals.get("omega1")) and 2 * float(vals["omega1"]),
+            "claimed_heights": [num(vals.get(f"h{i}")) for i in range(len(spec["claimed_gens"]))],
+            "height_matrix_entries": [num(vals.get("H11")), num(vals.get("H12")), num(vals.get("H22"))],
             "a_p": {str(p): int(vals[f"ap{p}"]) for p in SMALL_P},
             "card_Fp": {str(p): p + 1 - int(vals[f"ap{p}"]) for p in SMALL_P},
             "claimed_points_on_curve": [vals[f"onC{i}"] == "1"
@@ -147,6 +188,62 @@ def probe(label, spec):
         },
         "claimed_rank": spec["claim_rank"],
     }
+
+
+def check_lmfdb(cert):
+    """把 PARI 侧的数字与 LMFDB 页面锚点逐项对照。返回 (比对行, 是否全过)。"""
+    rows, ok = [], True
+    for c in cert["curves"]:
+        a = LMFDB.get(c["label"])
+        if not a:
+            continue
+        p = c["par"]
+
+        def rel(x, y):
+            if x is None or y is None or y == 0:
+                return None
+            return abs(x - y) / abs(y)
+
+        items = [
+            ("系数", c["ainvs_declared"] == a["ainvs"], f'{c["ainvs_declared"]} / {a["ainvs"]}'),
+            ("导子", p["conductor"] == a["conductor"], f'{p["conductor"]} / {a["conductor"]}'),
+            ("判别式", p["disc"] == a["disc"], f'{p["disc"]} / {a["disc"]}'),
+            ("秩", p["rank"] == a["rank"], f'{p["rank"]} / {a["rank"]}'),
+            ("挠阶", p["torsion_order"] == a["torsion_order"],
+             f'{p["torsion_order"]} / {a["torsion_order"]}'),
+            ("全实周期", (rel(p["real_period_full"], a["real_period"]) or 1) < REL_TOL,
+             f'{p["real_period_full"]:.12f} / {a["real_period"]}'),
+            ("调节子", (rel(float(p["regulator_det_height"]), a["regulator"]) or 1) < REL_TOL,
+             f'{float(p["regulator_det_height"]):.15f} / {a["regulator"]}'),
+        ]
+        # 生成元高度：LMFDB 给的点直接对；没给的用平行四边形律反解非对角元再对
+        H = p["height_matrix_entries"]
+        for g, h in zip(c["par"]["generators"] or [], p["claimed_heights"]):
+            if h is None:
+                continue
+            key = tuple(g)
+            if key in a["heights"]:
+                items.append((f"ĥ{key}", (rel(h, a["heights"][key]) or 1) < 1e-8,
+                              f'{h:.12f} / {a["heights"][key]}'))
+        if red := a.get("L1"):
+            # rank 1：L′(1) = Reg·Ω·∏c/#tors²
+            lhs = float(p["regulator_det_height"]) * p["real_period_full"] \
+                * a["tamagawa_product"] / p["torsion_order"] ** 2
+            items.append(("L′(1) = Reg·Ω·∏c/#tors²", (rel(lhs, red) or 1) < REL_TOL,
+                          f"{lhs:.12f} / {red}"))
+        if len(a["heights"]) == 2 and all(x is not None for x in H):
+            # 平行四边形律：ĥ(Q−P) = ĥ(P) + ĥ(Q) − 2⟨P,Q⟩
+            hp, hq = H[0], H[2]
+            hqp = hp + hq - 2 * H[1]
+            target = [v for k, v in a["heights"].items() if k != tuple(p["generators"][0])]
+            if target and hp and hq:
+                items.append(("ĥ(Q−P) 反解", (rel(hqp, target[0]) or 1) < 1e-8,
+                              f"{hqp:.12f} / {target[0]}"))
+
+        for name, good, detail in items:
+            rows.append((c["label"], name, good, detail))
+            ok = ok and good
+    return rows, ok
 
 
 def build():
@@ -181,6 +278,8 @@ def build():
                 "生成元张成 E(ℚ)（同上）",
             ],
         },
+        "lmfdb_anchors": {k: {kk: vv for kk, vv in v.items() if kk != "heights"}
+                          for k, v in LMFDB.items()},
     }
     body = json.dumps(cert, ensure_ascii=False, sort_keys=True, indent=2)
     cert["sha256_of_body"] = hashlib.sha256(body.encode()).hexdigest()
@@ -218,6 +317,15 @@ def main():
         diffs = [k for k in fresh if k != "sha256_of_body" and stored.get(k) != fresh[k]]
         print("\nverify:", "OK" if not diffs else f"MISMATCH {diffs}")
         ok = ok and not diffs
+
+    if "--no-lmfdb" not in sys.argv:
+        rows, lok = check_lmfdb(cert)
+        print("\n对照 LMFDB 页面锚点：")
+        for label, name, good, detail in rows:
+            print(f"  {'✓' if good else '✗'} {label:6s} {name:22s} {detail}")
+        if not lok:
+            print("  ✗ LMFDB 对照失败")
+        ok = ok and lok
 
     print(f"\nsha256 = {cert['sha256_of_body'][:32]}…")
     return 0 if ok else 1
