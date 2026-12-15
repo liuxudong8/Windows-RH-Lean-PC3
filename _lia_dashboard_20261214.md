@@ -1623,3 +1623,54 @@ Stoll 近似平行四边形律在 Mathlib 里原先缺的三块，至此都补�
 
 `BSD/Main.lean` 已加 `import BSD.Parallelogram`。下一步（真正还挡路的）：`rank ≤ 2` 仍缺
 Stoll 第 1 条（`E(ℚ)/2E(ℚ)` 有限，2-下降）与 Néron–Tate 高度在 Lean 里的构造。
+
+## §32 Stoll 第 1 条拆账：把它的纯算术一半变成定理（`BSD/DescentBound.lean`）
+
+Stoll 第 1 条（"`E(ℚ)/2E(ℚ)` 有限 + 2-下降"）在现有代码里被压成一条 axiom：
+
+    `SelmerLayer.sel2_rank_bound (E) : 2 ^ Rank E ℚ ≤ SelPOrder E 2`
+
+它同时装着三件互不相同的事：(i) `E[2](ℚ) = 0`（故 `#E(ℚ)/2E(ℚ) = 2^rank`）；
+(ii) Kummer 单射 `E(ℚ)/2E(ℚ) ↪ Sel₂`；(iii) `Sel₂` 的有限性。
+本节的判断：三件里只有 (iii) 的**算术内核**今天能真证，其余两件要 Mordell–Weil 群对象与
+Galois 上同调，库内都没有。所以本节只做能做的，并把剩下两件的提及面写清楚。
+
+### 32.1 四条定理（`namespace BSD.DescentBound`）
+
+| 定理 | 内容 | 闭包 |
+|---|---|---|
+| `mem_cand_of_squarefree` | `Squarefree n` ∧ 素因子 ⊆ `S` ⟹ `n ∈ cand S` | 逻辑公理 |
+| `sunit_squareclass_finite` | `∃ L, L.card ≤ 2^|S| ∧ 所有 S-无平方 `n` 都 ∈ L` | 逻辑公理 |
+| `rank_le_of_sel_cand` | `SelPOrder E 2 ≤ 2·#(cand S)` ⟹ `Rank E ℚ ≤ |S|+1` | + `Rank`/`SelPOrder`/`sel2_rank_bound` |
+| `rank_le_three_389` | `… ≤ 2·#(cand {2,389})` ⟹ `Rank 389a1 ℚ ≤ 3` | 同上 |
+
+`cand S := S.powerset.image (fun T => T.prod id)`，即 `∏_{p∈T} p`（`T ⊆ S`）——平方类代表元候选集。
+
+### 32.2 真内容在哪
+
+`mem_cand_of_squarefree` 是唯一有数学内容的：无平方因子数等于其素因子之积
+（`Nat.prod_primeFactors_of_squarefree`），而素支撑 ⊆ `S` ⟹ 该乘积就是 `S` 的某个子集的乘积。
+这就是 "`ℚ*/ℚ*² ∩ S-单位` 有限" 的全部——唯一分解 + 无平方性，不需要类群或 Dirichlet。
+`card_cand_le : #(cand S) ≤ 2^|S|` 是 `Finset.card_image_le ∘ Finset.card_powerset`。
+
+### 32.3 口径（别把这条算成 Stoll 第 1 条）
+
+- 候选集给 `#Sel₂ ≤ 2·#(cand S) ≤ 2^{|S|+1}`；389a1 上 `S = {2,389}`（`2N = 778`）⟹ `#Sel₂ ≤ 8`
+  ⟹ `rank ≤ 3`。**不是 2。**
+- 8 砍到 4 靠 `p = 2, 389` 与 `∞` 处的局部可解性（Hilbert 符号 / `ℚ₂` 上四次型可解性）。
+  那是真计算，`ℚ₂` 的局部可解性在 Lean 里不可判定性地展开，只能走"外部证书 + 核验"。
+- 现有的 `rank ≤ 2`（`RankTwo389.rank_le_two_389`）走的是另一条更省事的路：
+  `sel2_order_four_389 : SelPOrder 389a1 2 = 4`（精确等式，数据锚点，G4 纯 Python 复算）。
+  本节**不动**它，只是把"有限性"这一半从 axiom 里拿出来变成定理——axiom 条数不变（616），
+  但 `sel2_rank_bound` 不再是"唯一的降落入口"。
+
+### 32.4 剩下的真缺口（照实记）
+
+1. `E[2](ℚ) = 0` 与 `#(E/2E) = 2^rank`：需要 Mordell–Weil 群对象（`Rank` 现在是裸 axiom 函数，
+   库内没有 `E(ℚ)` 这个群）。等价工作量 = Néron–Tate 高度机器那条线。
+2. Kummer 单射：需要 Galois 上同调 `H¹(ℚ, E[2])` 与 Kummer 正合列。
+3. `Sel₂` 有限：本节给出了"候选集有限"（真定理）；"`Sel₂` 落进候选集"仍是 axiom，形状为
+   `SelPOrder E 2 ≤ 2·#(cand S)`。
+4. 389a1 的 8 → 4：局部可解性证书（PARI `ellrank`/`ell2cover` 或自写二次型判定），待做。
+
+`lake build BSD` 8856 jobs 通过；`BSD/Main.lean` 已 import `BSD.DescentBound`。
