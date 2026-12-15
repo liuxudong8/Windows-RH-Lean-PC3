@@ -1563,3 +1563,63 @@ Stoll 近似平行四边形律在 Mathlib 里原先缺的三块，至此都补�
 剩下的不是数学：把 `x(P+Q) = addX x₁ x₂ (slope …)` 与群律里的 `Point.add` 定义对齐
 （纯 API 搬运，`Affine.Point.add_some` 情形分裂），以及把两条界组合成
 `|h(P+Q)+h(P−Q) − 2hP − 2hQ| ≤ C` 的最终陈述（代数组合，常数显式）。
+
+## §31 块 (i′) 收尾：群律对齐 + 平行四边形两面夹（`BSD/Parallelogram.lean`，163 行）
+
+§30 末尾留的两件"不是数学"的活，本节做完：把 `x(P+Q)` 与群律 `Point.add` 的定义对齐，
+然后把 §29/§30 的两条界组合成 Stoll 的近似平行四边形律。`lake build BSD` 8855 jobs 通过。
+
+### 31.1 四条定理
+
+| 定理 | 陈述落点 |
+|---|---|
+| `xRep_add_some_left` | `x(P+Q) = addX x₁ x₂ (slope x₁ x₂ y₁ y₂)`，`x₁ ≠ x₂` |
+| `xRep_add_neg_some_left` | 同上，`P + (−Q)` 一侧（`neg_some` 后归约） |
+| `parallelogram_upper` | `∃ C, s ≤ 4(u+v) + C`，`C = 6·totalWeight·log2 + 2|C₁|` |
+| `parallelogram_lower` | `∃ C, u+v ≤ s + C`，`C = 3·totalWeight·log2 + |C₁|` |
+
+其中 `u = h₁x_P`、`v = h₁x_Q`、`s = h₁x(P+Q) + h₁x(P−Q)`，`C₁` 是 Mathlib
+`abs_logHeight_addSubMap_sub_two_mul_logHeight_le` 的常数（`addSubMap` 二次性）。
+四条定理的 axiom 闭包全为 `[propext, Classical.choice, Quot.sound]`（`BSD/_check_parallelogram.lean` 实测）。
+
+### 31.2 两条链
+
+上界：`s ≤ 2h(mid)+2Wlog2`（反向界 ×2，`vec_swap` 换序）→ `= 2h(addSubMap∘sym2x)+2Wlog2`
+→ `≤ 4h(sym2x)+2|C₁|+2Wlog2`（`hC₁` 两分量）→ `≤ 4(u+v)+6Wlog2+2|C₁|`（正向尖界）。
+
+下界：`u+v ≤ 2h(sym2x)+2Wlog2`（反向界 ×2）→ `≤ h(mid)+|C₁|+2Wlog2` → `≤ s+3Wlog2+|C₁|`。
+关键一步是把 `h(mid)`（字面 `![x₊x₋, x₊+x₋, 1]`）与 `h(addSubMap∘sym2x)` 用
+`logHeight_addSubMap_sym2x_eq` 铆成一条等式 `heq` 交给 `linarith`——两个 `have` 分处两侧时
+`linarith` 看不见它们相等，必须显式给等式。
+
+### 31.3 诚实口径（不得升级为"已证平行四边形律"）
+
+拿到的是 `(u+v) − C ≤ s ≤ 4(u+v) + C`，即**系数损失一半**；真律是 `s = 2(u+v) + O(1)`。
+差的那一半等价于**水平 0 的反向界** `h₁a ≤ h[ab:a+b:1]`（常数 0）：我们的反向界常数是
+`W·log2 > 0`，且逐位看因子 2 是真的需要（阿基米德位只有 `|a|² ≤ 2|a|N`，只能开出一个 `|a|`）。
+这是已知缺口，不是漏做。若下游下降法容不下这个 2，需要另找水平 0 反向界或改走 bidegree (2,2) 尖锐界。
+
+### 31.4 本轮三个坑（复用价值高）
+
+- **olean 陈旧**：改了 `BSD/Bidegree11.lean` 源码（去假设）后 `lake env lean X.lean` 仍拿到旧签名
+  （`le_logHeight_three_mul_add` 显示成带 `a≠0, b≠0, a+b≠0`）。必须 `lake build BSD.Bidegree11`
+  刷新 olean 再看报错，否则会照旧签名改出一堆假错。
+- **`set` 的 fvar 不透 rw**：`set P : Point := some x₁ y₁ h₁` 之后 `rw [sym2x_some_some]` 匹配不上
+  `P.sym2x Q`（`rw` 按语法匹配，不 zeta 展开局部定义）。改成把 `some x₁ y₁ h₁` 字面写进 `have` 的
+  陈述与目标里，一条都不用 `set`。
+- **`abs_le.mp` 两分量**：`.2` 是 `h − 2h ≤ C₁`（配 `le_abs_self C₁` 得 `≤ |C₁|`），
+  `.1` 是 `−C₁ ≤ h − 2h`（同样配 `le_abs_self`，不是 `neg_abs_le`——`neg_abs_le` 给 `−|C₁| ≤ C₁`
+  方向正好反）。
+
+### 31.5 块状态表（更新）
+
+| 块 | 状态 |
+|---|---|
+| (i) `addSubMap ∘ sym2x = d²·(c₀,c₁,c₂)` | 已完成（§28） |
+| (ii) 尖锐 bidegree (1,1) 上界 | 已完成（§29） |
+| (i′) `d²` 约掉 + 接回 `Projectivization.logHeight` | 已完成（§30） |
+| (iii) 反向 `h₁(P) ≤ h(sym2x) + O(1)` | 已完成（§30） |
+| (iv) 群律对齐 + 平行四边形两面夹 | **本节完成**（系数损失一半，见 31.3） |
+
+`BSD/Main.lean` 已加 `import BSD.Parallelogram`。下一步（真正还挡路的）：`rank ≤ 2` 仍缺
+Stoll 第 1 条（`E(ℚ)/2E(ℚ)` 有限，2-下降）与 Néron–Tate 高度在 Lean 里的构造。
