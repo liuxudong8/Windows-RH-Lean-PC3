@@ -1410,3 +1410,83 @@ addSubMap_{zero,one,two}_eval_sym2x : [propext, Classical.choice, Quot.sound]
 
 即：Stoll 第 3 条现在从"两步都缺"退到"只缺 (ii) 一块真分析"。
 
+
+## 29. 双次数 (1,1) 的尖锐界（第 3 条的块 (ii)）
+
+### 29.1 结论
+
+`BSD/Bidegree11.lean`（namespace `Height`，约 200 行，参数化于任意 `[Field K] [AdmissibleAbsValues K]`）：
+
+```
+mulHeight_three_mul_add_le (a b : K) :
+  mulHeight ![a*b, a+b, 1] ≤ 2 ^ totalWeight K * mulHeight₁ a * mulHeight₁ b
+
+logHeight_three_mul_add_le (a b : K) :
+  logHeight ![a*b, a+b, 1] ≤ totalWeight K * log 2 + logHeight₁ a + logHeight₁ b
+```
+
+对 `K = ℚ`（`totalWeight = 1`）：`h[ab : a+b : 1] ≤ h₁a + h₁b + log 2`，**系数是 1**。
+这一步接上 §28 的 `addSubMap ∘ sym2x = d²·(c₀,c₁,c₂)`，就得到
+`h(x₊x₋, x₊+x₋) ≤ hP + hQ + log 2`（差一个 `d²` 公共因子的高度不变性，见 29.5）。
+
+### 29.2 为什么不能"分坐标估"
+
+`h₁` 是乘法高度 `⨆ᵢ v(xᵢ)` 的乘积。若先把 `⨆` 拆成三个分量分别估再求和
+（`h₁(ab) ≤ h₁a+h₁b` 之类），得到 `2(h₁a+h₁b)`；再经 `sym2x` 的两步，整条链
+变成 `4(hP+hQ)` —— Stoll 的平行四边形律里这个系数必须是 `2`，所以那种做法整体无用。
+必须**逐位**（per-place）先合并 `⨆`，再对位求积。
+
+### 29.3 证明结构
+
+1. **逐位估计**（`private`，`omit [AdmissibleAbsValues K]`，只用 `AbsoluteValue`）：
+   - `iSup_three_le_arch : ⨆_{i<3} v(![ab, a+b, 1] i) ≤ 2 * max(v a) 1 * max(v b) 1`
+     证据：`v(ab) = va·vb`；`v(a+b) ≤ va+vb ≤ 2·max(va,1)·max(vb,1)`（`v.add_le`）；`v 1 = 1`。
+   - `iSup_three_le_nonarch : … ≤ max(va)1 * max(vb)1`，因子 **1**：
+     `v(a+b) ≤ max(va,vb)`（`IsNonarchimedean`），无非阿基米德损失。
+   两条都用 `ciSup_le` + `fin_cases i <;> simp` + `nlinarith`（避开 `le_ciSup` 在 ℝ 上的实例菱形）。
+2. **退化情形**：`a=0 / b=0 / a+b=0`。类字段 `hasFiniteMulSupport` 只对 `x ≠ 0` 给有限性，
+   所以这三支必须前置。用 `mulHeight_zero_cons_one`、`mulHeight_cons_zero_cons_one`
+   （`h[0:x:1] = h₁x`、`h[x:0:1] = h₁x`，`rfl` 转 `vecCons` 后走 `mulHeight_cons_zero` /
+   `mulHeight_cons_cons_zero`），再用 `1 ≤ 2^totalWeight` 和 `mulHeight₁_mul_le` 收掉。
+   （注：初版写成对数版退化引理，编译直接报"找不到 `logHeight` 模式"——定理是乘法形，退化部分也得在乘法层做。）
+3. **组装**：
+   ```
+   mulHeight x = (∏_{arch} ⨆v) * (∏ᶠ_{nonarch} ⨆v)          [mulHeight_eq hX]
+     ≤ (∏_{arch} 2·max(va)1·max(vb)1) * ∏ᶠ (max(va)1·max(vb)1)
+         [Multiset.prod_map_le_prod_map₀ + finprod_le_finprod]
+     = 2^totalWeight * mulHeight₁ a * mulHeight₁ b            [prod_map_mul, map_const', prod_replicate, ring]
+   ```
+   非阿基米德侧需要 `HasFiniteMulSupport`：`max(va)1 ≠ 1 ⇒ va ≠ 1`（`lt_trichotomy` 三分，
+   **不是** `le_or_lt` —— 该名字在本 toolchain 里不存在），故支撑集 ⊆ `x` 的支撑集
+   （`HasFiniteMulSupport.subset`）；`⨆` 侧靠 `HasFiniteMulSupport.iSup` + 三个坐标各自的有限支撑。
+4. **对数版**：`log_le_log` + `log_mul` + `log_pow`，末尾 `rw` 链**到点即止，不能再 `ring`**
+   （会报 "No goals to be solved"）。
+
+### 29.4 公理闭包与构建
+
+```
+Height.mulHeight_three_mul_add_le  : [propext, Classical.choice, Quot.sound]
+Height.logHeight_three_mul_add_le  : [propext, Classical.choice, Quot.sound]
+```
+
+无自定义公理，不沾 `Curve389a1` / `hyp389`（对任意全局域的高度函数成立）。
+`BSD/Main.lean` 加 `import BSD.Bidegree11`；`lake build BSD` **8853 jobs 通过**（8852 + 1）。
+
+### 29.5 常数的尖锐性（证书）
+
+`certs/check_bideg_constant.py`，4032 个样本（4000 组随机有理数 + 389a1 上
+`1P…8P` × `1Q…8Q` 的真实 x-坐标对；`h₁` 用 `log max(|num|,den)`，三点高用
+`max(1,|p|,|q|)·∏_p p^{−min(0,vp,vq)}`），退出码 0：
+
+- 尖锐界 `h[ab:a+b:1] ≤ h₁a + h₁b + log 2` **全部成立**；
+- 纯和界 `h₁a + h₁b` 在 1500 个样本上**不够**（最大差 0.381）；
+- `(a,b) = (1,1)` 处**恰好取等**（`h[1:2:1] = log 2`）⇒ `log 2` 既充分又必需。
+
+### 29.6 第 3 条剩余
+
+| 块 | 状态 |
+|---|---|
+| (i) `addSubMap ∘ sym2x = d²·(c₀,c₁,c₂)` | 已完成（§28） |
+| (ii) 尖锐 bidegree (1,1) 上界 | **本节完成** |
+| (i') `d²` 公共因子的射影高度不变性 + `logHeight_mk` 接回点 | 未做（低难度，纯搬运） |
+| (iii) 反向 `h(P) ≤ h(sym2x P Q) + O(1)`（`x_P` 是 `X²−tX+s` 的根） | 未做（低难度） |
