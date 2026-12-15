@@ -2,6 +2,7 @@ import BSD.Foundation
 import BSD.MWFinite
 import BSD.Height
 import BSD.StmtAlign
+import BSD.Numeric
 import BSD.Main
 import BSD.SymmetryFormula4
 import BSD.ShaPComponent

@@ -2,10 +2,10 @@
 
 **欠账 616 条**：手写假设 350 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`6ca10c11`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`be05049c`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1154 个 `.lean` 文件，清单 sha256 `039c075191bb83d35887beb09aa04b85bcac76d1eaf40876ce0a6015dacc315a`
-生成时间：2026-12-15T19:34:19
+扫描：1155 个 `.lean` 文件，清单 sha256 `2557b4ad0e42433d6f979addea12f3ab1ca23b1baa363172c3155367eff086d1`
+生成时间：2026-12-15T20:10:56
 
 ## 这张表是什么，不是什么
 
@@ -30,14 +30,14 @@
 |---|---|---|---|---|---|---|
 | `(root)/` | 98 | 0 | 0 | 14 | 0 | — |
 | `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 529 / 501 |
-| `BSD/` | 132 | 326 | 127 | 3 | 1 | 15 / 198 |
+| `BSD/` | 133 | 326 | 127 | 3 | 1 | 15 / 198 |
 | `OrderPreservingBijection/` | 144 | 16 | 0 | 115 | 4 | 55 / 1631 |
 | `QRH/` | 3 | 8 | 0 | 0 | 1 | 63 / 90 |
 | `_probe/` | 4 | 0 | 0 | 1 | 0 | — |
 | `archive/` | 0 | 0 | 0 | 0 | 0 | 111 / 1839 |
-| **合计** | **381** | **350** | **127** | **133** | **6** | **773 / 4259** |
+| **合计** | **382** | **350** | **127** | **133** | **6** | **773 / 4259** |
 
-**欠账 = 616 条**（381 个现行文件）。含历史快照共 4875 条 / 1154 个文件。
+**欠账 = 616 条**（382 个现行文件）。含历史快照共 4875 条 / 1155 个文件。
 
 ## 手写假设（350）
 
@@ -67,7 +67,7 @@
 | `BSD/EulerSystem.lean:158` | `lambda2_389a1_eq_zero` | lambda2_389a1_eq_zero : Lambda Curve389a1 K389a1 2 = 0 | *B-4：λ_2(389a1) = 0 锚点（axiom）**。 已知结果未覆盖：Skinner–Urban 覆盖 analytic rank 0/1 的 ordinary 情形； p = 2 有 2-adic 困难；rank 2 未覆盖。无欧拉系支撑（盲区）⟹ 直接挂账。 （若未来有 rank 2 欧拉系/新数学输入，B-3 升级使此锚点变为定理。） |
 | `BSD/ExclusionReduction.lean:158` | `zeroOrderE_eq_one_of_lprime_ne_zero` | zeroOrderE_eq_one_of_lprime_ne_zero : LPrime.lprime1 ≠ 0 → BSD.Stage2.zeroOrderE = 1 | 秩 1 反向（ℚ 侧）的 ord 级桥梁：L′(E,1) ≠ 0 ⟹ ord₁ L(E) = 1。 依据：L(E,1) = 0 由根数 ε(E) = −1 的函数方程给出（定理级， `BSD.Stage2.rootNumberE_eq_neg_one`），中心值零 + 一阶导数非零 ⟹ 一阶零点（局部幂级数 / Taylor 展开）。 前件 `lprime1 ≠ 0` 由 `BSD.LPrime.lprime1_pos`（真定理）逐曲线 |
 | `BSD/ExclusionReduction.lean:181` | `analytic_rank_K_eq_zero_order` | analytic_rank_K_eq_zero_order : BSD.analyticRank BSD.Curve37a1 BSD.KFive = BSD.Stage2.analyticZeroOrder | 声明层桥：Main 的解析秩 = Stage2 的解析零点阶（同一数量， Stage2 注释 "BSD interpretation: analyticRankK = analyticZeroOrder" 的形式化）。Main.analyticRank 与 Stage2.analyticZeroOrder 各自声明 为"解析秩(E/K)"，本 axiom 显式统一二者，使两条证明路线可互相拼接。 升级路径：单一定义替代两个 axiom。 |
-| `BSD/GrHChain389.lean:153` | `hyp389` | hyp389 : GrHChainHyp389 | *唯一假设实例**：本模块仅此一条 `axiom`（九降一的"一"）。 其可满足性由 `anchor_consistent_389` 给出显式实数见证，故不产生 `False`。 若日后接上 `ShaPOrder` 的定义体（L2），本实例的 `sha_square`/`sha_pos` 两字段可改为结构引理，实例降为七字段。 |
+| `BSD/GrHChain389.lean:162` | `hyp389` | hyp389 : GrHChainHyp389 | *唯一假设实例**：本模块仅此一条 `axiom`（九降一的"一"）。 其可满足性由 `anchor_consistent_389` 给出显式实数见证，故不产生 `False`。 若日后接上 `ShaPOrder` 的定义体（L2），本实例的 `sha_square`/`sha_pos` 两字段可改为结构引理，实例降为七字段。 |
 | `BSD/LSeries389.lean:56` | `Lambda_E389` | Lambda_E389 (s : ℝ) : ℝ | Dokchitser 型反射公式（N = 389，ε = +1，b_n = 2πn/√389）： Λ(s) = Σ_{n≥1} a_n(389a1) · [b_n^(s−2)·Γ(2−s, b_n) + b_n^(−s)·Γ(s, b_n)]。 待证明：椭圆曲线 L 函数的解析延拓与函数方程（mathlib 无自守 L 理论）。 这是**唯一**的解析黑盒；它由下面的 `L_E389_series_split` 在 s = 1 处钉住。 |
 | `BSD/LSeries389.lean:71` | `L_E389_series_split` | L_E389_series_split (N : ℕ) : L_E389 1 = 2 * (∑ n ∈ Finset.range N, fE389 n) + 2 * ∑' n : ℕ, fE389 (n + N) | *钉住 `L_E389` 的等式**：Dokchitser 反射公式 s = 1 的 N-截断形式。 与 37a1 的 `L_E5_series_split` 完全同构。数学内容：ε = +1 时 s = 1 处 Λ(1) 的反射级数可以折成"正向 N 项 + 折叠尾"，乘以归一化因子后即得此式。 待证明：反射公式在 s = 1 的展开 + Γ(1) = 1（mathlib 已有）——归入分析债。 |
 | `BSD/LSeries389Deriv.lean:584` | `LDoublePrime389_double_split` | LDoublePrime389_double_split (N : ℕ) : LDoublePrime389 1 = | *展开式**（第 2 步的解析等式）：反射公式对 s 微分两次、在 s = 1 取值、按 N 截断。 这是 `L_E5_series_split` 的二阶版本，同一类债（解析延拓 + 函数方程 + 微分）， 不是数值。数值侧已核：两边独立算到 3.9×10⁻¹³（`verify_double_split.py`）。 |
@@ -684,7 +684,7 @@
 
 | 位置 | 名称 | 内容 | 作者注释 |
 |---|---|---|---|
-| `BSD/GrHChain389.lean:121` | `prodC389` | prodC389 : ℝ := 1 | ∏c_p = 1（389 半稳定：c₃₈₉ = 1，其余无）。 |
+| `BSD/GrHChain389.lean:127` | `prodC389` | prodC389 : ℝ := 1 | ∏c_p = 1（389 半稳定：c₃₈₉ = 1，其余无）。 |
 | `OrderPreservingBijection/ContourIntegral.lean:33` | `contourRadius` | contourRadius : ℝ := 1 | 围道半径（def）：Weil 显式公式中使用的圆围道半径。 以 1/2 为中心。具体值不影响结论（围道积分形变不变性），取 1 简化。 从 opaque 降为 def：任意正实数均可，取 1 是规范选择。 |
 | `OrderPreservingBijection/LaplacianBeltramiX.lean:35` | `exC` | exC : ℂ := 1 | 坐标基：x 轴（`1`）。 |
 | `OrderPreservingBijection/stage_4.lean:633` | `parabolicTerm` | parabolicTerm (f : TestFunction) : ℂ := 0 | 抛物（幂幺）共轭类贡献（def，恒为零）： P(f) = 0。 对 Q-rank 0 的算术群（如 PSL₂(O_K) for Q(√5)）， 没有非平凡幂幺共轭类的连续贡献。 |
@@ -1584,7 +1584,7 @@
 | `A5CharQ5/2026-12-15/probe_api.lean` | 16 | `1b22740fc8a8a67f` |
 | `A5CharQ5/2026-12-15/probe_group.lean` | 30 | `fd2647e23b8234bf` |
 | `A5CharQ5/2026-12-15/probe_native_decide.lean` | 20 | `48d498993720ede6` |
-| `BSD.lean` | 22 | `d2227728149e2ac6` |
+| `BSD.lean` | 23 | `b20fc09daab532c0` |
 | `BSD/20261007_2a_group_law/Main.lean` | 191 | `689c23f898d9a5bc` |
 | `BSD/20261007_2a_group_law/TwoDescent.lean` | 338 | `9d87f6db57e86707` |
 | `BSD/20261007_2a_group_law/_check_2a.lean` | 97 | `c8357a5ae41352fa` |
@@ -1612,7 +1612,7 @@
 | `BSD/EulerSystem.lean` | 161 | `6ee00f6f908027ee` |
 | `BSD/ExclusionReduction.lean` | 196 | `82883196a1288886` |
 | `BSD/Foundation.lean` | 153 | `09b333e8850f4046` |
-| `BSD/GrHChain389.lean` | 343 | `fc1d1dc6686c2e8b` |
+| `BSD/GrHChain389.lean` | 329 | `b573bf1a11019dd3` |
 | `BSD/Height.lean` | 132 | `77b94a57ab01101a` |
 | `BSD/LPrime.lean` | 1559 | `f660df5ddca79a2c` |
 | `BSD/LPrime43.lean` | 764 | `675733203175b7a1` |
@@ -1625,6 +1625,7 @@
 | `BSD/LeibnizThird.lean` | 209 | `82a079244de15c63` |
 | `BSD/MWFinite.lean` | 85 | `cde39e22f82842f1` |
 | `BSD/Main.lean` | 314 | `3519de554737560b` |
+| `BSD/Numeric.lean` | 135 | `ddc8545f64f63c8d` |
 | `BSD/PStarOr/PStarOr.lean` | 111 | `3af695c86c5c89eb` |
 | `BSD/PStarOr/_check_p_star_or.lean` | 12 | `4faa8ea845491ef4` |
 | `BSD/Positivity/Positivity.lean` | 734 | `51db81081039badc` |
@@ -1678,7 +1679,7 @@
 | `BSD/_check_exclusion_reduction.lean` | 19 | `85b89108aae0d0d1` |
 | `BSD/_check_exp.lean` | 9 | `b84c7665e533811f` |
 | `BSD/_check_g2.lean` | 10 | `54cc03d9e0ce78a8` |
-| `BSD/_check_g389_l1.lean` | 14 | `bdcd7e1d9f19de31` |
+| `BSD/_check_g389_l1.lean` | 16 | `2d12f0bbf2bd3671` |
 | `BSD/_check_g5.lean` | 22 | `7ad3fdfa35360505` |
 | `BSD/_check_geom.lean` | 23 | `9f894f8927d55e5e` |
 | `BSD/_check_geom2.lean` | 17 | `308ee2c5d2750596` |

@@ -1170,3 +1170,47 @@ eig_min= 0.3068391612…
 
 `STMT-ALIGN.json` 的 sha256 变为 `2d9f3500a5df327a…`（新增 `lmfdb_anchors`、
 `real_period_full`、`claim_heights`、`height_matrix_entries`）。
+
+## 25. 第三件：数值常数改成"有理区间端点 + kernel 验"
+
+思路：Lean 证不了 `Ω = 4.9804251217101…`（解析对象，无定义），但能证**端点之间**的一切。
+所以把三件事拆开：端点用 `ℚ` 精确写、真值包含关系交给外部证书、推论全部 `norm_num`。
+
+新增 `BSD/Numeric.lean`（`namespace BSD.Numeric`）：
+
+- `RatBox`（`lo hi : ℚ` + `lo ≤ hi`）与 `Contains`；常数盒 `omega389` `reg389`
+  `prodC389` `mbound389` `shaLower389`。
+- `Ω` 盒 `[4.980425121710, 4.980425121711]`（半宽 1e−12，原来 5e−5）；
+  `Reg` 盒 `[0.1524601779431, 0.1524601779432]`（半宽 1e−13，原来 2e−7）。
+- kernel 推论：`omega_reg_min389`（端点积 = `759316500288192074954701/10^24`，精确）、
+  `omega_reg_max389`、`omega_reg_width389`（宽 < 7e−13）、`n0_lt_two`（`M/Ωmin < 2`）、
+  `lpp_digits_below_389` / `lpp_digits_gap389`（12 位硬编码在下端左侧、差 1.92e−13）。
+
+新增 `certs/verify_boxes.py` + `certs/NUMERIC-389.json`：
+
+- 从 **Lean 源码正则解析**端点（不手抄，两边不可能不一致）；
+- PARI 90 位复算 `Ω = 2·omega[1]`、`Reg = det H`，检查端点严格包含真值并打印余量；
+- LMFDB 12 位值与真值在源精度内比对（**注意**：LMFDB 是截断，`Reg` 的 12 位值落在盒左侧
+  1e−13，这不是矛盾；正确判据是"差 < 末位单位"，写错判据会误报失败——本轮踩过一次）；
+- 用 `Fraction` 精确复核 Lean 声称的五个算术事实；
+- 任一条不成立非零退出。当前：全部通过，sha256 `0198327f01891c98…`。
+
+### 25.1 顺带的实质简化：`#Ш = 1` 不再需要 Cassels 平方性
+
+旧链阈值 `0.759291598` 只支撑 `M/Ωmin = 1.1286 < 4`，所以只能得 `#Ш ≤ 3`，
+必须再借 `sha_square`（Cassels）排除 `{2,3}`。端点收紧后 `Ωmin` 变成端点积，
+`M/Ωmin = 1.1286466 < 2` 直接成立：
+
+- 新定理 `sha_bound_one_from_chain : ShaPOrder Curve389a1 11 ≤ 1`；
+- `sha11_one_of_grh_fine_bsd_389` 改为 `Nat.le_antisymm`（`≤1` 与 `1≤`）两行收口；
+- **`GrHChainHyp389` 的 `sha_square` 字段删除**，假设字段 11 → 10；
+- 旧名 `sha_bound_three_from_chain` 保留为 `≤1` 的推论，历史脚本不用改。
+
+口径要说准：账本上 `axiom` 条数**没有下降**（`hyp389` 仍是一条），
+降的是这条公理**断言的内容**（11 个字段 → 10 个）。`lia.py` 数的是声明，不是字段。
+
+### 25.2 验收
+
+- `lake build BSD` 8850 jobs 通过；`BSD._check_g389_l1` 全部闭包仍是
+  `[propext, Classical.choice, Quot.sound] + Curve389a1 + hyp389 + ShaPOrder`，无新增公理。
+- `certs/verify_boxes.py --emit` 全绿。

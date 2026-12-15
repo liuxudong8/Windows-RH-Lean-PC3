@@ -1,5 +1,6 @@
 import BSD.EulerSystem
 import BSD.Sha11_389
+import BSD.Numeric
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -26,11 +27,13 @@ namespace BSD.GrHChain389
 | 环 1 | （数学层记录） | GRH 偏和界：∃ C₁,k, ∀ x ∈ [x₀,10⁶], |S(x)| ≤ C₁√x(logx)^k（实测 sup：k=1: 11.171、k=2: 0.810、k=3: 0.135） | GRH 推论 + 经验常数 | 步 2：C₁ 证明型显式常数（Bach/Rosser 零点枚举，不需 GRH）⟹ GRH 退役 |
 | 环 2 | `mellin_tail_bound_389` | |L″(1)/2| ≤ Mbound₃₈₉，Mbound = M(t₀)+E(t₀)，取最紧组合 (k=2, t₀=10⁷)：M+E = 0.857 | 解析推导真 + 数值求和（GRH 常数已吸收进 E(t₀)） | 环 1 证明化后 Mbound 数值自动带证书 |
 | 环 3 | `fine_bsd_389` | #Ш·Ω·Reg = L″(1)/2（精细 BSD，389a1 秩 2） | 数学猜想（秩 2 无定理） | 步 3：CH22 generalized Kato 类 + Iwasawa 主猜想 ⟹ p-adic 侧；或保持 axiom |
-| 环 4 | `omega_reg_min_bound_389`（**定理**） | Ω·Reg·∏c ≥ Ω·Reg_min = 0.759291598 | **真证**（Ω、Reg 两条区间锚点 + `mul_le_mul` + `norm_num`；2026-11-27 由 axiom 降级） | Reg 证明型下界（依赖高度配对基础设施） |
+| 环 4 | `omega_reg_min_bound_389`（**定理**） | Ω·Reg·∏c ≥ Ω·Reg_min | **真证**（Ω、Reg 两条有理端点锚点 + `mul_le_mul` + `norm_num`；2026-11-27 由 axiom 降级；2026-12-15 阈值改为端点之积） | Reg 证明型下界（依赖高度配对基础设施） |
 
-组合真证 `sha_bound_three_from_chain`：环 2 + 环 3 + 环 4 ⟹
+组合真证 `sha_bound_one_from_chain`（2026-12-15）：环 2 + 环 3 + 环 4 ⟹
   |#Ш·Ω·Reg| = |L″/2| ≤ Mbound ∧ Ω·Reg ≥ Ωmin > 0
-  ⟹ #Ш ≤ Mbound/Ωmin = N₀ < 4 ⟹ #Ш ≤ 3（整数化）。
+  ⟹ #Ш ≤ Mbound/Ωmin = 1.12864… < 2 ⟹ #Ш ≤ 1（整数化）。
+  端点收紧前只能得到 N₀ < 4、#Ш ≤ 3，还要靠 Cassels 平方性排除 {2,3}；
+  现在一步到底，**平方性不再是 `#Ш = 1` 的前提**。
 
 **Lean 状态说明**：
 - 环 1（S(x) 偏和）未进入 Lean 对象层——`S(x)` 是自守 L 函数的偏和，mathlib 无定义
@@ -40,17 +43,20 @@ namespace BSD.GrHChain389
   的数值一致，一旦截成有理字面量，`fine_bsd_389` 的精确等式立刻为假。故三者作为
   假设结构的自由参数进入 `GrHChainHyp389`，以投影形式导出旧名字。
   2026-11-27 修正：原写法把 `Lpp389`、`OmegaReg389` 定义成常数 `0`，与环 4 的下界
-  `0.759291598 ≤ Ω·Reg` 直接矛盾（0.759291598 ≤ 0），整个模块成了"由矛盾推 #Ш ≤ 3"
-  的空链——见下节。
+  直接矛盾（0.759… ≤ 0），整个模块成了"由矛盾推 #Ш ≤ 3"的空链——见下节。
+- 2026-12-15（数值层）：`Ω`、`Reg` 的锚点端点搬进 `BSD/Numeric.lean`（`ℚ` 精确盒），
+  半宽从 `5×10⁻⁵` / `2×10⁻⁷` 收到 `10⁻¹²` / `10⁻¹³`；阈值 `OmegaRegMin389` 由手挑
+  `0.759291598` 改为两个下端点的乘积 `0.759316500288192…`。端点与真值的包含关系
+  Lean 管不了，由 `certs/verify_boxes.py` 对 PARI 80 位 + LMFDB 独立核对。
 - 2026-12-01（L1 收口）：九条 `axiom` 收成一个结构 `GrHChainHyp389` + 一条实例
   `hyp389`（九降一），旧名字全部保留为投影/定理，故 `_check_g5.lean`、
   `_check_grh_chain.lean`、`_audit_20261127.lean`、`Main.lean` 一字不改。
   **声明**：`hyp389` 故意写成 `axiom` 而不是 `opaque`——`opaque` 会让
   `#print axioms` 显示零依赖，那是把假设藏进实现，本模块不做这件事。
-- 残留口径：`sha_square_389`、`sha_order_at_least_one` 只能是**假设字段**而非定理。
-  原因在 `SelmerLayer.lean:38`：`ShaPOrder` 是不透明函数
-  `axiom (E : Type) (p : ℕ) : ℕ`，既不是群也不是基数，Cassels 平方性与"群非空"都接不上。
-- `Mbound389`/`OmegaRegMin389` 为真实数值（可 norm_num 精确验证的 ℝ 字面量）。
+- 2026-12-15：`sha_square` 字段已删（平方性对结论不再必需）。残留假设字段只剩
+  `sha_pos`。原因在 `SelmerLayer.lean:38`：`ShaPOrder` 是不透明函数
+  `axiom (E : Type) (p : ℕ) : ℕ`，既不是群也不是基数，"群非空"接不上。
+- `Mbound389` 仍是 `857/1000`；`OmegaRegMin389` 现为端点之积（`ℚ` 字面量，可 `norm_num`）。
 
 判定链数值（G5 修正版框架）：
   - 引理 1（环 1，GRH 偏和界）：|S(x)| = |Σ_{n≤x} a_n| ≤ C₁√x (log x)^k；
@@ -120,12 +126,14 @@ N₀ 判定表（Ω·Reg_min = 0.759291598；阈值 4·Ω·Reg_min = 3.037166；
 /-- ∏c_p = 1（389 半稳定：c₃₈₉ = 1，其余无）。 -/
 def prodC389 : ℝ := 1
 
-/-- **假设结构（2026-12-01 · L1 收口）**：九条挂账收成一个结构。
-    11 个字段 = 3 个自由参数（`Lpp`/`Omega`/`Reg`，解析对象不得定义）
-    + 4 个区间子字段（Ω 两条、Reg 两条）+ 4 条断言（`mellin`、`fine_bsd`、
-    `sha_square`、`sha_pos`）。
-    后两条只能是字段而非定理：`ShaPOrder` 在 `SelmerLayer.lean:38` 是不透明函数，
-    无群、无基数，Cassels 与"群非空"都接不上（详见本系列 31 号）。 -/
+/-- **假设结构（2026-12-15 · 数值层收口）**：九条挂账收成一个结构。
+    10 个字段 = 3 个自由参数（`Lpp`/`Omega`/`Reg`，解析对象不得定义）
+    + 4 个区间子字段（Ω 两条、Reg 两条，端点改取 `BSD.Numeric` 的精确有理盒）
+    + 3 条断言（`mellin`、`fine_bsd`、`sha_pos`）。
+    **`sha_square` 字段已删除**：区间端点收紧后 `#Ш ≤ 1` 一步到位，
+    Cassels 平方性对 `#Ш = 1` 的结论不再必需——假设从 11 项降到 10 项。
+    剩下的 `sha_pos` 只能是字段而非定理：`ShaPOrder` 在 `SelmerLayer.lean:38` 是不透明函数，
+    无群、无基数，"群非空"接不上（详见本系列 31 号）。 -/
 structure GrHChainHyp389 where
   /-- L″(E/ℚ,1)/2（真实值 0.759316500288）。 -/
   Lpp : ℝ
@@ -133,17 +141,18 @@ structure GrHChainHyp389 where
   Omega : ℝ
   /-- Reg(E/ℚ)：秩 2 高度配对正则子（G3 = 0.15246017794314375162432…）。 -/
   Reg : ℝ
-  omega_lo : (4.9804 : ℝ) ≤ Omega
-  omega_hi : Omega ≤ (4.9805 : ℝ)
-  reg_lo : (0.1524600 : ℝ) ≤ Reg
-  reg_hi : Reg ≤ (0.1524602 : ℝ)
+  /-- `Ω` 落在 `Numeric.omega389` 盒里（端点 `[4.980425121710, 4.980425121711]`，
+      外部由 `certs/verify_boxes.py` 核）。 -/
+  omega_lo : (Numeric.omega389.lo : ℝ) ≤ Omega
+  omega_hi : Omega ≤ (Numeric.omega389.hi : ℝ)
+  /-- `Reg` 落在 `Numeric.reg389` 盒里（端点 `[0.1524601779431, 0.1524601779432]`）。 -/
+  reg_lo : (Numeric.reg389.lo : ℝ) ≤ Reg
+  reg_hi : Reg ≤ (Numeric.reg389.hi : ℝ)
   /-- 环 2 · Mellin 尾部界：|L″/2| ≤ M(t₀)+E(t₀) = 0.857。 -/
   mellin : |Lpp| ≤ (857 / 1000 : ℝ)
   /-- 环 3 · 精细 BSD（389a1，秩 2）：#Ш·Ω·Reg·∏c = L″/2。 -/
   fine_bsd : (ShaPOrder Curve389a1 11 : ℝ) * (Omega * Reg * prodC389) = Lpp
-  /-- Cassels 平方性（对象缺席，故只能挂）。 -/
-  sha_square : ∃ m : ℕ, ShaPOrder Curve389a1 11 = m ^ 2
-  /-- 非平凡下界（同上，不能由结构导出）。 -/
+  /-- 非平凡下界（`ShaPOrder` 是不透明函数，无群可引用，故只能挂）。 -/
   sha_pos : 1 ≤ ShaPOrder Curve389a1 11
 
 /-- **唯一假设实例**：本模块仅此一条 `axiom`（九降一的"一"）。
@@ -168,57 +177,68 @@ noncomputable def OmegaReg389 : ℝ := Omega389 * Reg389 * prodC389
     M = 0.76121、E = 0.098 ⟹ M+E = 0.857（g5_result.md N₀ 判定表）。 -/
 noncomputable def Mbound389 : ℝ := 857 / 1000
 
-/-- Ω·Reg_min：Ω·Reg 的数值下界锚点（G3 四源一致 ~10⁻¹⁹），
-    阈值 4·Ω·Reg_min = 3.037166。 -/
-noncomputable def OmegaRegMin389 : ℝ := 759291598 / 10^9
+/-- Ω·Reg 的数值下界锚点（= `Numeric.omega389.lo × Numeric.reg389.lo`，
+    由 `Numeric.omega_reg_min389` 给出精确有理相等）。
+    2026-12-15：原为手挑的 `0.759291598/10^9`，现改为两个区间端点的乘积
+    `0.759316500288192…`——不是选择，是定义域端点的算术。 -/
+noncomputable def OmegaRegMin389 : ℝ := (759316500288192074954701 / 10^24 : ℚ)
 
-/-- **Ω 双侧区间锚点（G3）**：4.9804 ≤ Ω ≤ 4.9805（真值 4.98042512171 落在内，
-    半宽 5×10⁻⁵ ≫ 四源差 ~10⁻¹¹）。2026-12-01：由 axiom 降为 `hyp389` 的投影定理。 -/
-theorem omega_bracket_389 : (4.9804 : ℝ) ≤ Omega389 ∧ Omega389 ≤ (4.9805 : ℝ) := by
+/-- **Ω 双侧区间锚点（G3）**：`4.980425121710 ≤ Ω ≤ 4.980425121711`
+    （真值 `4.98042512171011015…`）。2026-12-15：端点由 `10⁻⁵` 收紧到 `10⁻¹²`，
+    且端点值本身由 `certs/verify_boxes.py` 对 PARI 80 位独立核对。 -/
+theorem omega_bracket_389 :
+    (Numeric.omega389.lo : ℝ) ≤ Omega389 ∧ Omega389 ≤ (Numeric.omega389.hi : ℝ) := by
   refine ⟨?_, ?_⟩
   · simpa [Omega389] using hyp389.omega_lo
   · simpa [Omega389] using hyp389.omega_hi
 
-/-- **Reg 双侧区间锚点（G3，200 位）**：0.1524600 ≤ Reg ≤ 0.1524602
-    （真值 0.15246017794314375162432… 落在内；半宽 2×10⁻⁷ ≫ 四源差 ~10⁻¹⁹）。
-    2026-12-01：由 axiom 降为 `hyp389` 的投影定理。 -/
-theorem reg_bracket_389 : (0.1524600 : ℝ) ≤ Reg389 ∧ Reg389 ≤ (0.1524602 : ℝ) := by
+/-- **Reg 双侧区间锚点（G3，80 位）**：`0.1524601779431 ≤ Reg ≤ 0.1524601779432`
+    （真值 `0.15246017794314375…`）。半宽 `10⁻¹³`，比原来的 `2×10⁻⁷` 紧六位。 -/
+theorem reg_bracket_389 :
+    (Numeric.reg389.lo : ℝ) ≤ Reg389 ∧ Reg389 ≤ (Numeric.reg389.hi : ℝ) := by
   refine ⟨?_, ?_⟩
   · simpa [Reg389] using hyp389.reg_lo
   · simpa [Reg389] using hyp389.reg_hi
 
-/-- 分母正性（真证：Ω ≥ 4.9804 > 0 ∧ Reg ≥ 0.15246 > 0）。 -/
+/-- 分母正性（真证：Ω ≥ 4.980425121710 > 0 ∧ Reg ≥ 0.1524601779431 > 0）。 -/
 theorem omega_reg_pos_389 : 0 < OmegaReg389 := by
   obtain ⟨hOlo, _⟩ := omega_bracket_389
   obtain ⟨hrlo, _⟩ := reg_bracket_389
-  have hO : 0 < Omega389 := by linarith
-  have hr : 0 < Reg389 := by linarith
+  have hO : 0 < Omega389 :=
+    lt_of_lt_of_le (by norm_num [Numeric.omega389] : (0 : ℝ) < (Numeric.omega389.lo : ℝ)) hOlo
+  have hr : 0 < Reg389 :=
+    lt_of_lt_of_le (by norm_num [Numeric.reg389] : (0 : ℝ) < (Numeric.reg389.lo : ℝ)) hrlo
   have hc : 0 < prodC389 := by norm_num [prodC389]
   unfold OmegaReg389
   exact mul_pos (mul_pos hO hr) hc
 
-/-- **环 4（axiom → 真证）**：Ω·Reg·∏c ≥ 0.759291598。
-    乘法下界：4.9804 × 0.1524600 = 0.759311784 ≥ 0.759291598（norm_num 精确有理）。 -/
+/-- **环 4（axiom → 真证）**：Ω·Reg·∏c ≥ 0.759316500288192074954701。
+    乘法下界直接取 `Numeric` 的两个下端点，阈值就是它们之积（`Numeric.omega_reg_min389`）。 -/
 theorem omega_reg_min_bound_389 : OmegaRegMin389 ≤ OmegaReg389 := by
   obtain ⟨hOlo, _⟩ := omega_bracket_389
   obtain ⟨hrlo, _⟩ := reg_bracket_389
-  have hOpos : 0 ≤ Omega389 := by linarith
-  have hprod : (4.9804 : ℝ) * 0.1524600 ≤ Omega389 * Reg389 :=
-    mul_le_mul hOlo hrlo (by norm_num) hOpos
-  have hbase : OmegaRegMin389 ≤ (4.9804 : ℝ) * 0.1524600 := by
-    norm_num [OmegaRegMin389]
+  have hOpos : 0 ≤ Omega389 :=
+    le_trans (by norm_num [Numeric.omega389] : (0 : ℝ) ≤ (Numeric.omega389.lo : ℝ)) hOlo
+  have hprod : (Numeric.omega389.lo : ℝ) * (Numeric.reg389.lo : ℝ) ≤ Omega389 * Reg389 :=
+    mul_le_mul hOlo hrlo (by norm_num [Numeric.reg389]) hOpos
+  have hbase : OmegaRegMin389 = (Numeric.omega389.lo : ℝ) * (Numeric.reg389.lo : ℝ) := by
+    rw [OmegaRegMin389]
+    exact Numeric.omega_reg_min389
   rw [OmegaReg389, prodC389, mul_one]
   linarith [hbase, hprod]
 
 /-- **锚点可满足性（真证）**：Ω、Reg 的两条区间锚点与分母下界在 ℝ 中**同时可实现**，
-    witness (Ω, Reg) = (4.9804, 0.1524600)：4.9804·0.1524600 = 0.759311784 ≥ 0.759291598。
-    这条定理的作用是**排空链**：2026-11-27 前的写法（`OmegaReg389 := 0` ∧ `0.759291598 ≤ Ω·Reg`）
-    自身矛盾、可由它推出 `False`；现在同一组锚点有一个显式实数模型，故环 4 不再是空断言。 -/
+    witness 取两个盒的下端点：其积恰为阈值 `OmegaRegMin389`。
+    作用是**排空链**：锚点自身不可能互相矛盾（若矛盾则可推出 `False`）。 -/
 theorem anchor_consistent_389 : ∃ O R : ℝ,
-    (4.9804 : ℝ) ≤ O ∧ O ≤ 4.9805 ∧
-    (0.1524600 : ℝ) ≤ R ∧ R ≤ 0.1524602 ∧
-    (759291598 / 10^9 : ℝ) ≤ O * R := by
-  refine ⟨4.9804, 0.1524600, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+    (Numeric.omega389.lo : ℝ) ≤ O ∧ O ≤ (Numeric.omega389.hi : ℝ) ∧
+    (Numeric.reg389.lo : ℝ) ≤ R ∧ R ≤ (Numeric.reg389.hi : ℝ) ∧
+    OmegaRegMin389 ≤ O * R := by
+  refine ⟨Numeric.omega389.lo, Numeric.reg389.lo, le_rfl, ?_, le_rfl, ?_, ?_⟩
+  · norm_num [Numeric.omega389]
+  · norm_num [Numeric.reg389]
+  · rw [OmegaRegMin389]
+    exact le_of_eq Numeric.omega_reg_min389
 
 -- ============ 环 2–4：独立挂账（逐环可独立升级） ============
 
@@ -250,15 +270,17 @@ theorem fine_bsd_389 : (ShaPOrder Curve389a1 11 : ℝ) * OmegaReg389 = Lpp389 :=
 
 -- ============ 组合真证：环 2+3+4 ⟹ #Ш ≤ 3 ============
 
-/-- **组合真证**：环 2 + 环 3 + 环 4 ⟹ #Ш(389a1) ≤ 3。
-    实数链：|#Ш·Ω·Reg| = |L″/2| ≤ Mbound（环 3 等式 + 环 2 界 + 非负性）
-    ⟹ #Ш·Ω·Reg ≤ Mbound ⟹ #Ш·Ωmin ≤ #Ш·Ω·Reg（环 4）⟹ #Ш ≤ Mbound/Ωmin = N₀
-    （`le_div_iff₀`，Ωmin > 0）⟹ N₀ < 4（norm_num 精确有理）⟹ #Ш < 4
-    （`exact_mod_cast`）⟹ #Ш ≤ 3（`Nat.lt_succ_iff`）。
-    零猜想级输入：三个 axiom 均为数值/猜想挂账，组合逻辑本身是真证。 -/
-theorem sha_bound_three_from_chain : ShaPOrder Curve389a1 11 ≤ 3 := by
+/-- **组合真证（2026-12-15 尖锐化）**：环 2 + 环 3 + 环 4 ⟹ `#Ш(389a1) ≤ 1`。
+
+    实数链：`#Ш·Ω·Reg = L″/2 ≤ Mbound`（环 3 + 环 2）⟹ `#Ш·Ωmin ≤ #Ш·Ω·Reg`（环 4）
+    ⟹ `#Ш ≤ Mbound/Ωmin = 1.12864… < 2` ⟹ `#Ш < 2` ⟹ `#Ш ≤ 1`。
+
+    与旧链的区别：旧阈值 `0.759291598` 给出 `M/Ωmin = 1.12864…` 但当时只用 `< 4`，
+    不得不借 Cassels 平方性排除 `#Ш ∈ {2,3}`；端点收紧到 `10⁻¹³` 后 `< 2` 直接成立，
+    **平方性对 `#Ш = 1` 不再是必需前提**（结构字段 11 → 10）。 -/
+theorem sha_bound_one_from_chain : ShaPOrder Curve389a1 11 ≤ 1 := by
   have hOm_pos : 0 < OmegaRegMin389 := by
-    norm_num [OmegaRegMin389]
+    rw [OmegaRegMin389]; norm_num
   have hReg_pos : 0 < OmegaReg389 := lt_of_lt_of_le hOm_pos omega_reg_min_bound_389
   have hprod_nonneg : 0 ≤ (ShaPOrder Curve389a1 11 : ℝ) * OmegaReg389 :=
     mul_nonneg (Nat.cast_nonneg _) (le_of_lt hReg_pos)
@@ -278,65 +300,29 @@ theorem sha_bound_three_from_chain : ShaPOrder Curve389a1 11 ≤ 3 := by
     mul_le_mul_of_nonneg_left omega_reg_min_bound_389 (Nat.cast_nonneg _)
   have hSha_le : (ShaPOrder Curve389a1 11 : ℝ) ≤ Mbound389 / OmegaRegMin389 := by
     exact (le_div_iff₀ hOm_pos).mpr (le_trans hmult hprod_le)
-  have hN0_lt4 : Mbound389 / OmegaRegMin389 < (4 : ℝ) := by
-    norm_num [Mbound389, OmegaRegMin389]
-  have hSha_lt4 : (ShaPOrder Curve389a1 11 : ℝ) < (4 : ℝ) := lt_of_le_of_lt hSha_le hN0_lt4
-  have hSha_lt4_nat : ShaPOrder Curve389a1 11 < 4 := by
-    exact_mod_cast hSha_lt4
-  exact Nat.lt_succ_iff.mp hSha_lt4_nat
+  have hN0_lt2 : Mbound389 / OmegaRegMin389 < (2 : ℝ) := by
+    rw [Mbound389, OmegaRegMin389]
+    norm_num
+  have hSha_lt2 : (ShaPOrder Curve389a1 11 : ℝ) < (2 : ℝ) := lt_of_le_of_lt hSha_le hN0_lt2
+  have hSha_lt2_nat : ShaPOrder Curve389a1 11 < 2 := by
+    exact_mod_cast hSha_lt2
+  exact Nat.lt_succ_iff.mp hSha_lt2_nat
 
--- ============ Cassels 平方性 + 非平凡下界（组合收口输入） ============
+/-- 旧口径兼容：`#Ш ≤ 1 ⟹ #Ш ≤ 3`（保留名字，供历史审计脚本引用）。 -/
+theorem sha_bound_three_from_chain : ShaPOrder Curve389a1 11 ≤ 3 :=
+  le_trans sha_bound_one_from_chain (by norm_num)
 
-/-- **Cassels 配对平方性**：#Ш(389a1) 的阶是平方数（有限时；Cassels–Tate 配对
-    非退化交错 ⟹ |Ш| = |Ш^| 且为平方）。对 #Ш=1 平凡满足（1=1²）；
-    本字段是组合真证排除 #Ш ∈ {2,3} 的关键输入。
-    2026-12-01：仍为假设（投影自 `hyp389`）。**不是定理**——`ShaPOrder` 是
-    `SelmerLayer.lean:38` 的不透明函数，不是基数，Cassels 的结论形式与它不相干；
-    此处上一轮曾误判"可降定理"，已订正（见本系列 31 号 §1）。 -/
-theorem sha_square_389 : ∃ m : ℕ, ShaPOrder Curve389a1 11 = m ^ 2 := hyp389.sha_square
+-- ============ 非平凡下界（组合收口输入） ============
 
-/-- **非平凡下界**：1 ≤ #Ш(389a1)。同样是假设而非结构事实——没有群可引用。
-    2026-12-01 口径变动：原为多态断言 `∀ E p, 1 ≤ ShaPOrder E p`（不可证，且强于所需），
-    现收紧为 389a1 的单点形式，链上信息不减。 -/
+/-- **非平凡下界**：1 ≤ #Ш(389a1)。这是假设而非结构事实——没有群可引用。 -/
 theorem sha_order_at_least_one_389 : 1 ≤ ShaPOrder Curve389a1 11 := hyp389.sha_pos
 
 -- ============ 组合收口真证 ============
 
-/-- **组合真证**：#Ш(389a1) = 1，由拆环链（环 2+3+4 ⟹ #Ш ≤ 3）
-    + Cassels 平方性 + 非平凡下界推出：
-    #Ш ≤ 3 ∧ #Ш = m² ∧ 1 ≤ #Ш ⟹ m² ≤ 3 ∧ 1 ≤ m² ⟹ m = 1 ⟹ #Ш = 1。
-    ——G5/G6 的"GRH 反证链"在 Lean 侧的真证部分（数值上界挂账，组合逻辑真证）。 -/
-theorem sha11_one_of_grh_fine_bsd_389 : ShaPOrder Curve389a1 11 = 1 := by
-  have h1 : 1 ≤ ShaPOrder Curve389a1 11 := sha_order_at_least_one_389
-  have h2 : ShaPOrder Curve389a1 11 ≤ 3 := sha_bound_three_from_chain
-  rcases sha_square_389 with ⟨m, hm⟩
-  have hm_le : m ^ 2 ≤ 3 := by
-    rw [hm] at h2
-    exact h2
-  have hm_ge : 1 ≤ m ^ 2 := by
-    rw [hm] at h1
-    exact h1
-  have hm_lt2 : m < 2 := by
-    by_contra hnot
-    have hge : 2 ≤ m := Nat.ge_of_not_lt hnot
-    have hsq : 4 ≤ m ^ 2 := by
-      have hmul : 2 * 2 ≤ m * m := Nat.mul_le_mul hge hge
-      calc
-        4 = 2 * 2 := by norm_num
-        _ ≤ m * m := hmul
-        _ = m ^ 2 := by ring
-    have h43 : (4 : ℕ) ≤ 3 := le_trans hsq hm_le
-    norm_num at h43
-  have hm_ne0 : m ≠ 0 := by
-    intro hm0
-    rw [hm0] at hm_ge
-    norm_num at hm_ge
-  have hm_ge1 : 1 ≤ m := by
-    have hpos : 0 < m := Nat.pos_iff_ne_zero.mpr hm_ne0
-    simpa using (Nat.succ_le_of_lt hpos)
-  have hm_le1 : m ≤ 1 := Nat.lt_succ_iff.mp hm_lt2
-  have hm_eq : m = 1 := Nat.le_antisymm hm_le1 hm_ge1
-  rw [hm, hm_eq]
-  norm_num
+/-- **组合真证**：#Ш(389a1) = 1。
+    由 `#Ш ≤ 1`（尖锐化后的环 2+3+4）+ `1 ≤ #Ш` 直接夹出；
+    **不再需要 Cassels 平方性**——这是本轮数值层收紧带来的实质简化。 -/
+theorem sha11_one_of_grh_fine_bsd_389 : ShaPOrder Curve389a1 11 = 1 :=
+  Nat.le_antisymm sha_bound_one_from_chain sha_order_at_least_one_389
 
 end BSD.GrHChain389
