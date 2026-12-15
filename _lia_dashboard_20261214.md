@@ -1490,3 +1490,76 @@ Height.logHeight_three_mul_add_le  : [propext, Classical.choice, Quot.sound]
 | (ii) 尖锐 bidegree (1,1) 上界 | **本节完成** |
 | (i') `d²` 公共因子的射影高度不变性 + `logHeight_mk` 接回点 | 未做（低难度，纯搬运） |
 | (iii) 反向 `h(P) ≤ h(sym2x P Q) + O(1)`（`x_P` 是 `X²−tX+s` 的根） | 未做（低难度） |
+
+## 30. 块 (i′)(iii) 收尾：`d²` 约掉、反向界、两面夹（第 3 条全闭）
+
+### 30.1 结论一览
+
+`BSD/Bidegree11.lean`（新增 §二、§六、§七）与 `BSD/PointHeight.lean`（新文件）合计九条定理，
+公理闭包**全部**是 `[propext, Classical.choice, Quot.sound]`：
+
+| 定理 | 内容 |
+|---|---|
+| `Height.mulHeight_three_mul_add_le` | 正向乘法形：`h[ab:a+b:1] ≤ 2^totalWeight · h₁a · h₁b` |
+| `Height.logHeight_three_mul_add_le` | 正向对数形：`≤ totalWeight·log2 + h₁a + h₁b` |
+| `Height.le_mulHeight_three_mul_add` | 反向乘法形：`h₁a ≤ 2^totalWeight · h[ab:a+b:1]`（`a,b,a+b ≠ 0`） |
+| `Height.le_logHeight_three_mul_add` | 反向对数形：`h₁a ≤ totalWeight·log2 + h[ab:a+b:1]` |
+| `Height.logHeight_three_mul_add_sandwich` | 两面夹：`h₁a + h₁b ≤ 2h[ab:a+b:1] + 2·totalWeight·log2` |
+| `Height.logHeight_mk_smul` | 射影标量不变：`h[c•x] = h[x]`（`c ≠ 0`） |
+| `WeierstrassCurve.logHeight_addSubMap_sym2x_eq` | **块 (i′)**：`h(addSubMap ∘ sym2x P Q) = h[x₊x₋ : x₊+x₋ : 1]` |
+| `WeierstrassCurve.logHeight_addSubMap_sym2x_le` | 合体：`≤ h₁x(P+Q) + h₁x(P−Q) + totalWeight·log2` |
+| `WeierstrassCurve.proj_logHeight_addSubMap_sym2x` | 射影版（走 `Projectivization.logHeight_mk`） |
+
+`lake build BSD` **8854 jobs 通过**；`BSD/Main.lean` 加 `import BSD.PointHeight`。
+
+### 30.2 反向界怎么来的（`a` 是 `X² − (a+b)X + ab` 的根）
+
+逐位只用 `a·a = a·(a+b) + (−(a·b))` 与三角不等式：
+
+- 阿基米德位：`|a|² ≤ |a|·N + |a|·N = 2|a|N` ⇒ 若 `|a| > 1` 则 `|a| ≤ 2N`；
+- 非阿基米德位：`|a|² ≤ max(|a|N, |a||b|) ≤ |a|N` ⇒ `|a| ≤ N`（平方根被 `N ≥ 1` 吃掉，**无损**）。
+
+两个技术点，都会让别人卡住：
+1. `⨆` 的**下界**要 `le_ciSup`，并且必须显式传 `BddAbove`（`(Set.finite_range _).bddAbove`）。
+   一旦写成 `le_ciSup ⟨_, _⟩ _` 或 `le_iSup`，立刻撞 ℝ 的实例菱形/`CompleteLattice ℝ` 缺失。
+   （上界方向 `ciSup_le` 没这个问题 —— 所以正向那半很顺。）
+2. `le_or_lt` 在本 toolchain **不存在**，要 `le_or_gt`。
+
+### 30.3 块 (i′)：`d²` 为什么能约掉
+
+`addSubMap_sym2x_some_some` 给的是 `![A·B·d², (A+B)·d², d²]`，而
+`![A·B·d², (A+B)·d², d²] = d² • ![A·B, A+B, 1]`（`funext` + `fin_cases` + `simp; ring`）。
+于是 `logHeight_smul_eq_logHeight _ (pow_ne_zero 2 hd)` 直接把它换成 `logHeight ![A·B, A+B, 1]`。
+**注意**：`logHeight_smul_eq_logHeight` 的模式是 `c • x`，写成 `fun i => c * x i` 的 lambda
+会 rw 不上；`hvec` 必须陈述成 `•` 形式。
+
+射影版只需 `Projectivization.logHeight_mk`（`rfl`）+ 上式；非零性由第三坐标 `d² ≠ 0` 给出
+（`addSubMap_two_eval_sym2x`）。
+
+### 30.4 证书（`certs/check_bideg_constant.py`，扩展后仍退出 0）
+
+4032 样本，四项断言全过：
+
+```
+max ( h[ab,a+b,1] - (log2 + h₁a + h₁b) )            = 0.000000   （在 (1,1) 处取等）
+h₁a + h₁b 单独不够                                  : 有反例（最大差 0.381）
+max ( h₁x - (log2 + h[ab,a+b,1]) )                  = -0.693147
+max ( h₁a + h₁b - (2h + 2·log2) )                   = -1.386294
+```
+
+即：正向界**尖**（`(1,1)` 处取等，`log 2` 不可去掉）；反向界成立但在这批样本上没取到等
+（最坏差 `−log 2`），所以我们的断言"反向常数 `log2` 充分"是**保守**的，不是最优声称。
+
+### 30.5 第 3 条现在的状态
+
+| 块 | 状态 |
+|---|---|
+| (i) `addSubMap ∘ sym2x = d²·(c₀,c₁,c₂)` | 已完成（§28） |
+| (ii) 尖锐 bidegree (1,1) 上界 | 已完成（§29） |
+| (i′) `d²` 约掉 + 接回 `Projectivization.logHeight` | **本节完成** |
+| (iii) 反向 `h(P) ≤ h(sym2x P Q) + O(1)` | **本节完成**（常数 `totalWeight·log2`） |
+
+Stoll 近似平行四边形律在 Mathlib 里原先缺的三块，至此都补上了 **并且都无自定义公理**。
+剩下的不是数学：把 `x(P+Q) = addX x₁ x₂ (slope …)` 与群律里的 `Point.add` 定义对齐
+（纯 API 搬运，`Affine.Point.add_some` 情形分裂），以及把两条界组合成
+`|h(P+Q)+h(P−Q) − 2hP − 2hQ| ≤ C` 的最终陈述（代数组合，常数显式）。

@@ -8,6 +8,7 @@ import BSD.RankTwo389
 import BSD.GrHChain389
 import BSD.AddSubSym2
 import BSD.Bidegree11
+import BSD.PointHeight
 
 /-!
 # 弱 BSD 秩 1 的 Lean 形式化骨架（BSD）
