@@ -6,6 +6,7 @@ import BSD.LPrime
 import BSD.Count37a1
 import BSD.RankTwo389
 import BSD.GrHChain389
+import BSD.AddSubSym2
 
 /-!
 # 弱 BSD 秩 1 的 Lean 形式化骨架（BSD）

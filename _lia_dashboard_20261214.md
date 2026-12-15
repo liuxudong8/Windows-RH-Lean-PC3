@@ -1331,3 +1331,82 @@ docstring 里写明"方向是有意的"，免得以后有人看到 `76122` 以�
 - `for(...)` **必须写在一行内**；跨行会被 GP 当成语句结束，报
   `syntax error, unexpected end of file`，而 `gp -q` 的退出码仍是 0，脚本只会看到"没有 MARK 行"。
 - `Strprintf` + `fileopen` 用反斜杠路径会出错；改 `print("MARK ...")` 到 stdout 由 PowerShell 捕获。
+## 28. Stoll TODO 落地：`addSubMap(sym2x P Q) ∝ (x_+x_-, x_++x_-, 1)`
+
+**日期**：2026-12-16　**模块**：`BSD/AddSubSym2.lean`（新建，约 232 行，namespace `WeierstrassCurve`）
+
+### 28.1 为什么做这个（结论先写）
+
+`Mathlib/NumberTheory/Height/EllipticCurve.lean:45` 已有
+
+```
+∃ C, ∀ x : Fin 3 → K, |logHeight (F x) − 2·logHeight x| ≤ C
+```
+
+其中 `F = addSubMap W`，`isHomogeneous_addSubMap : (addSubMap W i).IsHomogeneous 2`。
+但 `AlgebraicGeometry/EllipticCurve/Affine/AddSubMap.lean:22` 自己写着
+`TODO: Show that the map really does what it is claimed to do` ——
+**从 ℙ² 坐标回到点 `(x_+, x_-, 1)` 的那一步 mathlib 从没证**。
+第 3 条（近似平行四边形律）卡在这里，不是卡在"双变量高度界"上。
+本节把这步补齐。
+
+### 28.2 三个层次
+
+1. **分量层（任意 `CommRing R`）**：`addSubMap W i` 在一般 `x : Fin 3 → R` 上的展开式；
+   以及它在 `sym2x P Q = ![x₁x₂, x₁+x₂, 1]` 上取值等于
+   `c₀ = s²−b₄su−b₆tu−b₈u²`、`c₁ = 2ts+b₂su+b₄tu+b₆u²`、`c₂ = t²−4su`
+   （`u = 1, s = x₁x₂, t = x₁+x₂`）。
+2. **清分母层（`[Field K] [DecidableEq K]`，`W : WeierstrassCurve K`）**：
+   - `addX_mul_sq`、`addX_negY_mul_sq`：`x_± · d²` 的闭形式，`d = x₂ − x₁`；
+   - `addX_add_addX_mul_sq`：`(x₊ + x₋)·d² = c₁`；
+   - `addX_mul_addX_mul_sq`：`x₊·x₋·d² = c₀`。
+   两条恒等式都是 `linear_combination` 直接吃完 —— 余因子由 sympy 证书给出（见 28.5）。
+3. **点层**：`addSubMap_sym2x_some_some`：
+
+```
+(fun i => (addSubMap W i).eval (sym2x P Q)) = ![x₊x₋·d², (x₊+x₋)·d², d²]
+```
+
+**这就是 TODO 的内容**：`addSubMap` 作用在 `sym2x` 上给出的正是
+`d² · (x(P+Q)x(P−Q), x(P+Q)+x(P−Q), 1)`，一个公共因子 `d²` 之差。
+
+### 28.3 关键 API 事实（踩过才记）
+
+- `Matrix.vecHead_cons` / `Matrix.vecTail_cons` **不存在**；
+  正确名字是 `Matrix.tail_cons`（`Data/VecNotation.lean:226`）、`Matrix.head_cons`（238）、
+  `Matrix.cons_val_two`（272，`rfl` 形式，给出 `vecHead (vecTail u)`）。
+- `sym2x_some_some` 的 `rw` **必须在 `funext i` 之前**，否则索引变成 `⟨0,⋯⟩` 匹配不上。
+- 清分母收尾用 `mul_right_cancel₀ (pow_ne_zero 2 hd) h`；
+  `mul_right_inj'` 是左乘语义，方向不对；`convert ... using 2 <;> ring` 会炸成 5 个子目标。
+- `Equation` 从 `Nonsingular` 取：`(Affine.nonsingular_iff (W := W.toAffine) x y).mp h |>.1`。
+- 大 `linear_combination` 需 `set_option maxHeartbeats 2000000`（文件头）。
+
+### 28.4 公理闭包与构建
+
+```
+addSubMap_sym2x_some_some        : [propext, Classical.choice, Quot.sound]
+addX_add_addX_mul_sq             : [propext, Classical.choice, Quot.sound]
+addX_mul_addX_mul_sq             : [propext, Classical.choice, Quot.sound]
+addSubMap_{zero,one,two}_eval_sym2x : [propext, Classical.choice, Quot.sound]
+```
+
+**无任何自定义公理**（连 `Curve389a1` 都不沾 —— 这是一条对任意 Weierstrass 曲线的定理）。
+`BSD/Main.lean` 加 `import BSD.AddSubSym2`；`lake build BSD` **8852 jobs 通过**（基线 8851 + 1 模块）。
+
+### 28.5 符号证书
+
+`certs/check_addsub_identity.py`（sympy 1.14.0）：在 `ℚ[a₁…a₆,x,y]/(h₁,h₂)` 里归约
+`G₁ = A·B − c₀·c₂` 与 `G₂ = A+B − c₁`（`A = x₊d²`、`B = x₋d²`、`c₂ = d²`），
+两者 remainder 均为 0，并打印对应 `linear_combination` 的余因子 —— Lean 里照抄的就是这两串。
+退出码 0 = 成立。数值侧另有 PARI 五点核对（`c₀/c₂ = x₊x₋`、`c₁/c₂ = x₊+x₋`，差全 0）。
+
+### 28.6 还缺的三块（第 3 条的全貌）
+
+| 块 | 内容 | 难度 |
+|---|---|---|
+| (i) | 本 §：`addSubMap ∘ sym2x = d²·(…)`，再借 `Projectivization.logHeight_mk` 与 `d²` 的高度不变性接回点 | **已完成** |
+| (ii) | bidegree (1,1) 的**尖锐**上界 `h(sym2x P Q) ≤ h(P)+h(Q)+O(1)`（系数必须是 1；"每坐标 ≤ h₁+h₂ 再求和"给 3 倍，无用） | 逐位估计，`mulHeight_eq` + `prod_map_le_prod_map₀` / `finprod_le_finprod` 仿 `mulHeight_eval_le`；真活 |
+| (iii) | 反向 `h(P) ≤ h(sym2x P Q)+O(1)`：`x_P` 是 `X² − tX + s` 的根 ⇒ 初等技巧 | 低 |
+
+即：Stoll 第 3 条现在从"两步都缺"退到"只缺 (ii) 一块真分析"。
+
