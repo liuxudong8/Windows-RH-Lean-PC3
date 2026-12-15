@@ -1214,3 +1214,45 @@ eig_min= 0.3068391612…
 - `lake build BSD` 8850 jobs 通过；`BSD._check_g389_l1` 全部闭包仍是
   `[propext, Classical.choice, Quot.sound] + Curve389a1 + hyp389 + ShaPOrder`，无新增公理。
 - `certs/verify_boxes.py --emit` 全绿。
+
+## 26. 第四件：环 1 的 C₁ —— 把"要证多强"算清楚
+
+问的是"`Mbound = 0.857` 没有 Lean 依据，能不能机械化"。先把四件事分开：
+
+| 环节 | 内容 | 能否 kernel |
+|---|---|---|
+| (a) 系数界 | `|a_n| ≤ d(n)√n` | **能**（`ChebyshevBound` / `CoefMult389Sharp` 已做） |
+| (b) `S(x)` 的 √x 节省 | `|Σ_{n≤x} a_n| ≤ C₁√x log²x` | **不能**（要显式公式 + 无零点区，mathlib 无） |
+| (c) Mellin 恒等式 | `L″/2 = ½∫₁^∞ S(x)x^{−2}((log x)²−2log x)dx` | **不能**（无自守 L 的 Mellin 变换） |
+| (d) `M(10⁷) = 0.76121` | 10⁷ 项求和 | **不能** |
+| (e) `E(t₀)` 的算术 | `C₁·2^{k+3}(k+2)!/(2√t₀)` | **能** ← 本轮做的 |
+
+- `BSD/MellinTail.lean`：`E389 C1 := C1·2⁵·4!/(2√10⁷)`；
+  `sqrt_ten7_ge`（`3162 ≤ √10⁷`，`nlinarith` 收口）；
+  `E389_le_of_C1 : C₁ ≤ 5 ⟹ E389 C₁ ≤ 3840/6324`；`E389_five_le ≤ 0.6073`。
+- 主定理 `sha_le_one_of_tail`：**不依赖 `hyp389`**。给任意 `n`、`Ω`、`Reg`，
+  若 `Ω`、`Reg` 落在盒里、`n·Ω·Reg = Lpp`、`|Lpp| ≤ M(10⁷) + E(5)`，则 `n ≤ 1`。
+
+### 26.1 反解出来的容许常数
+
+链上真正要的只是 `M + E < 2·Ω·Reg_min = 1.518633`。固定 `M = 0.76121`、`E = 0.12143·C₁`：
+
+```
+C₁ < (1.518633 − 0.76121) / 0.12143 ≈ 6.24
+```
+
+所以 **`C₁ ≤ 5` 就够**，比锐常数 `C₁ ≈ 0.807` 宽六倍。于是把环 2 的断言从
+`|L″/2| ≤ 0.857`（隐含 0.807）退到 `|L″/2| ≤ 1.3686`（隐含 5）：
+
+- `Mbound389` 改为 `MellinTail.mbound389 = 0.76121 + E389 5 ≤ 1.3686`；
+- `N₀ = 1.3686 / 0.7593165 = 1.8022 < 2`，`#Ш ≤ 1` 不变；
+- `hyp389.mellin` 仍是那一条 axiom，但**它现在断言的东西弱了 60%**——这是本轮唯一
+  真正"账变好"的地方：不是公理条数降，是公理强度降。
+
+诚实边界：`C₁ ≤ 5` 依然是 (b)，依然证不了。本轮的价值是把它从"要 0.807"降到"要 5"，
+并把这个数字做成 kernel 里的显式不等式，而不是藏在 `857/1000` 里当黑箱。
+
+### 26.2 验收
+
+- `lake build BSD` 8851 jobs 通过；`sha_bound_one_from_chain`、`sha11_one_of_grh_fine_bsd_389`
+  闭包仍为 `[propext, Classical.choice, Quot.sound] + Curve389a1 + hyp389 + ShaPOrder`。

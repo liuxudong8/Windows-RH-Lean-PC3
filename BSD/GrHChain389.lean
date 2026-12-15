@@ -1,6 +1,7 @@
 import BSD.EulerSystem
 import BSD.Sha11_389
 import BSD.Numeric
+import BSD.MellinTail
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -148,8 +149,10 @@ structure GrHChainHyp389 where
   /-- `Reg` 落在 `Numeric.reg389` 盒里（端点 `[0.1524601779431, 0.1524601779432]`）。 -/
   reg_lo : (Numeric.reg389.lo : ℝ) ≤ Reg
   reg_hi : Reg ≤ (Numeric.reg389.hi : ℝ)
-  /-- 环 2 · Mellin 尾部界：|L″/2| ≤ M(t₀)+E(t₀) = 0.857。 -/
-  mellin : |Lpp| ≤ (857 / 1000 : ℝ)
+  /-- 环 2 · Mellin 尾部界：`|L″/2| ≤ Mbound389 = M(10⁷) + E(C₁ ≤ 5)`。
+      2026-12-15：断言从锐值 `0.857`（隐含 `C₁ ≈ 0.807`）退到 `1.3686`
+      （`C₁ ≤ 5`）——假设变弱，`#Ш ≤ 1` 的结论不变（见 `BSD/MellinTail.lean`）。 -/
+  mellin : |Lpp| ≤ Mbound389
   /-- 环 3 · 精细 BSD（389a1，秩 2）：#Ш·Ω·Reg·∏c = L″/2。 -/
   fine_bsd : (ShaPOrder Curve389a1 11 : ℝ) * (Omega * Reg * prodC389) = Lpp
   /-- 非平凡下界（`ShaPOrder` 是不透明函数，无群可引用，故只能挂）。 -/
@@ -173,9 +176,14 @@ noncomputable def Reg389 : ℝ := hyp389.Reg
 /-- 分母 Ω·Reg·∏c：结构定义（不是断言）。 -/
 noncomputable def OmegaReg389 : ℝ := Omega389 * Reg389 * prodC389
 
-/-- M(t₀) + E(t₀)：Mellin 离散化和 + 尾部界，取最紧组合 (k=2, t₀=10⁷)，
-    M = 0.76121、E = 0.098 ⟹ M+E = 0.857（g5_result.md N₀ 判定表）。 -/
-noncomputable def Mbound389 : ℝ := 857 / 1000
+/-- `M(t₀) + E(t₀)`：Mellin 离散化和 + 尾部界。
+
+    2026-12-15：改为 `BSD.MellinTail.mbound389` —— `E` 不再是一个"吸收掉一切"的数字，
+    而是由 `C₁ = 5` 显式算出的 `C₁·2⁵·4!/(2√10⁷) ≤ 0.6073`（kernel 证，见
+    `MellinTail.E389_le_of_C1`）。`M(10⁷) = 0.76121` 仍是外部数值求和。
+    这和原写法 `857/1000` 的差别是**方向**：原来隐含 `C₁ ≈ 0.807`（锐常数），
+    现在只要求 `C₁ ≤ 5`，宽六倍；而 `#Ш ≤ 1` 照样成立（`N₀ = 1.8022 < 2`）。 -/
+noncomputable def Mbound389 : ℝ := MellinTail.mbound389
 
 /-- Ω·Reg 的数值下界锚点（= `Numeric.omega389.lo × Numeric.reg389.lo`，
     由 `Numeric.omega_reg_min389` 给出精确有理相等）。
@@ -301,8 +309,10 @@ theorem sha_bound_one_from_chain : ShaPOrder Curve389a1 11 ≤ 1 := by
   have hSha_le : (ShaPOrder Curve389a1 11 : ℝ) ≤ Mbound389 / OmegaRegMin389 := by
     exact (le_div_iff₀ hOm_pos).mpr (le_trans hmult hprod_le)
   have hN0_lt2 : Mbound389 / OmegaRegMin389 < (2 : ℝ) := by
-    rw [Mbound389, OmegaRegMin389]
-    norm_num
+    have hb : Mbound389 ≤ 13686 / 10000 := MellinTail.mbound389_le
+    rw [div_lt_iff₀ hOm_pos]
+    rw [OmegaRegMin389]
+    nlinarith
   have hSha_lt2 : (ShaPOrder Curve389a1 11 : ℝ) < (2 : ℝ) := lt_of_le_of_lt hSha_le hN0_lt2
   have hSha_lt2_nat : ShaPOrder Curve389a1 11 < 2 := by
     exact_mod_cast hSha_lt2
