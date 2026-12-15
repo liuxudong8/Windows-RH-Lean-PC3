@@ -2,10 +2,10 @@
 
 **欠账 616 条**：手写假设 350 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`80593177`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`f1095222`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1156 个 `.lean` 文件，清单 sha256 `13b0df4c76a6e4426bbdae3a4327311d293af82eb1a3a13b1a004a6cb7344a0c`
-生成时间：2026-12-15T20:27:41
+扫描：1156 个 `.lean` 文件，清单 sha256 `4fb029a251e27854c1bee6f47a72ce8b1914bc0dae8fd8fc7f0ead8dc8cda9e4`
+生成时间：2026-12-15T20:38:35
 
 ## 这张表是什么，不是什么
 
@@ -1625,7 +1625,7 @@
 | `BSD/LeibnizThird.lean` | 209 | `82a079244de15c63` |
 | `BSD/MWFinite.lean` | 85 | `cde39e22f82842f1` |
 | `BSD/Main.lean` | 314 | `3519de554737560b` |
-| `BSD/MellinTail.lean` | 172 | `6d12e7ca39675242` |
+| `BSD/MellinTail.lean` | 175 | `627e8980ad28175c` |
 | `BSD/Numeric.lean` | 135 | `ddc8545f64f63c8d` |
 | `BSD/PStarOr/PStarOr.lean` | 111 | `3af695c86c5c89eb` |
 | `BSD/PStarOr/_check_p_star_or.lean` | 12 | `4faa8ea845491ef4` |
