@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 import os, subprocess, time
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 LIB = open(os.path.join(B, '_f3pipelib3.gp'), encoding='utf-8').read()
 AI = {'37': '[0,0,1,-1,0]', '67': '[0,1,1,-12,-21]'}
 rows = [('37', -15611), ('37', -20551), ('37', -1711), ('37', -2879), ('37', -29519), ('37', -33695), ('37', -5079)]

@@ -2,7 +2,10 @@
 """97 号附加：只取 ellrank 的第三个分量（2-部缺陷 dim Sha[2]），用来做奇偶校验，不算 L 值"""
 import os, subprocess, time
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 AI = {'37': '[0,0,1,-1,0]', '43': '[0,1,1,0,0]', '89': '[1,-2,0,0,1]', '67': '[0,1,1,-12,-21]'}
 CODE = """default(parisize,600000000);
 one(ai0, d) =

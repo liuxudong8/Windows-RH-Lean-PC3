@@ -1,3 +1,6 @@
+import BSD.Foundation
+import BSD.MWFinite
+import BSD.Height
 import BSD.Main
 import BSD.SymmetryFormula4
 import BSD.ShaPComponent
@@ -13,3 +16,5 @@ import BSD.LSeries5_43
 import BSD.aE_table_43
 import BSD.aE5_table_43
 import BSD.Turan2.Turan2Main
+import BSD.CoefMultLinearTail
+

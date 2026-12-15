@@ -1,6 +1,6 @@
 # BSD 主定理 axiom 闭包审计（weak_BSD_37a1）
 
-日期：**2026-11-27**（现行口径）｜`BSD.Main` import 闭包 = 9 模块、**85 条 axiom**（其中 8 条属 `Main.lean` 本体）｜`weak_BSD_37a1` 端到端闭包实测 = **13 条数学 axiom + 3 条逻辑公理 + 161 条 native_decide 计算信任公理**｜sorry = 0
+日期：**2026-12-15**（现行口径，已用 Lean `#print axioms` 机器复核）｜`BSD.Main` import 闭包 = 9 模块、**75 条 axiom**（其中 8 条属 `Main.lean` 本体；原记 85，2026-12-15 修正，见 `_lia_reconcile_20261215.md`）｜`weak_BSD_37a1` 端到端闭包实测 = **13 条数学 axiom + 3 条逻辑公理 + 57 条 native_decide 计算信任公理 = 73 项**（2026-12-15 由 177 降至 73，`aE_bound` 等 104 条 native 改为 `decide`；13/3 两数自 2026-11-27 起未变）｜sorry = 0
 
 > 本文件在 2026-11-27 重写。2026-10-06 的旧口径（"库 axiom 16"、"Main 9 + LSeries5 7"、"`mwRank` / `rank_E_Q_ge_one` / `rank_E_Q_le_one` 均为 axiom"）已全部失效：`mwRank` 现为 `def`，两条秩断言现为 theorem，`GrHChain389` 与 `SelmerLayer` 已入库。旧表格的原文摘录保留在 §4（历史沿革），仅供参考，**不得作为当前状态引用**。
 
@@ -35,15 +35,15 @@ weak_BSD_37a1 : mwRank E/K = analyticRank E/K          （BSD namespace，Main:3
 | 模块 | axiom 条数 | 说明 |
 |---|---|---|
 | `Main.lean` | 8 | 见 §2 表；`mwRank` 已转 def |
-| `LSeries5.lean` | 9 | 局部因子 / 反射公式 / 可和性 |
+| `LSeries5.lean` | 7 | 局部因子 / 反射公式 / 可和性。（2026-12-15 修正：原记 9，其中 2 条是 docstring 文本 `axiom → theorem（①c 升级）` 被 `^\s*axiom ` 误计，见 `_lia_reconcile_20261215.md` §3） |
 | `LPrime.lean` | 0 | B3-min + ①c 后清零 |
 | `Count37a1.lean` | 0 | 2026-11-27 新建，有限域点计数（`native_decide`） |
 | `RankTwo389.lean` | 3 | `sel2_rank_bound` 已下沉为别名 |
 | `SelmerLayer.lean` | 8 | 2026-11-27 新建（4 对象 + 4 结构） |
 | `Sha11_389.lean` | 30 | 2026-11-27 由 34 降至 30 |
-| `GrHChain389.lean` | 9 | 3 数值对象 + 2 区间锚点 + 4 断言（环 4 已转 theorem） |
+| `GrHChain389.lean` | 1 | 九降一：`axiom hyp389 : GrHChainHyp389` 一条包 9 字段（`Lpp`/`Omega`/`Reg` + 2 区间对 + `mellin` + `fine_bsd` + `sha_square`/`sha_pos`），可满足性由 `anchor_consistent_389` 显式见证；原记 9 为结构前口径 |
 | `EulerSystem.lean` | 18 | 未动；`rank_389a1` 仍在，但 ℚ 侧路径已绕开 |
-| **合计（Main 闭包内）** | **85** | 9 模块 |
+| **合计（Main 闭包内）** | **75** | 9 模块（2026-12-15 机器核对由 85 修正；端到端 13 + 3 + 57 = **73**，见 §3） |
 
 旁支模块（不在 `BSD.Main` 闭包内，单独记账）：`Positivity/Positivity.lean` 78、`SymmetryFormula4.lean` 25、`ShaFreeLayer.lean` 17、`LSeries5_43.lean` 3。
 
@@ -68,7 +68,7 @@ weak_BSD_37a1 : mwRank E/K = analyticRank E/K          （BSD namespace，Main:3
 |---|---|---|
 | 数学 axiom | **13** | Main 8（§2）+ `EulerSystem.Rank` + `LSeries5.Lambda_E5` + `LSeries5.L_E5_series_split` + `SelmerLayer.SelPOrder` + `SelmerLayer.sel2_rank_bound` |
 | 逻辑公理 | 3 | `propext`、`Classical.choice`、`Quot.sound` |
-| 计算信任 | 161 | `aE_bound` 等 `native_decide.ax_*`（只信任具体整数比较的执行，**非数学假设**） |
+| 计算信任 | **57** | 2026-12-15 由 161 降至 57（−104）：`aE_bound` 的 101 条与 `part3_eq` 的 3 条 `native_decide` 改为 `decide`——全是具体整数比较，kernel 直接归约即可判定，无需 `Lean.ofReduceBool`。余 57 条都含 `Real.exp`／积分等不可计算对象（`LSeries5.term_1..50` 50 条、`crude50_ge_R` 5 条、`coefficient_bound_aE5` 1 条、`exp_neg_alpha_51_lt` 1 条），kernel 无法归约，保留 native |
 
 单点闭包（三条同族，均不含自身）：
 

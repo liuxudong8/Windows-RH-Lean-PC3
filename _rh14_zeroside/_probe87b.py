@@ -3,7 +3,10 @@
 import subprocess
 
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 
 
 def v2(n):

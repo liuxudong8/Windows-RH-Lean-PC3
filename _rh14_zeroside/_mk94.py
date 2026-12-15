@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 import os, glob, subprocess, time
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 rows = []
 for fn in sorted(glob.glob(os.path.join(B,'_c93_s*.res'))):
     for l in open(fn, encoding='utf-8', errors='ignore'):

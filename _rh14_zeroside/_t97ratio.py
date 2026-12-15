@@ -3,7 +3,10 @@
    若证书测的是真东西，未饱和基的 sha 应恰为饱和基的 1/9。"""
 import os, subprocess
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 LIB = open(os.path.join(B, '_f3pipelib.gp'), encoding='utf-8').read()
 
 CODE = LIB + """

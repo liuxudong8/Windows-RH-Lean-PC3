@@ -56,4 +56,25 @@ open(B + r'\_probe89e.gp', 'w', encoding='utf-8').write("\n".join(lines) + "\n")
 
 import math
 print('%-12s %4s %8s %6s %10s' % ('group', 'curve', 'd', 'm', 'om*sqrt|d|/Om'))
-out = os.popen(r'& "%s" -q -f "%s"' % (r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe', B + r'\_probe89e.gp')).read()
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
+import subprocess as _sp
+out = _sp.run([GP, '-q', '-f', '_probe89e.gp'], cwd=B, capture_output=True,
+              text=True, timeout=1800).stdout
+
+# 原脚本到此为止，`out` 之后没有任何解析——即"算出数但不算结论"。
+# 这里只把 gp 报的 omega 折算成 om*sqrt|d|/Om 并排到 m 旁边，不下判语。
+_rows = 0
+for _ln in out.splitlines():
+    _f = _ln.strip().split('|')
+    if len(_f) < 5:
+        continue
+    try:
+        _g, _t, _d, _m, _om = _f[0], _f[1], int(_f[2]), int(_f[3]), float(_f[4])
+    except (ValueError, IndexError):
+        continue
+    _rows += 1
+    print('%-12s %4s %8d %6d %10.6f' % (_g, _t, _d, _m, _om * math.sqrt(abs(_d)) / Om[_t]))
+print('rows %d' % _rows)

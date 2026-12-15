@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 import os, subprocess, time
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 HI = [-33000, -17000, -3000]      # 靠近 0
 LO = [-39999, -24000, -10000]     # 远端
 SUB, QUOTA = 4, 110

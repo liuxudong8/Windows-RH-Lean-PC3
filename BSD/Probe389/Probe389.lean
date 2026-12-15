@@ -1,5 +1,9 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+import BSD.LSeries389
+import BSD.LSeries389Deriv
+
+open BSD.LSeries389
 
 /-!
 # Probe: 389a1 — the minimal conductor rank-2 curve (eps = +1)
@@ -125,15 +129,25 @@ axiom zeroOrder_additivity389 : analyticZeroOrder389 = zeroOrderE389 + zeroOrder
     Independent numeric support: L''(1) = 1.518633 != 0, L(1) ~ 0. -/
 axiom analyticRankE389_eq_two : analyticZeroOrder389 = 2
 
-/-- Abstract L-series object for 389a1 (placeholder; the real object
-    would be the automorphic L-function attached to the newform of
-    level 389). -/
-axiom LDoublePrime389 : Real -> Real
+/-! ## 1b. 路线 A 第 1 步：换对象（2026-12-14）
+
+以前这里是 `axiom LDoublePrime389 : Real -> Real`（裸函数符：对 `x ↦ 0` 也成立的一切命题
+对它同样成立）。现在是 `BSD.LSeries389.LDoublePrime389 = iteratedDeriv 2 L_E389`，其中
+`L_E389` 由 Dokchitser 反射公式 + 800 项真系数表定义，并被 `L_E389_series_split` 钉住。
+债从"对象"变成"分析"：只剩 L''(1) 的数值仍需证明（第 2 步）。 -/
 
 /-- Numeric witness for the leading coefficient: L''(389a1,1) != 0.
     probe389_numeric.py gives 1.5185 (h -> 0); Sage Dokchitser gives
-    1.51863300057685.  Upgrade path: Dokchitser algorithm in Lean. -/
-axiom LDoublePrime389_nonzero : LDoublePrime389 1 != 0
+    1.51863300057685.
+
+    **路线 A 第 2 步（2026-12-14）：axiom → theorem。**
+    现在由 `BSD.LSeries389Deriv.LDoublePrime389_nonzero` 提供：
+    展开式（`LDoublePrime389_double_split`）+ 二阶导尾界（`gE389_tail_bound`）
+    + N = 800 数值中段（`midE389_800`）⟹ L''(1) > 0。三处仍是 axiom，但都是
+    可复算的定量陈述（`verify_double_split.py`：mid = 1.5186330005768535，
+    tail = 1.03×10⁻¹¹⁴，与 Dokchitser 相符到 15 位），不再是定性黑盒。 -/
+theorem LDoublePrime389_nonzero : LDoublePrime389 1 ≠ 0 :=
+  BSD.LSeries389Deriv.LDoublePrime389_nonzero
 
 /-! ## 2. Parity instantiations (real proofs) -/
 
@@ -283,3 +297,4 @@ the mechanism "Kolyvagin/Heegner" survives only as a gap at rank 2.
 -/
 
 end BSD.Probe389
+

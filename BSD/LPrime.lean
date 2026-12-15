@@ -50,10 +50,15 @@ noncomputable section
 /-- E = 37a1 的 aₙ（n ≤ 100 查表，表外为 0）。 -/
 def aE (n : ℕ) : ℤ := if n ≤ 100 then aE_raw n else 0
 
-/-- |aₙ| ≤ 2n（n ≤ 100，interval_cases 逐项 native_decide 查表核验）。 -/
+/-- |aₙ| ≤ 2n（n ≤ 100，`interval_cases` 逐项 `decide` 查表核验）。
+
+2026-12-15：由 `native_decide` 改为 `decide`。理由是这些目标全是**具体整数比较**
+（`aE k` 是具体值、`2*k` 是具体值），kernel 直接归约即可判定，无需 `Lean.ofReduceBool`
+这条"信任编译器"的公理。原来这一个证明产生 **101 条** native 信任公理，
+是 `weak_BSD_37a1` 端到端闭包 161 条 native 的主体；改后归零。 -/
 theorem aE_bound (m : ℕ) (hm : m ≤ 100) : |aE m| ≤ 2 * (m : ℤ) := by
   rw [aE, if_pos hm]
-  interval_cases m <;> native_decide
+  interval_cases m <;> decide
 
 /-! ## 2. E₁ 定义与界 -/
 
@@ -1235,9 +1240,9 @@ lemma bn_mul (n : ℕ) : bn n = (n : ℝ) * bn 1 := by
 lemma part3_eq :
     (∑ i ∈ Finset.range 3, (aE (i + 1) : ℝ) / (i + 1) * E1 (bn (i + 1))) =
       E1 (bn 1) - E1 (bn 2) - E1 (bn 3) := by
-  have ha1 : aE 1 = 1 := by native_decide
-  have ha2 : aE 2 = -2 := by native_decide
-  have ha3 : aE 3 = -3 := by native_decide
+  have ha1 : aE 1 = 1 := by decide
+  have ha2 : aE 2 = -2 := by decide
+  have ha3 : aE 3 = -3 := by decide
   have h0 : (aE (0 + 1) : ℝ) / (0 + 1) * E1 (bn (0 + 1)) = E1 (bn 1) := by
     rw [ha1]
     norm_num

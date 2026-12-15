@@ -2,7 +2,10 @@
 """97 号：把 ℓ-饱和证书并进解码流水线，全量重跑 298 行（67a1 140 + 37a1 158）"""
 import os, subprocess, time, sys
 B = r'C:\proj2\_rh14_zeroside'
-GP = r'C:\Program Files (x86)\Pari64-2-19-1\gp.exe'
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from pari_gp import find_gp as _find_gp
+GP = _find_gp()
 LIB = open(os.path.join(B, '_f3pipelib.gp'), encoding='utf-8').read()
 AI = {'37': '[0,0,1,-1,0]', '67': '[0,1,1,-12,-21]'}
 KMAX = 12
