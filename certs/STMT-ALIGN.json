@@ -1,0 +1,141 @@
+{
+  "curves": [
+    {
+      "ainvs_declared": [
+        0,
+        1,
+        1,
+        -2,
+        0
+      ],
+      "claimed_rank": 2,
+      "equation": "y^2 + y = x^3 + x^2 - 2x",
+      "label": "389a1",
+      "lean_object": "BSD.Found.W389",
+      "par": {
+        "a_p": {
+          "13": -3,
+          "17": -6,
+          "5": -3,
+          "7": -5
+        },
+        "already_minimal": true,
+        "card_Fp": {
+          "13": 17,
+          "17": 24,
+          "5": 9,
+          "7": 13
+        },
+        "claimed_points_on_curve": [
+          true,
+          true
+        ],
+        "conductor": 389,
+        "disc": 389,
+        "generators": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "generators_equal_claimed": true,
+        "minimal_ainvs": [
+          0,
+          1,
+          1,
+          -2,
+          0
+        ],
+        "rank": 2,
+        "rank_lower_via_descent": 2,
+        "regulator_det_height": "0.152460177943143751624324757049455823243727077486630817840281",
+        "torsion_order": 1,
+        "torsion_structure": "[]"
+      }
+    },
+    {
+      "ainvs_declared": [
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
+      "claimed_rank": 1,
+      "equation": "y^2 + y = x^3 - x",
+      "label": "37a1",
+      "lean_object": "BSD.Found.W37",
+      "par": {
+        "a_p": {
+          "13": -2,
+          "17": 0,
+          "5": -2,
+          "7": -1
+        },
+        "already_minimal": true,
+        "card_Fp": {
+          "13": 16,
+          "17": 18,
+          "5": 8,
+          "7": 9
+        },
+        "claimed_points_on_curve": [
+          true
+        ],
+        "conductor": 37,
+        "disc": 37,
+        "generators": [
+          [
+            0,
+            0
+          ]
+        ],
+        "generators_equal_claimed": true,
+        "minimal_ainvs": [
+          0,
+          0,
+          1,
+          -1,
+          0
+        ],
+        "rank": 1,
+        "rank_lower_via_descent": 1,
+        "regulator_det_height": "0.0511114082399688402358860997569420216095382022808529642492428",
+        "torsion_order": 1,
+        "torsion_structure": "[]"
+      }
+    }
+  ],
+  "lean_side": {
+    "not_available_in_lean": [
+      "导子 N（Lean 无导子对象；Δ = N 是半稳定曲线的巧合，不是定理）",
+      "挠结构（无 Mordell–Weil 群论）",
+      "秩的数值（rank = 2 是基数命题 claim_rank389，未证）",
+      "生成元张成 E(ℚ)（同上）"
+    ],
+    "proved_by_kernel": [
+      "a₁ … a₆ = [0,1,1,-2,0] / [0,0,1,-1,0]（rfl）",
+      "Δ = 389 / 37（norm_num）",
+      "Affine.Equation W x y ↔ y² + y = x³ + x² − 2x（及 37a1 的对应形式）",
+      "声称的生成元在曲线上（kernel），不是引 ellgenerators 的输出",
+      "IsElliptic 实例（Δ ≠ 0）"
+    ]
+  },
+  "lexicon": {
+    "kernel": "Lean 内核检查（rfl / norm_num / linarith 收口），闭包只有 3 条逻辑公理",
+    "none": "两侧都没有，属于引用（文献/LMFDB）",
+    "par": "PARI/GP 2.19.x 复算，数值证据，不是证明"
+  },
+  "schema": "bsd-stmt-align/0.1",
+  "sha256_of_body": "62798858c816810a5e4d9c790ecd03c89b53422d1c48069838cf8d584bb06f85",
+  "toNat_trap": {
+    "forbidden_form": "mwRank W = 2",
+    "published_form": "mwRankCard W = (2 : Cardinal)，即 Module.rank ℤ E(ℚ) = 2",
+    "why": "mwRank 是 Cardinal.toNat；toNat 在无限基数上取 0，故它等于真秩当且仅当 rank < ℵ₀（Mordell–Weil 有限生成），该前提当前未证。mwRankCard 无条件正确。",
+    "witness_theorem": "BSD.Stmt.mwRank_eq_toNat : mwRank W = (mwRankCard W).toNat"
+  }
+}

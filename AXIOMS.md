@@ -2,10 +2,10 @@
 
 **欠账 616 条**：手写假设 350 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`c2f11ed9`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`6ca10c11`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1152 个 `.lean` 文件，清单 sha256 `15fe4bd23f9c5375a2599f9bd2c6f5388c01abec2325f0218ae94f7c8a70b872`
-生成时间：2026-12-15T19:25:42
+扫描：1154 个 `.lean` 文件，清单 sha256 `039c075191bb83d35887beb09aa04b85bcac76d1eaf40876ce0a6015dacc315a`
+生成时间：2026-12-15T19:34:19
 
 ## 这张表是什么，不是什么
 
@@ -28,16 +28,16 @@
 
 | 目录 | 文件 | 手写假设 | 编译期计算 | 退化证明 | 退化定义 | 快照（文件/条） |
 |---|---|---|---|---|---|---|
-| `(root)/` | 97 | 0 | 0 | 14 | 0 | — |
+| `(root)/` | 98 | 0 | 0 | 14 | 0 | — |
 | `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 529 / 501 |
-| `BSD/` | 131 | 326 | 127 | 3 | 1 | 15 / 198 |
+| `BSD/` | 132 | 326 | 127 | 3 | 1 | 15 / 198 |
 | `OrderPreservingBijection/` | 144 | 16 | 0 | 115 | 4 | 55 / 1631 |
 | `QRH/` | 3 | 8 | 0 | 0 | 1 | 63 / 90 |
 | `_probe/` | 4 | 0 | 0 | 1 | 0 | — |
 | `archive/` | 0 | 0 | 0 | 0 | 0 | 111 / 1839 |
-| **合计** | **379** | **350** | **127** | **133** | **6** | **773 / 4259** |
+| **合计** | **381** | **350** | **127** | **133** | **6** | **773 / 4259** |
 
-**欠账 = 616 条**（379 个现行文件）。含历史快照共 4875 条 / 1152 个文件。
+**欠账 = 616 条**（381 个现行文件）。含历史快照共 4875 条 / 1154 个文件。
 
 ## 手写假设（350）
 
@@ -1584,7 +1584,7 @@
 | `A5CharQ5/2026-12-15/probe_api.lean` | 16 | `1b22740fc8a8a67f` |
 | `A5CharQ5/2026-12-15/probe_group.lean` | 30 | `fd2647e23b8234bf` |
 | `A5CharQ5/2026-12-15/probe_native_decide.lean` | 20 | `48d498993720ede6` |
-| `BSD.lean` | 21 | `926f031bad398e30` |
+| `BSD.lean` | 22 | `d2227728149e2ac6` |
 | `BSD/20261007_2a_group_law/Main.lean` | 191 | `689c23f898d9a5bc` |
 | `BSD/20261007_2a_group_law/TwoDescent.lean` | 338 | `9d87f6db57e86707` |
 | `BSD/20261007_2a_group_law/_check_2a.lean` | 97 | `c8357a5ae41352fa` |
@@ -1644,6 +1644,7 @@
 | `BSD/ShaPComponent.lean` | 119 | `cc8f5bb63e35cd59` |
 | `BSD/Stage2/RankTwoExclusion.lean` | 241 | `bca6d93451aa9b6f` |
 | `BSD/Stage2/_check_stage2.lean` | 7 | `158976450ab196b9` |
+| `BSD/StmtAlign.lean` | 107 | `27091774075018b9` |
 | `BSD/SymmetryClosure.lean` | 148 | `23769bc8ea6d71d7` |
 | `BSD/SymmetryFormula4.lean` | 244 | `55312a313ef41c84` |
 | `BSD/SymmetryReduction.lean` | 137 | `cb4e73d1dfcf68a1` |
@@ -2010,6 +2011,7 @@
 | `_check_axioms.lean` | 8 | `6da981b7fe84d6f8` |
 | `_check_enum.lean` | 6 | `07afa7eafd561e93` |
 | `_check_foundation.lean` | 25 | `3652a060880a2d48` |
+| `_check_stmt.lean` | 5 | `0686ffff2863ee23` |
 | `_conj_ax2.lean` | 5 | `ac506c61c48db284` |
 | `_conjglobal_ax.lean` | 3 | `c8beee5d2f8fb6c0` |
 | `_incons_ax.lean` | 139 | `5e98b0667e99d144` |
