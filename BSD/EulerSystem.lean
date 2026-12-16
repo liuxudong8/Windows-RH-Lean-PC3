@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.Index
+import BSD.MordellWeil
 
 /-!
 # 阶段 B：欧拉系延伸 → λ_p = 0（BSD.EulerSystem）
@@ -34,14 +35,47 @@ import Mathlib.GroupTheory.Index
 
 namespace BSD.EulerSystem
 
+open Classical
+
 -- ============ B-0：对象与不变量（抽象为 ℕ 的挂账） ============
+
+/-- 389a1 曲线标记（最小模型 [0,1,1,−2,0]：y² + y = x³ + x² − 2x，N = 389，rank 2。
+    注：早期记录曾误用 y²+y=x³−x²−2x+1，已于 2026-10-13 纠错（kato_framework_check.md）。
+    2026-12-17：声明位置从 B-4 挪到 B-0——`Rank` 的定义要引用它做 (389a1, ℚ) 的口径钉死。 -/
+axiom Curve389a1 : Type
 
 /-- corank_{ℤ_p} Sel_{p^∞}(E/K_cyc)：Iwasawa 侧 Selmer 群在
     K_cyc = K 的 cyclotomic ℤ_p-扩张上的 ℤ_p-corank（抽象为 ℕ）。 -/
 axiom Corank (E : Type) (K : Type) (p : ℕ) : ℕ
 
-/-- rank_ℤ E(K)：Mordell–Weil 秩（抽象为 ℕ）。 -/
-axiom Rank (E : Type) (K : Type) : ℕ
+/-- **旧账本秩函数**（除 (389a1, ℚ) 之外一律挂账）。2026-12-17 由原 `axiom Rank` 拆出：
+它现在只负责"其余情形"，(389a1, ℚ) 那一个点由下面的 `Rank` 定义钉到真对象上。 -/
+axiom legacyRank (E : Type) (K : Type) : ℕ
+
+/-- rank_ℤ E(K)。
+
+**2026-12-17：从公理改为定义。** 原先是 `axiom Rank (E) (K) : ℕ`——对 Lean 而言
+`Curve389a1` 可以是 `Unit`、可以是 `Empty`，"389a1 的秩"只是在给符号起名。
+现在在 `(Curve389a1, ℚ)` 这一个点上把它**定义**成真地基的秩：
+
+    Rank Curve389a1 ℚ := MordellWeil.MWRank = (rank_ℚ (ℚ ⊗[ℤ] E389(ℚ))).toNat
+
+于是 `Sha11_389.rank_389a1_Q` 的语义从"某个符号等于 2"变成
+"真曲线 389a1 的 Mordell–Weil 秩等于 2"（现记作 `Rank_Curve389a1_rat` 之后的推论）。
+其余情形（`K ≠ ℚ` 或 `E ≠ Curve389a1`）仍委托 `legacyRank` 挂账。 -/
+noncomputable def Rank (E : Type) (K : Type) : ℕ :=
+  if E = Curve389a1 ∧ K = Rat then MordellWeil.MWRank else legacyRank E K
+
+/-- 口径钉死（`rfl` 级）：389a1 在 ℚ 上的秩就是新地基的 `MWRank`。 -/
+theorem Rank_Curve389a1_rat : Rank Curve389a1 Rat = MordellWeil.MWRank := by
+  unfold Rank
+  simp
+
+/-- 非钉死点的展开式（下游 `rw` 用）。 -/
+theorem Rank_of_ne {E : Type} {K : Type} (h : ¬(E = Curve389a1 ∧ K = Rat)) :
+    Rank E K = legacyRank E K := by
+  unfold Rank
+  simp [h]
 
 /-- λ_p(E/K)：Iwasawa 不变量（Sel_{p^∞} 在 K_cyc 上的增长）。 -/
 axiom Lambda (E : Type) (K : Type) (p : ℕ) : ℕ
@@ -130,10 +164,6 @@ theorem lambda_zero_iff_corank_eq_rank (E : Type) (K : Type) (p : ℕ) :
     exact Nat.add_left_cancel heq0
 
 -- ============ B-4：389a1 / p = 2 实例锚点 ============
-
-/-- 389a1 曲线标记（最小模型 [0,1,1,−2,0]：y² + y = x³ + x² − 2x，N = 389，rank 2。
-    注：早期记录曾误用 y²+y=x³−x²−2x+1，已于 2026-10-13 纠错（kato_framework_check.md）。 -/
-axiom Curve389a1 : Type
 
 /-- K = E[2] 分裂域（ℚ(β)，β = 2θ，θ 是 4x³+4x²−8x+1 的根；
     G = x³+2x²−8x+2，Disc = 1556，O_K = ℤ[β]；Probe389 三次域复算）。 -/

@@ -2,10 +2,10 @@
 
 **欠账 617 条**：手写假设 351 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`7aea73cd`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`f8d0f0f7`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1169 个 `.lean` 文件，清单 sha256 `9e32e83497f9ad4e9992b603e5e82ea77db4a33b7fdb5c220762cd32902d88d5`
-生成时间：2026-12-16T20:10:43
+扫描：1170 个 `.lean` 文件，清单 sha256 `cebf2e09e1a10adeef4b04292e7e4d7f5cc10cd96a40d829e6461d76c84ddbe5`
+生成时间：2026-12-17T06:27:56
 
 ## 这张表是什么，不是什么
 
@@ -30,14 +30,14 @@
 |---|---|---|---|---|---|---|
 | `(root)/` | 98 | 0 | 0 | 14 | 0 | — |
 | `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 529 / 501 |
-| `BSD/` | 147 | 327 | 127 | 3 | 1 | 15 / 198 |
+| `BSD/` | 148 | 327 | 127 | 3 | 1 | 15 / 198 |
 | `OrderPreservingBijection/` | 144 | 16 | 0 | 115 | 4 | 55 / 1631 |
 | `QRH/` | 3 | 8 | 0 | 0 | 1 | 63 / 90 |
 | `_probe/` | 4 | 0 | 0 | 1 | 0 | — |
 | `archive/` | 0 | 0 | 0 | 0 | 0 | 111 / 1839 |
-| **合计** | **396** | **351** | **127** | **133** | **6** | **773 / 4259** |
+| **合计** | **397** | **351** | **127** | **133** | **6** | **773 / 4259** |
 
-**欠账 = 617 条**（396 个现行文件）。含历史快照共 4876 条 / 1169 个文件。
+**欠账 = 617 条**（397 个现行文件）。含历史快照共 4876 条 / 1170 个文件。
 
 ## 手写假设（351）
 
@@ -47,24 +47,24 @@
 
 | 位置 | 名称 | 内容 | 作者注释 |
 |---|---|---|---|
-| `BSD/EulerSystem.lean:41` | `Corank` | Corank (E : Type) (K : Type) (p : ℕ) : ℕ | corank_{ℤ_p} Sel_{p^∞}(E/K_cyc)：Iwasawa 侧 Selmer 群在 K_cyc = K 的 cyclotomic ℤ_p-扩张上的 ℤ_p-corank（抽象为 ℕ）。 |
-| `BSD/EulerSystem.lean:44` | `Rank` | Rank (E : Type) (K : Type) : ℕ | rank_ℤ E(K)：Mordell–Weil 秩（抽象为 ℕ）。 |
-| `BSD/EulerSystem.lean:47` | `Lambda` | Lambda (E : Type) (K : Type) (p : ℕ) : ℕ | λ_p(E/K)：Iwasawa 不变量（Sel_{p^∞} 在 K_cyc 上的增长）。 |
-| `BSD/EulerSystem.lean:52` | `control_corank` | control_corank (E : Type) (K : Type) (p : ℕ) : Corank E K p = Rank E K + Lambda E K p | *Greenberg 控制定理**：corank_{ℤ_p} Sel_{p^∞}(E/K_cyc) = rank E(K) + λ_p。 前提：E ordinary at p ∧ E[p] 的 K_cyc-不变子群平凡（389a1/p=2 满足： good ordinary，2 ∤ 389）。 |
-| `BSD/EulerSystem.lean:56` | `OrdinaryAt` | OrdinaryAt (E : Type) (p : ℕ) : Prop | E 在 p 处 ordinary（good reduction ∧ p 不整除某些模系数常数）。 |
-| `BSD/EulerSystem.lean:63` | `EulerSystemRankOne` | EulerSystemRankOne (E : Type) (K : Type) (p : ℕ) : Prop | rank-1 可除性欧拉系存在：Kolyvagin 素数集 𝒫 上的族 {c_ℓ}， c_ℓ ∈ H¹(ℚ(μ_ℓ), T_p(E))，满足 norm 相容性与可除性 v_p(c_ℓ) 条件 （Rubin/Howard 框架）。 |
-| `BSD/EulerSystem.lean:66` | `Sha_p` | Sha_p (E : Type) (K : Type) (p : ℕ) : Type | Ш[p](E/K)：p-挠层（抽象类型，descent 序列第三项）。 |
-| `BSD/EulerSystem.lean:67` | `Sha_p_group` | Sha_p_group (E : Type) (K : Type) (p : ℕ) : AddCommGroup (Sha_p E K p) | — |
-| `BSD/EulerSystem.lean:69` | `Sha_p_fintype` | Sha_p_fintype (E : Type) (K : Type) (p : ℕ) : Fintype (Sha_p E K p) | — |
-| `BSD/EulerSystem.lean:77` | `kolyvagin_descent_bound` | kolyvagin_descent_bound (E : Type) (K : Type) (p : ℕ) | *Kolyvagin 下降**（rank 1，Rubin 1991 / Howard 2004）：可除性欧拉系 ⟹ \|Ш[p]\| ≤ p^k（k 与 Kolyvagin 导子的指数相关）。 注：389a1 rank 2 无此界（盲区，见 `kolyvagin_rank2_blind_389a1`）。 |
-| `BSD/EulerSystem.lean:85` | `KatoClassNonzero` | KatoClassNonzero (E : Type) (K : Type) (p : ℕ) : Prop | Kato 欧拉系 z_K ∈ H¹(ℚ, T_p(E)) 的非零性（Kummer 像非零； 对 CM-free 曲线 ⟺ L_p(E, ·) 的某特殊值非零）。 |
-| `BSD/EulerSystem.lean:90` | `kato_corank_bound` | kato_corank_bound (E : Type) (K : Type) (p : ℕ) | *Kato 型 corank 界**（Kato 2004）：ordinary + z_K ≠ 0 ⟹ corank_{ℤ_p} Sel_{p^∞}(E/K_cyc) ≤ rank_ℤ E(K)。 389a1 核验：rank 2 ⟹ L(E,1) = 0 ⟹ z_K 强条件不满足（corank ≤ rank 平凡）。 |
-| `BSD/EulerSystem.lean:136` | `Curve389a1` | Curve389a1 : Type | 389a1 曲线标记（最小模型 [0,1,1,−2,0]：y² + y = x³ + x² − 2x，N = 389，rank 2。 注：早期记录曾误用 y²+y=x³−x²−2x+1，已于 2026-10-13 纠错（kato_framework_check.md）。 |
-| `BSD/EulerSystem.lean:140` | `K389a1` | K389a1 : Type | K = E[2] 分裂域（ℚ(β)，β = 2θ，θ 是 4x³+4x²−8x+1 的根； G = x³+2x²−8x+2，Disc = 1556，O_K = ℤ[β]；Probe389 三次域复算）。 |
-| `BSD/EulerSystem.lean:145` | `not_ordinary_389a1_2` | not_ordinary_389a1_2 : ¬ OrdinaryAt Curve389a1 2 | *389a1 在 p = 2 非 ordinary**（a₂ = −2 恒偶 ⟹ 2 \| a₂ ⟹ ordinary 条件 a_p ≢ 0 mod p 失败）。 OrdinaryAt 在 mathlib 无结构定义，故以 axiom 挂账（数学事实可由有限域点计数真证化）。 影响：Greenberg 控制定理在 p = 2 前提不成立，λ₂ 挂账（lambda2_389a1_eq_zero）比 B-4 所述更独立。 |
-| `BSD/EulerSystem.lean:148` | `rank_389a1` | rank_389a1 : Rank Curve389a1 K389a1 = 2 | 389a1 秩 2（LMFDB，生成元 (0,0), (1,0)）。 |
-| `BSD/EulerSystem.lean:152` | `kolyvagin_rank2_blind_389a1` | kolyvagin_rank2_blind_389a1 : ¬ EulerSystemRankOne Curve389a1 K389a1 2 | *389a1 rank 2：Kolyvagin 欧拉系盲区**（界 (0,0) 平凡； Kolyvagin 下降方法要求 rank = 1）。 |
-| `BSD/EulerSystem.lean:158` | `lambda2_389a1_eq_zero` | lambda2_389a1_eq_zero : Lambda Curve389a1 K389a1 2 = 0 | *B-4：λ_2(389a1) = 0 锚点（axiom）**。 已知结果未覆盖：Skinner–Urban 覆盖 analytic rank 0/1 的 ordinary 情形； p = 2 有 2-adic 困难；rank 2 未覆盖。无欧拉系支撑（盲区）⟹ 直接挂账。 （若未来有 rank 2 欧拉系/新数学输入，B-3 升级使此锚点变为定理。） |
+| `BSD/EulerSystem.lean:45` | `Curve389a1` | Curve389a1 : Type | 389a1 曲线标记（最小模型 [0,1,1,−2,0]：y² + y = x³ + x² − 2x，N = 389，rank 2。 注：早期记录曾误用 y²+y=x³−x²−2x+1，已于 2026-10-13 纠错（kato_framework_check.md）。 2026-12-17：声明位置从 B-4 挪到 B-0——`Rank` 的定义要引用它做 (389a1, ℚ) 的口径钉死。 |
+| `BSD/EulerSystem.lean:49` | `Corank` | Corank (E : Type) (K : Type) (p : ℕ) : ℕ | corank_{ℤ_p} Sel_{p^∞}(E/K_cyc)：Iwasawa 侧 Selmer 群在 K_cyc = K 的 cyclotomic ℤ_p-扩张上的 ℤ_p-corank（抽象为 ℕ）。 |
+| `BSD/EulerSystem.lean:53` | `legacyRank` | legacyRank (E : Type) (K : Type) : ℕ | *旧账本秩函数**（除 (389a1, ℚ) 之外一律挂账）。2026-12-17 由原 `axiom Rank` 拆出： 它现在只负责"其余情形"，(389a1, ℚ) 那一个点由下面的 `Rank` 定义钉到真对象上。 |
+| `BSD/EulerSystem.lean:81` | `Lambda` | Lambda (E : Type) (K : Type) (p : ℕ) : ℕ | λ_p(E/K)：Iwasawa 不变量（Sel_{p^∞} 在 K_cyc 上的增长）。 |
+| `BSD/EulerSystem.lean:86` | `control_corank` | control_corank (E : Type) (K : Type) (p : ℕ) : Corank E K p = Rank E K + Lambda E K p | *Greenberg 控制定理**：corank_{ℤ_p} Sel_{p^∞}(E/K_cyc) = rank E(K) + λ_p。 前提：E ordinary at p ∧ E[p] 的 K_cyc-不变子群平凡（389a1/p=2 满足： good ordinary，2 ∤ 389）。 |
+| `BSD/EulerSystem.lean:90` | `OrdinaryAt` | OrdinaryAt (E : Type) (p : ℕ) : Prop | E 在 p 处 ordinary（good reduction ∧ p 不整除某些模系数常数）。 |
+| `BSD/EulerSystem.lean:97` | `EulerSystemRankOne` | EulerSystemRankOne (E : Type) (K : Type) (p : ℕ) : Prop | rank-1 可除性欧拉系存在：Kolyvagin 素数集 𝒫 上的族 {c_ℓ}， c_ℓ ∈ H¹(ℚ(μ_ℓ), T_p(E))，满足 norm 相容性与可除性 v_p(c_ℓ) 条件 （Rubin/Howard 框架）。 |
+| `BSD/EulerSystem.lean:100` | `Sha_p` | Sha_p (E : Type) (K : Type) (p : ℕ) : Type | Ш[p](E/K)：p-挠层（抽象类型，descent 序列第三项）。 |
+| `BSD/EulerSystem.lean:101` | `Sha_p_group` | Sha_p_group (E : Type) (K : Type) (p : ℕ) : AddCommGroup (Sha_p E K p) | — |
+| `BSD/EulerSystem.lean:103` | `Sha_p_fintype` | Sha_p_fintype (E : Type) (K : Type) (p : ℕ) : Fintype (Sha_p E K p) | — |
+| `BSD/EulerSystem.lean:111` | `kolyvagin_descent_bound` | kolyvagin_descent_bound (E : Type) (K : Type) (p : ℕ) | *Kolyvagin 下降**（rank 1，Rubin 1991 / Howard 2004）：可除性欧拉系 ⟹ \|Ш[p]\| ≤ p^k（k 与 Kolyvagin 导子的指数相关）。 注：389a1 rank 2 无此界（盲区，见 `kolyvagin_rank2_blind_389a1`）。 |
+| `BSD/EulerSystem.lean:119` | `KatoClassNonzero` | KatoClassNonzero (E : Type) (K : Type) (p : ℕ) : Prop | Kato 欧拉系 z_K ∈ H¹(ℚ, T_p(E)) 的非零性（Kummer 像非零； 对 CM-free 曲线 ⟺ L_p(E, ·) 的某特殊值非零）。 |
+| `BSD/EulerSystem.lean:124` | `kato_corank_bound` | kato_corank_bound (E : Type) (K : Type) (p : ℕ) | *Kato 型 corank 界**（Kato 2004）：ordinary + z_K ≠ 0 ⟹ corank_{ℤ_p} Sel_{p^∞}(E/K_cyc) ≤ rank_ℤ E(K)。 389a1 核验：rank 2 ⟹ L(E,1) = 0 ⟹ z_K 强条件不满足（corank ≤ rank 平凡）。 |
+| `BSD/EulerSystem.lean:170` | `K389a1` | K389a1 : Type | K = E[2] 分裂域（ℚ(β)，β = 2θ，θ 是 4x³+4x²−8x+1 的根； G = x³+2x²−8x+2，Disc = 1556，O_K = ℤ[β]；Probe389 三次域复算）。 |
+| `BSD/EulerSystem.lean:175` | `not_ordinary_389a1_2` | not_ordinary_389a1_2 : ¬ OrdinaryAt Curve389a1 2 | *389a1 在 p = 2 非 ordinary**（a₂ = −2 恒偶 ⟹ 2 \| a₂ ⟹ ordinary 条件 a_p ≢ 0 mod p 失败）。 OrdinaryAt 在 mathlib 无结构定义，故以 axiom 挂账（数学事实可由有限域点计数真证化）。 影响：Greenberg 控制定理在 p = 2 前提不成立，λ₂ 挂账（lambda2_389a1_eq_zero）比 B-4 所述更独立。 |
+| `BSD/EulerSystem.lean:178` | `rank_389a1` | rank_389a1 : Rank Curve389a1 K389a1 = 2 | 389a1 秩 2（LMFDB，生成元 (0,0), (1,0)）。 |
+| `BSD/EulerSystem.lean:182` | `kolyvagin_rank2_blind_389a1` | kolyvagin_rank2_blind_389a1 : ¬ EulerSystemRankOne Curve389a1 K389a1 2 | *389a1 rank 2：Kolyvagin 欧拉系盲区**（界 (0,0) 平凡； Kolyvagin 下降方法要求 rank = 1）。 |
+| `BSD/EulerSystem.lean:188` | `lambda2_389a1_eq_zero` | lambda2_389a1_eq_zero : Lambda Curve389a1 K389a1 2 = 0 | *B-4：λ_2(389a1) = 0 锚点（axiom）**。 已知结果未覆盖：Skinner–Urban 覆盖 analytic rank 0/1 的 ordinary 情形； p = 2 有 2-adic 困难；rank 2 未覆盖。无欧拉系支撑（盲区）⟹ 直接挂账。 （若未来有 rank 2 欧拉系/新数学输入，B-3 升级使此锚点变为定理。） |
 | `BSD/ExclusionReduction.lean:158` | `zeroOrderE_eq_one_of_lprime_ne_zero` | zeroOrderE_eq_one_of_lprime_ne_zero : LPrime.lprime1 ≠ 0 → BSD.Stage2.zeroOrderE = 1 | 秩 1 反向（ℚ 侧）的 ord 级桥梁：L′(E,1) ≠ 0 ⟹ ord₁ L(E) = 1。 依据：L(E,1) = 0 由根数 ε(E) = −1 的函数方程给出（定理级， `BSD.Stage2.rootNumberE_eq_neg_one`），中心值零 + 一阶导数非零 ⟹ 一阶零点（局部幂级数 / Taylor 展开）。 前件 `lprime1 ≠ 0` 由 `BSD.LPrime.lprime1_pos`（真定理）逐曲线 |
 | `BSD/ExclusionReduction.lean:181` | `analytic_rank_K_eq_zero_order` | analytic_rank_K_eq_zero_order : BSD.analyticRank BSD.Curve37a1 BSD.KFive = BSD.Stage2.analyticZeroOrder | 声明层桥：Main 的解析秩 = Stage2 的解析零点阶（同一数量， Stage2 注释 "BSD interpretation: analyticRankK = analyticZeroOrder" 的形式化）。Main.analyticRank 与 Stage2.analyticZeroOrder 各自声明 为"解析秩(E/K)"，本 axiom 显式统一二者，使两条证明路线可互相拼接。 升级路径：单一定义替代两个 axiom。 |
 | `BSD/GrHChain389.lean:165` | `hyp389` | hyp389 : GrHChainHyp389 | *唯一假设实例**：本模块仅此一条 `axiom`（九降一的"一"）。 其可满足性由 `anchor_consistent_389` 给出显式实数见证，故不产生 `False`。 若日后接上 `ShaPOrder` 的定义体（L2），本实例的 `sha_square`/`sha_pos` 两字段可改为结构引理，实例降为七字段。 |
@@ -83,14 +83,14 @@
 | `BSD/LSeries5_43.lean:250` | `Lambda_E5_43` | Lambda_E5_43 (s : ℝ) : ℝ | — |
 | `BSD/LSeries5_43.lean:256` | `L_E5_series_split_43` | L_E5_series_split_43 (N : ℕ) : L_E5_43 1 = 2 * (∑ n ∈ Finset.range N, fE5_43 n) + 2 * ∑' n : ℕ, fE5_43 (n + N) | Dokchitser 反射公式 s = 1 的 N-截断等式（axiom，设计口径同 37 版）。 |
 | `BSD/LeibnizReduction.lean:203` | `L_fun_structure` | L_fun_structure : ∃ (L_E_fun : ℝ → ℝ) (L_EK_fun : ℝ → ℝ), L_EK_fun = (fun s => L_E_fun s * BSD.LSeries5.L_E5 s) ∧ | P* 对象的函数层结构（挂账 axiom，实现缺口）： 存在 C² 函数 L_E_fun（E/ℚ 的 L 函数）、L_EK_fun（E/K 的 L 函数）， L_EK_fun = L_E_fun · L_E5（Artin 分解恒等式，Main.lean 注释的"待证明"项）， 且 Positivity 的全部数值对象（中心值、一阶导、二阶导）都是这些函数在 s = 1 的对应值/导数值。 数学依据：模性（Wiles）+ 解析延拓 ⟹ 自 |
-| `BSD/Main.lean:78` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
-| `BSD/Main.lean:183` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
-| `BSD/Main.lean:208` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
-| `BSD/Main.lean:213` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
-| `BSD/Main.lean:226` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
-| `BSD/Main.lean:257` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
-| `BSD/Main.lean:289` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
-| `BSD/Main.lean:301` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
+| `BSD/Main.lean:79` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
+| `BSD/Main.lean:184` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
+| `BSD/Main.lean:209` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
+| `BSD/Main.lean:214` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
+| `BSD/Main.lean:227` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
+| `BSD/Main.lean:258` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
+| `BSD/Main.lean:290` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
+| `BSD/Main.lean:302` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
 | `BSD/MordellWeil.lean:175` | `mw_finite` | mw_finite : Module.Finite ℤ MW389 | *Mordell–Weil 定理（外部定理，挂账 axiom）**：`E(ℚ)` 是有限生成阿贝尔群。 本文件唯一的 axiom，断言的是一句标准数学陈述（不是"某个 `ℕ` 等于 2"）。 Mathlib 有了 Weil–Châtelet / 高度下降之后这条可退役。 |
 | `BSD/PStarOr/PStarOr.lean:61` | `formula_holds` | formula_holds : Prop | Flag: the refined BSD formula family (Channel A) holds. Carries no content here; the content lives in the Channel-A axiom layer. |
 | `BSD/PStarOr/PStarOr.lean:66` | `uncond_holds` | uncond_holds : Prop | Flag: the unconditional analytic structure family (Channel B) holds. Carries no content here; the content lives in the Channel-B axiom layer (theorem-level axioms only; GRH retired). |
@@ -1613,7 +1613,7 @@
 | `BSD/CoefMultSharp.lean` | 116 | `9926164ba9dec87d` |
 | `BSD/Count37a1.lean` | 45 | `5c824c23ffeb6514` |
 | `BSD/DescentBound.lean` | 117 | `c63512e4e9c85fa3` |
-| `BSD/EulerSystem.lean` | 161 | `6ee00f6f908027ee` |
+| `BSD/EulerSystem.lean` | 191 | `0bfd4df1a5a5a286` |
 | `BSD/ExclusionReduction.lean` | 196 | `82883196a1288886` |
 | `BSD/Foundation.lean` | 153 | `09b333e8850f4046` |
 | `BSD/GrHChain389.lean` | 339 | `1b25f3834dc18f62` |
@@ -1629,7 +1629,7 @@
 | `BSD/LeibnizThird.lean` | 209 | `82a079244de15c63` |
 | `BSD/MWFinite.lean` | 85 | `cde39e22f82842f1` |
 | `BSD/MWRankBridge.lean` | 62 | `3d5a91ca93c415dc` |
-| `BSD/Main.lean` | 322 | `e6dba2090ca67ba2` |
+| `BSD/Main.lean` | 323 | `d268e91e289f9d0b` |
 | `BSD/MellinTail.lean` | 175 | `627e8980ad28175c` |
 | `BSD/MordellWeil.lean` | 178 | `10a8d6c2d7fcecaf` |
 | `BSD/Numeric.lean` | 135 | `ddc8545f64f63c8d` |
@@ -1646,6 +1646,7 @@
 | `BSD/Probe389/_check_probe389.lean` | 30 | `ce79e17f94773a48` |
 | `BSD/Probe5077/Probe5077.lean` | 317 | `9fc5c1c3641110dc` |
 | `BSD/Probe5077/_check_probe5077.lean` | 28 | `85c1f6c11c5620f3` |
+| `BSD/RankLedgerBridge.lean` | 42 | `b30cceb92a138ca4` |
 | `BSD/RankTwo389.lean` | 101 | `7f3dcbbb895a360b` |
 | `BSD/SelmerDescent.lean` | 107 | `8de43ab5253d833c` |
 | `BSD/SelmerLayer.lean` | 101 | `2329c7c8c054e20a` |
