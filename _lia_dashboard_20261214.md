@@ -1850,3 +1850,61 @@ tester 的自检标准很硬：`PARI` 保证这 8 条四次型**到处**局部�
 "某个 Type 上的 `Rank`"这种接口上，任何"第三方复算"到这里都得先接受这条 axiom。
 把它换成真 `WeierstrassCurve ℚ` 之后，第三方至少能对着 389a1 的方程自己算 Δ、自己验扭点、
 自己验 2-挠 —— 这三件今天都能在 Lean 里核对了。
+
+---
+
+## 36. 换地基第二块：`BSD/TwoTorsionQuotient.lean`（`2M` + 挠 ⊆ 2M 已进 Lean）
+
+### 36.1 账面变化
+
+| 项 | 内容 | 状态 |
+|---|---|---|
+| `twoM` | `2M := range (id + id)`，`x ∈ 2M ↔ ∃ y, y + y = x` | 定义，无公理 |
+| `mem_twoM_of_nsmul_eq_zero` | `M[2] = 0 ∧ n ≠ 0 ∧ n • x = 0 → x ∈ 2M` | **定理**（`propext, Classical.choice, Quot.sound`） |
+| `mem_twoM_of_isOfFinAddOrder` | 上条的 `IsOfFinAddOrder` 接口 | 定理，同上 |
+| `torsion_le_twoM` | `Submodule.torsion ℤ M ≤ 2M` | **定理**，同上 |
+
+总账：`1168 文件 / 617 条`（分母 +1，分子 +0 —— 这个文件一条公理都不加），
+manifest `3e32d848d80770af`。`BSD/Main.lean` 第 15 行挂了 import。
+
+### 36.2 数学
+
+`mem_twoM_of_nsmul_eq_zero` 的证明是纯算术，对 `n` 强归纳：
+
+* `n = k + k`：`k • x + k • x = 0`，故 `k • x` 是 2-挠，由 `h2` 为 0，归约到 `k`；
+* `n = 2k + 1`：`(k • x + k • x) + x = 0`，于是 `x = -((k • x) + (k • x)) = y + y`，
+  `y = -(k • x)`，直接落在 `2M` 里。
+
+注意这里**不需要**挠部分有限，也不需要 `M` 有限生成：任取一个零化子 `n` 即可。
+
+`torsion_le_twoM` 的数学内容为零（2 在奇阶有限群上可逆），全部工作量在实例上。
+
+### 36.3 踩坑：`ℤ` 标量的两个 `SMul` 实例
+
+`ZSMul.toSMul`（来自 `AddCommGroup`）与 `Module.toDistribSMul.toSMul`（来自 `Module ℤ M`）
+**不是** definitional 相等的。后果链条：
+
+1. 在**目标**里新写一个字面的 `(a : ℤ) • x`，挑到 `ZSMul`；而
+   `Nat.cast_smul_eq_nsmul` / `Int.cast_smul_eq_zsmul` / `neg_smul` 的 `•` 是 `Module` 侧的；
+2. `Submonoid.smul` 把底层 `SMul` 当参数，于是 `Submodule.torsion` 给出的
+   `a • x = 0`（`a : ℤ⁰`）与目标里的 `↑a • x` 差一个实例，`simpa`/`exact` 都挂；
+3. 唯一走通的链条（见文件里 `torsion_le_twoM` 的注释）：
+
+```
+Submodule.mem_torsion_iff        -- a • x = 0, Submonoid.smul
+  → @Submonoid.smul_def … (显式传 DistribMulAction.toDistribSMul.toSMul)   -- ↑a • x = 0
+  → Int.cast_smul_eq_zsmul ℤ ↑a x  (再用 Int.cast_id 把 ↑↑a 压成 ↑a)      -- 换到 ZSMul 侧
+  → natAbs_nsmul_eq_zero.mpr                                               -- a.natAbs • x = 0
+```
+
+第 2 步必须用 `@` 显式给实例；不给的话 `rw` 会自己合成 `ZSMul` 那一支，
+报 `synthesized type class instance is not definitionally equal`。
+
+### 36.4 还没进 Lean 的一段（本文件 §TODO 已写死）
+
+`card_quot_twoM : Nat.card (M ⧸ twoM M) = 2 ^ r`（`r` = 自由部分的秩）。
+Mathlib 现状：`Module.free_of_finite_type_torsion_free'` 只给 `M ⧸ torsion` 自由；
+`Module.natCard_eq_pow_finrank` 只给域上向量空间；`AddSubgroup.index_eq_natAbs_det`
+只给自由模的有限指数子群。**没有**「`#(M ⧸ n • ⊤) = n ^ finrank`」这种现成结论。
+两条候选路线都写在该文件末尾：分裂正合列 `0 → T → M → Q → 0` 后算 `Q/2Q`；
+或直接对 `Q ⧸ 2Q` 造满射到 `Fin r → ZMod 2` 走 `quotientKerEquivRange`。

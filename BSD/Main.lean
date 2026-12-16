@@ -12,6 +12,7 @@ import BSD.PointHeight
 import BSD.Parallelogram
 import BSD.DescentBound
 import BSD.MordellWeil
+import BSD.TwoTorsionQuotient
 
 /-!
 # 弱 BSD 秩 1 的 Lean 形式化骨架（BSD）
