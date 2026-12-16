@@ -2,10 +2,10 @@
 
 **欠账 616 条**：手写假设 350 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`386c3ae5`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`f6d4574f`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1165 个 `.lean` 文件，清单 sha256 `5e7d89be34649a4551bf23e16713ce0383548c3a5919f8bb6b76c1e4b149345d`
-生成时间：2026-12-16T08:00:41
+扫描：1165 个 `.lean` 文件，清单 sha256 `95a982d8d48e785d8a6d75f2a96cfaa1e130f161de40fced95a200ff1aebecb3`
+生成时间：2026-12-16T09:38:30
 
 ## 这张表是什么，不是什么
 
@@ -1611,7 +1611,7 @@
 | `BSD/CoefMultLinearTail.lean` | 200 | `31f483603e84d99c` |
 | `BSD/CoefMultSharp.lean` | 116 | `9926164ba9dec87d` |
 | `BSD/Count37a1.lean` | 45 | `5c824c23ffeb6514` |
-| `BSD/DescentBound.lean` | 108 | `12cf1cde1e55cdce` |
+| `BSD/DescentBound.lean` | 117 | `c63512e4e9c85fa3` |
 | `BSD/EulerSystem.lean` | 161 | `6ee00f6f908027ee` |
 | `BSD/ExclusionReduction.lean` | 196 | `82883196a1288886` |
 | `BSD/Foundation.lean` | 153 | `09b333e8850f4046` |
