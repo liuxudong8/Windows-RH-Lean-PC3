@@ -291,13 +291,31 @@ theorem logHeight_three_mul_add_le (a b : K) :
 /-! ## 六、组装（反向）：`h₁ a ≤ 2^totalWeight · h[ab : a+b : 1]` -/
 
 /-- 反向尺度：`a` 由 `ab` 与 `a+b` 决定，故其高度被 `[ab : a+b : 1]` 的高度控制。
-阿基米德位因子 `2`（`|a|² ≤ 2·N·|a|` 开掉一个 `|a|`），非阿基米德位因子 `1`（`|a|² ≤ N`）。 -/
-theorem le_mulHeight_three_mul_add (a b : K) (ha : a ≠ 0) (hb : b ≠ 0) (hab : a + b ≠ 0) :
+阿基米德位因子 `2`（`|a|² ≤ 2·N·|a|` 开掉一个 `|a|`），非阿基米德位因子 `1`（`|a|² ≤ N`）。
+退化情形（`a=0`、`b=0`、`a+b=0`）单独收，故无需非零假设。 -/
+theorem le_mulHeight_three_mul_add (a b : K) :
     mulHeight₁ a ≤ 2 ^ (totalWeight K) * mulHeight (![a * b, a + b, 1] : Fin 3 → K) := by
   have hX : (![a * b, a + b, 1] : Fin 3 → K) ≠ 0 := by
     intro h
     have h2 := congrFun h 2
     simp at h2
+  have h2W : (1 : ℝ) ≤ 2 ^ (totalWeight K) := one_le_pow₀ (by norm_num)
+  rcases eq_or_ne a 0 with ha | ha
+  · subst ha
+    rw [mulHeight₁_zero]
+    exact le_trans (one_le_mulHeight _) (le_mul_of_one_le_left (mulHeight_pos _).le h2W)
+  rcases eq_or_ne b 0 with hb | hb
+  · subst hb
+    rw [mul_zero, add_zero, mulHeight_zero_cons_one]
+    exact le_mul_of_one_le_left (mulHeight₁_pos a).le h2W
+  rcases eq_or_ne (a + b) 0 with hab | hab
+  · have hb' : b = -a := by rw [eq_neg_iff_add_eq_zero, add_comm]; exact hab
+    subst hb'
+    rw [add_neg_cancel, mulHeight_cons_zero_cons_one]
+    have he : a * -a = -(a ^ 2) := by ring
+    rw [he, mulHeight₁_neg, mulHeight₁_pow]
+    have h1 : (1 : ℝ) ≤ mulHeight₁ a := one_le_mulHeight₁ a
+    nlinarith [h2W, h1]
   have step1 : mulHeight₁ a ≤
       ((archAbsVal (K := K)).map
           (fun v => 2 * ⨆ i : Fin 3, v (![a * b, a + b, 1] i))).prod *
@@ -325,13 +343,13 @@ theorem le_mulHeight_three_mul_add (a b : K) (ha : a ≠ 0) (hb : b ≠ 0) (hab 
   exact step1.trans_eq step2
 
 /-- 对数版反向界。 -/
-theorem le_logHeight_three_mul_add (a b : K) (ha : a ≠ 0) (hb : b ≠ 0) (hab : a + b ≠ 0) :
+theorem le_logHeight_three_mul_add (a b : K) :
     logHeight₁ a ≤ (totalWeight K : ℝ) * log 2 + logHeight ![a * b, a + b, 1] := by
   have h2pos : (0 : ℝ) < 2 ^ (totalWeight K) := by positivity
   have hA : (0 : ℝ) < mulHeight₁ a := mulHeight₁_pos a
   have hpos : (0 : ℝ) < mulHeight (![a * b, a + b, 1] : Fin 3 → K) :=
     mulHeight_pos ![a * b, a + b, 1]
-  have h := log_le_log hA (le_mulHeight_three_mul_add a b ha hb hab)
+  have h := log_le_log hA (le_mulHeight_three_mul_add a b)
   rw [logHeight₁_eq_log_mulHeight₁, logHeight_eq_log_mulHeight]
   calc Real.log (mulHeight₁ a)
       ≤ Real.log (2 ^ (totalWeight K) * mulHeight (![a * b, a + b, 1] : Fin 3 → K)) := h
@@ -348,12 +366,11 @@ private lemma three_mul_add_swap (a b : K) :
 
 /-- **两面夹**：`h[ab : a+b : 1]` 与 `h₁a + h₁b` 只差一个 `2` 倍和一个常数。
 上界见 §五，下界见 §六。 -/
-theorem logHeight_three_mul_add_sandwich (a b : K) (ha : a ≠ 0) (hb : b ≠ 0)
-    (hab : a + b ≠ 0) :
+theorem logHeight_three_mul_add_sandwich (a b : K) :
     logHeight₁ a + logHeight₁ b ≤
       2 * logHeight (![a * b, a + b, 1] : Fin 3 → K) + 2 * ((totalWeight K : ℝ) * log 2) := by
-  have h1 := le_logHeight_three_mul_add a b ha hb hab
-  have h2 := le_logHeight_three_mul_add b a hb ha (by rw [add_comm]; exact hab)
+  have h1 := le_logHeight_three_mul_add a b
+  have h2 := le_logHeight_three_mul_add b a
   rw [three_mul_add_swap] at h2
   linarith
 

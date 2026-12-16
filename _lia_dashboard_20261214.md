@@ -1805,3 +1805,48 @@ tester 的自检标准很硬：`PARI` 保证这 8 条四次型**到处**局部�
 2. 判据的可信度靠**外部保证 + 对照组**，不靠"看起来对"。本轮 tester 的两个对照组是同时设计的。
 3. 记账里"哪个数是证明的、哪个数是占位的"必须逐格标。§33.1 那张表当时把"8"和"4"并排放，
    视觉上像同一等级的事实，实际上是"占位"与"PARI 复算"混排 —— 这是本轮真正的错误来源。
+
+---
+
+## §35 换地基第一块：`MW389` 群对象 + `E[2](ℚ) = 0` 成为定理（`BSD/MordellWeil.lean`）
+
+用户点的方向是对的：`rank ≤ 2` 那条链的病根不是"少一个估计"，而是**曲线不是对象**。
+锚点层里 `axiom Curve389a1 : Type`、`axiom Rank (E : Type) (K : Type) : ℕ`——`Rank` 是
+`Type → Type → ℕ` 的空气函数，所以 2-下降只能整包成 `sel2_rank_bound`。本轮把它拆开。
+
+### 35.1 拿到手的（全部 `#print axioms` 只有 `propext, Classical.choice, Quot.sound`）
+
+| 条目 | 内容 |
+|---|---|
+| `E389 : WeierstrassCurve ℚ` | 真模型 `a = [0,1,1,−2,0]`，可计算，非 axiom |
+| `E389_Δ : E389.Δ = 389` | 真证（`simp` + `norm_num`），与 PARI `disc` 一致 |
+| `instIsEllipticE389` | `Δ ≠ 0` ⟹ `IsElliptic` |
+| `MW389 := E389.toAffine.Point` | 点集，`AddCommGroup` 由 Mathlib 给 |
+| `cubic_no_rat_root` | `4x³+4x²−8x+1 ≠ 0`（`x ∈ ℚ`），走有理根定理：`q ∣ 4`、`p.natAbs = 1`、6 个候选逐个 `norm_num` |
+| `add_self_eq_zero_iff` | `P+P = 0 ⟺ y = negY x y`（切线垂直判据，两方向都用 Mathlib 的 `add_self_of_Y_eq/ne`） |
+| `two_torsion_eq_zero` | `∀ P : MW389, 2 • P = 0 → P = 0`，即 **`E[2](ℚ) = 0`** |
+
+最后一条是关键：它原来是 `sel2_rank_bound` 里的一件隐含事（"`E[2](ℚ)=0` 故
+`#E(ℚ)/2E(ℚ) = 2^rank`"），现在独立成定理，且用的是真群对象上的 `2 • P`，
+不是某个 `Type` 上的空谈。证明走的是：`P+P=0` 且 `P≠0` ⟹ `y = −1/2`（`negY x y = −y−1`）
+⟹ 曲线方程给 `4x³+4x²−8x+1 = 0` ⟹ 矛盾。
+
+### 35.2 账面变化（诚实版）
+
+* 新 axiom 一条：`mw_finite : Module.Finite ℤ MW389` —— 这就是 **Mordell–Weil 定理**本身，
+  一句标准数学陈述。（它比"`Rank Curve389a1 K389a1 = 2`"这种形式强得多，因为它断言的是
+  一个真对象的性质，而不是给空气函数赋值。）
+* 新定义 `MWRank : ℕ := (Module.rank ℚ (ℚ ⊗[ℤ] MW389)).toNat` —— 秩有了真定义
+  （`ℚ ⊗_ℤ E(ℚ)` 的维数）。**尚未**与锚点层的 `Rank _ _` 挂钩，那条桥还没搭；
+  搭桥之前不要在文档里混用两个"rank"。
+* 还没进 Lean 的一段：`E[2](ℚ)=0` + 有限生成 ⟹ `#(E(ℚ)/2E(ℚ)) = 2^rank`。
+  这需要有限生成阿贝尔群的结构定理（Smith 标准形）在 Mathlib 里的可用形态，
+  是本条主线的**下一块**，比解析数论那边的任何一块都硬，但也最值钱：
+  它一旦落地，`sel2_rank_bound` 就可以被"Kummer 单射 + 这条群论定理 + 2-Selmer 的阶"替掉。
+
+### 35.3 为什么先做这块
+
+`Curve389a1 : Type` 是整库最深的债：所有数值侧（Ω、Reg、L″(1)、Sha 阶）都挂在
+"某个 Type 上的 `Rank`"这种接口上，任何"第三方复算"到这里都得先接受这条 axiom。
+把它换成真 `WeierstrassCurve ℚ` 之后，第三方至少能对着 389a1 的方程自己算 Δ、自己验扭点、
+自己验 2-挠 —— 这三件今天都能在 Lean 里核对了。
