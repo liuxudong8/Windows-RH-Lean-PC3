@@ -1,5 +1,6 @@
 import BSD.EulerSystem
 import BSD.SelmerLayer
+import BSD.RankLower
 
 open BSD.EulerSystem
 
@@ -298,8 +299,9 @@ theorem sel_dim_two_389 : SelDim Curve389a1 11 = 2 :=
     两侧夹逼即 `Rank Curve389a1 ℚ = 2`——**不再引用** `EulerSystem.rank_389a1`（over K）。
     这也顺带修正了旧链的语义错配：descent 阶关系分母是 `p^{rank E(ℚ)}`，此前却喂 rank over K。 -/
 
-/-- 389a1 的两个显式 ℚ-点 P₁ = (−1 : 1)、P₂ = (0 : −1) 独立且无限阶（数据锚点命题）。 -/
-axiom PointsIndependentQ389 : Prop
+/-- 389a1 的两个显式 ℚ-点 P₁ = (−1 : 1)、P₂ = (0 : −1) 在 `E(ℚ)` 里 ℤ-线性无关
+    （`ℤ² ∋ (a,b) ↦ a•P₁ + b•P₂` 单射）。**这是具体算术陈述**，不再是黑箱 Prop。 -/
+abbrev PointsIndependentQ389 : Prop := RankLower.Indep RankLower.P389 RankLower.Q389
 
 /-- 数据锚点：P₁、P₂ 在 E(ℚ)/tors 中线性无关且非扭点。数值依据（G3/G4，2026-10-16）：
     · 独立：Sage regulator(precision=200) 高度配对矩阵
@@ -308,8 +310,13 @@ axiom PointsIndependentQ389 : Prop
     · 无限阶：N₅ = #E(𝔽₅) = 9、N₇ = #E(𝔽₇) = 13，gcd(9,13) = 1 ⟹ E(ℚ)[tors] = 0。 -/
 axiom points_independent_q_389 : PointsIndependentQ389
 
-/-- Mordell–Weil 事实（定理级挂账）：两独立无限阶 ℚ-点 ⟹ rank_{ℚ} ≥ 2。 -/
-axiom rank_ge_two_of_points_Q : PointsIndependentQ389 → 2 ≤ Rank Curve389a1 Rat
+/-- Mordell–Weil 事实：两独立无限阶 ℚ-点 ⟹ rank_{ℚ} ≥ 2。
+    **已降为定理**（§37.9）：`RankLower.two_le_MWRank_of_indep`（真线性代数）
+    加 `Rank` 的定义（`Rank Curve389a1 Rat` 按定义就是 `MWRank`，见 §37.8）。 -/
+theorem rank_ge_two_of_points_Q : PointsIndependentQ389 → 2 ≤ Rank Curve389a1 Rat := by
+  intro h
+  have h' : 2 ≤ MordellWeil.MWRank := RankLower.two_le_MWRank_of_indep h
+  simpa [EulerSystem.Rank] using h'
 
 /-- rank_{ℚ}(389a1) ≥ 2（组合：数据锚点 + Mordell–Weil 事实）。 -/
 theorem rank_ge_two_389_Q : 2 ≤ Rank Curve389a1 Rat :=

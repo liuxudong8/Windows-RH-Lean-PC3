@@ -1,11 +1,11 @@
 # AXIOMS — 全库信任账（源码级）
 
-**欠账 617 条**：手写假设 351 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
+**欠账 615 条**：手写假设 349 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`f8d0f0f7`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`68d14d60`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1170 个 `.lean` 文件，清单 sha256 `cebf2e09e1a10adeef4b04292e7e4d7f5cc10cd96a40d829e6461d76c84ddbe5`
-生成时间：2026-12-17T06:27:56
+扫描：1171 个 `.lean` 文件，清单 sha256 `86b6d5f5c4372261d62722caae78d843f1ee8dcccae95a1f559b4fdb07a5f5bf`
+生成时间：2026-12-17T06:47:37
 
 ## 这张表是什么，不是什么
 
@@ -30,16 +30,16 @@
 |---|---|---|---|---|---|---|
 | `(root)/` | 98 | 0 | 0 | 14 | 0 | — |
 | `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 529 / 501 |
-| `BSD/` | 148 | 327 | 127 | 3 | 1 | 15 / 198 |
+| `BSD/` | 149 | 325 | 127 | 3 | 1 | 15 / 198 |
 | `OrderPreservingBijection/` | 144 | 16 | 0 | 115 | 4 | 55 / 1631 |
 | `QRH/` | 3 | 8 | 0 | 0 | 1 | 63 / 90 |
 | `_probe/` | 4 | 0 | 0 | 1 | 0 | — |
 | `archive/` | 0 | 0 | 0 | 0 | 0 | 111 / 1839 |
-| **合计** | **397** | **351** | **127** | **133** | **6** | **773 / 4259** |
+| **合计** | **398** | **349** | **127** | **133** | **6** | **773 / 4259** |
 
-**欠账 = 617 条**（397 个现行文件）。含历史快照共 4876 条 / 1170 个文件。
+**欠账 = 615 条**（398 个现行文件）。含历史快照共 4874 条 / 1171 个文件。
 
-## 手写假设（351）
+## 手写假设（349）
 
 > `axiom` / `constant`（无 `:=` 的 `opaque`）——把命题当输入收下
 >
@@ -83,14 +83,14 @@
 | `BSD/LSeries5_43.lean:250` | `Lambda_E5_43` | Lambda_E5_43 (s : ℝ) : ℝ | — |
 | `BSD/LSeries5_43.lean:256` | `L_E5_series_split_43` | L_E5_series_split_43 (N : ℕ) : L_E5_43 1 = 2 * (∑ n ∈ Finset.range N, fE5_43 n) + 2 * ∑' n : ℕ, fE5_43 (n + N) | Dokchitser 反射公式 s = 1 的 N-截断等式（axiom，设计口径同 37 版）。 |
 | `BSD/LeibnizReduction.lean:203` | `L_fun_structure` | L_fun_structure : ∃ (L_E_fun : ℝ → ℝ) (L_EK_fun : ℝ → ℝ), L_EK_fun = (fun s => L_E_fun s * BSD.LSeries5.L_E5 s) ∧ | P* 对象的函数层结构（挂账 axiom，实现缺口）： 存在 C² 函数 L_E_fun（E/ℚ 的 L 函数）、L_EK_fun（E/K 的 L 函数）， L_EK_fun = L_E_fun · L_E5（Artin 分解恒等式，Main.lean 注释的"待证明"项）， 且 Positivity 的全部数值对象（中心值、一阶导、二阶导）都是这些函数在 s = 1 的对应值/导数值。 数学依据：模性（Wiles）+ 解析延拓 ⟹ 自 |
-| `BSD/Main.lean:79` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
-| `BSD/Main.lean:184` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
-| `BSD/Main.lean:209` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
-| `BSD/Main.lean:214` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
-| `BSD/Main.lean:227` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
-| `BSD/Main.lean:258` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
-| `BSD/Main.lean:290` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
-| `BSD/Main.lean:302` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
+| `BSD/Main.lean:80` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
+| `BSD/Main.lean:185` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
+| `BSD/Main.lean:210` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
+| `BSD/Main.lean:215` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
+| `BSD/Main.lean:228` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
+| `BSD/Main.lean:259` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
+| `BSD/Main.lean:291` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
+| `BSD/Main.lean:303` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
 | `BSD/MordellWeil.lean:175` | `mw_finite` | mw_finite : Module.Finite ℤ MW389 | *Mordell–Weil 定理（外部定理，挂账 axiom）**：`E(ℚ)` 是有限生成阿贝尔群。 本文件唯一的 axiom，断言的是一句标准数学陈述（不是"某个 `ℕ` 等于 2"）。 Mathlib 有了 Weil–Châtelet / 高度下降之后这条可退役。 |
 | `BSD/PStarOr/PStarOr.lean:61` | `formula_holds` | formula_holds : Prop | Flag: the refined BSD formula family (Channel A) holds. Carries no content here; the content lives in the Channel-A axiom layer. |
 | `BSD/PStarOr/PStarOr.lean:66` | `uncond_holds` | uncond_holds : Prop | Flag: the unconditional analytic structure family (Channel B) holds. Carries no content here; the content lives in the Channel-B axiom layer (theorem-level axioms only; GRH retired). |
@@ -237,36 +237,34 @@
 | `BSD/SelmerLayer.lean:59` | `sha_p_descent_order` | sha_p_descent_order (E : Type) (p : ℕ) : ShaPOrder E p = SelPOrder E p / (p ^ Rank E Rat) | descent 正合列 0 → E(ℚ)/pE(ℚ) → Sel_p(E) → Ш[p] → 0 的阶形式： E[p](ℚ) = 0 时 E(ℚ)/pE(ℚ) ≅ (ℤ/p)^rank，故 #Ш[p] = #Sel_p / p^rank。 2026-12-01（C 收口）：去掉 `K` 形参。理由同上——右侧 `Rank E K` 随 `K` 变， 左侧 `ShaPOrder E p` 不变，`∀K` 形式为假。 |
 | `BSD/SelmerLayer.lean:69` | `sel_p_order_eq_p_pow_dim` | sel_p_order_eq_p_pow_dim (E : Type) (p : ℕ) : ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E p | Selmer 群阶与维数的桥（结构 axiom，定理级）：Ш 的 p-部分 corank = 0 时， #Sel_p = p^{dim Sel(ℚ,V_pE)}。 依据：E[p](ℚ) = 0 且 corank_{ℤ_p} Ш = 0 时，Sel_p(E) 是 F_p-向量空间、 且 Sel(V_pE) = Sel_p(E) ⊗ ℚ_p，故 #Sel_p = p^dim（Silverman X §4 / Greenberg 控制定理的有 |
 | `BSD/SelmerLayer.lean:78` | `ShaPOrder_pos` | ShaPOrder_pos (E : Type) (p : ℕ) : 0 < ShaPOrder E p | Ш[p] 至少含单位类：`#Ш[p] ≥ 1`。 2026-12-16：**新加，用来替换 `sel2_rank_bound` 那条 axiom**。理由见下方 `sel2_rank_bound` 的 docstring：上界本身是 `sha_p_descent_order` 的推论， 真正需要的外部输入只剩「Ш[p] 非空（0 在里面）」这一条，它比原来那条把 Kummer 像落进 Sel₂ 的全套局部条件都吞掉的 axiom 弱得多 |
-| `BSD/Sha11_389.lean:61` | `Ordinary11_389` | Ordinary11_389 : OrdinaryAt Curve389a1 11 | 389a1 在 11 有 good ordinary 归约（a₁₁ = −4 ≠ 0 mod 11）。 |
-| `BSD/Sha11_389.lean:64` | `ThetaOrderTwo389` | ThetaOrderTwo389 : Prop | ord_T Θ_{f/K} = 2：E/K 反cyclotomic p-adic L 函数在 T=0 二阶消失。 |
-| `BSD/Sha11_389.lean:69` | `theta_order_two_389` | theta_order_two_389 : ThetaOrderTwo389 | ord_T Θ_{f/K} = 2（数值证据见下"Sage Brandt module 复刻"证据块）： Sage 复刻独立判定 T⁰ = T¹ = 0、T² ≢ 0 (mod 11)，与 CH22 Table 1 靶（ord_T = 2）一致； 709a1 交叉复现。逐系数对靶未达成（f_E 归一化细节，论文未给）——不影响 ord_T 判定（结构性质）。 |
-| `BSD/Sha11_389.lean:72` | `KatoNonzero389` | KatoNonzero389 : Prop | 广义 Kato 类 κ_{α,α⁻¹}(f,g,g*) ∈ Sel(ℚ,V₁₁E) 非零。 |
-| `BSD/Sha11_389.lean:135` | `L11OrderTwo389` | L11OrderTwo389 : Prop | L₁₁(T) 的 ord_T = 2：展开式 L₁₁(T) = c₂T² + c₃T³ + …（T=0 处二阶消失，c₂ ≢ 0 mod 11）。 |
-| `BSD/Sha11_389.lean:138` | `l11_order_two_389` | l11_order_two_389 : L11OrderTwo389 | series(11) 数值验证挂账：L₁₁(T) ≡ 9T² + 9T³ + … mod 11（T⁰≡0 mod 11⁴, T¹≡0 mod 11, T²≠0 mod 11）。 |
-| `BSD/Sha11_389.lean:163` | `LpOrder` | LpOrder (p : ℕ) : ℕ | 389a1 在 p 的 ordinary p-adic L 函数的消没阶 ord_T L_p（抽象为 ℕ，Iwasawa λ 相关）。 |
-| `BSD/Sha11_389.lean:166` | `lp_order_two_all_389` | lp_order_two_all_389 : ∀ p ∈ ({3, 5, 7, 11, 13, 17, 19} : Finset ℕ), LpOrder p = 2 | L_p 全素数二阶消没（单 axiom）：∀ p ∈ {3,5,7,11,13,17,19}，ord_T L_p = 2。 |
-| `BSD/Sha11_389.lean:193` | `LTwistNonzero389` | LTwistNonzero389 : Prop | L(E^K,1) ≠ 0：E^K = E^χ（389a1 的 ℚ(√−2)-twist，conductor 24896）的 Hasse–Weil L 值非零 （解析秩 0）。CH22 Theorem A 假设第 1 项。 数值证据：PARI ellanalyticrank 实测 rank(E^χ) = 0 且 L(E^χ,1) = 2.7884581989… ≠ 0（无条件）。 注：CH22 的 L(E^K,1) 指 E 的 K-二次扭 |
-| `BSD/Sha11_389.lean:196` | `l_twist_nonzero_389` | l_twist_nonzero_389 : LTwistNonzero389 | L(E^χ,1) ≠ 0 的数值-解析证据挂账（ellanalyticrank：rank 0 + L 值非零）。 |
-| `BSD/Sha11_389.lean:199` | `LambdaTwistZero389` | LambdaTwistZero389 : Prop | λ₁₁(E^χ) = 0：E^χ（conductor 24896）在 p = 11 的 Iwasawa λ 不变量为零。 |
-| `BSD/Sha11_389.lean:202` | `lambda_twist_zero_389` | lambda_twist_zero_389 : LambdaTwistZero389 | λ₁₁(E^χ) = 0 的数值-解析证据挂账（rank 0 + T⁰ ≡ 10 mod 11 ≠ 0）。 |
-| `BSD/Sha11_389.lean:205` | `LambdaEKTwo389` | LambdaEKTwo389 : Prop | λ₁₁(E/K) = 2：E/K 在 K 的 cyclotomic Z₁₁-扩张上的 Iwasawa λ 不变量为二。 |
-| `BSD/Sha11_389.lean:208` | `lambda_ek_add_of_decomp` | lambda_ek_add_of_decomp : L11OrderTwo389 → LambdaTwistZero389 → LambdaEKTwo389 | Iwasawa 特征分解（axiom，文献事实）：λ₁₁(E/K) = λ₁₁(E) + λ₁₁(E^χ)。 |
-| `BSD/Sha11_389.lean:246` | `LEKChi2Nonzero389` | LEKChi2Nonzero389 : Prop | — |
-| `BSD/Sha11_389.lean:249` | `l_ek_chi2_nonzero_389` | l_ek_chi2_nonzero_389 : LEKChi2Nonzero389 | L(E/K,χ²,1) ≠ 0 的挂账实例（χ₃² 真类数值核验已闭合，conductor 700200 数值判定）。 |
-| `BSD/Sha11_389.lean:252` | `ResidualIrreducible389` | ResidualIrreducible389 : Prop | ρ̄_{E,11} 不可约（Theorem A 假设第 3 项）：389a 类仅一条曲线 ⟹ E[11] 无 11-同源。 |
-| `BSD/Sha11_389.lean:255` | `residual_irreducible_389` | residual_irreducible_389 : ResidualIrreducible389 | ρ̄_{E,11} 不可约的挂账实例（389a 类仅一条曲线论据）。 |
-| `BSD/Sha11_389.lean:258` | `NSquarefree389` | NSquarefree389 : Prop | N⁻ 无平方（Theorem A 假设第 4 项）：(−2/389) = −1 ⟹ 389 inert in K ⟹ N⁻ = 389（素数）。 |
-| `BSD/Sha11_389.lean:261` | `n_squarefree_389` | n_squarefree_389 : NSquarefree389 | N⁻ 无平方的挂账实例（(−2/389) = −1 已核验）。 |
-| `BSD/Sha11_389.lean:264` | `RamifiedAtQ389` | RamifiedAtQ389 : Prop | ρ̄_{E,11} 在 q = 389 = N⁻ 分歧（Theorem A 假设第 5 项）：389 \| N 坏素（乘性归约）。 |
-| `BSD/Sha11_389.lean:267` | `ramified_at_q_389` | ramified_at_q_389 : RamifiedAtQ389 | ρ̄_{E,11} 在 389 分歧的挂账实例（389 \| N 坏素）。 |
-| `BSD/Sha11_389.lean:274` | `kato_nonzero_of_theta_order` | kato_nonzero_of_theta_order : LTwistNonzero389 → LEKChi2Nonzero389 → ResidualIrreducible389 → NSquarefree389 → RamifiedAtQ389 → ThetaOrderTwo389 → KatoNonzero389 | CH22 §5 主定理公式：Thm-A 假设 ∧ ord_T Θ_{f/K} = 2 ⟹ κ_{α,α⁻¹} ≠ 0。 （κ 的 derived p-adic height = 非零常数 × Θ 前导系数 × √(L(E/K,χ²,1))； 前导系数非零由 ord_T = 2 与 Thm-A 假设（尤其 L(E/K,χ²,1) ≠ 0）保证。） |
-| `BSD/Sha11_389.lean:279` | `sel_dim_two_of_kato_nonzero` | sel_dim_two_of_kato_nonzero : LTwistNonzero389 → LEKChi2Nonzero389 → ResidualIrreducible389 → NSquarefree389 → RamifiedAtQ389 → KatoNonzero389 → SelDim Curve389a1 11 = 2 | CH22 Corollary C：Thm-A 假设 ∧ κ_{α,α⁻¹} ≠ 0 ⟹ dim Sel(ℚ,V₁₁E) = 2。 |
-| `BSD/Sha11_389.lean:302` | `PointsIndependentQ389` | PointsIndependentQ389 : Prop | 389a1 的两个显式 ℚ-点 P₁ = (−1 : 1)、P₂ = (0 : −1) 独立且无限阶（数据锚点命题）。 |
-| `BSD/Sha11_389.lean:309` | `points_independent_q_389` | points_independent_q_389 : PointsIndependentQ389 | 数据锚点：P₁、P₂ 在 E(ℚ)/tors 中线性无关且非扭点。数值依据（G3/G4，2026-10-16）： · 独立：Sage regulator(precision=200) 高度配对矩阵 [[0.686667083305587, 0.268478098806726],[0.268478098806726, 0.327000773651605]]， det = 0.152460177943144（Python NT/Sage/M |
-| `BSD/Sha11_389.lean:312` | `rank_ge_two_of_points_Q` | rank_ge_two_of_points_Q : PointsIndependentQ389 → 2 ≤ Rank Curve389a1 Rat | Mordell–Weil 事实（定理级挂账）：两独立无限阶 ℚ-点 ⟹ rank_{ℚ} ≥ 2。 |
-| `BSD/Sha11_389.lean:320` | `sel2_order_four_389` | sel2_order_four_389 : SelPOrder Curve389a1 2 = 4 | \|Sel₂(389a1)\| = 4：A*/A*² 枚举 + 类数 h = 1 + N 条件 ⟹ \|H¹\| = 4，正合列 + rank = 2 ⟹ \|Sel₂\| = 4（纯 Python 独立复算，数据锚点；证据块见本文件 G4 节）。 |
-| `BSD/Sha11_389.lean:460` | `RegHighPrecision389` | RegHighPrecision389 : Prop | Reg(389a1) = 0.15246017794314375162...（Sage 200 位，四源一致 ~10⁻¹⁹；G2a 判别 Reg 误差 不再主导）。 |
-| `BSD/Sha11_389.lean:463` | `reg_high_precision_389` | reg_high_precision_389 : RegHighPrecision389 | Reg 高精度挂账实例（Sage regulator(precision=200) + 高度配对 det，三方一致数值）。 |
+| `BSD/Sha11_389.lean:62` | `Ordinary11_389` | Ordinary11_389 : OrdinaryAt Curve389a1 11 | 389a1 在 11 有 good ordinary 归约（a₁₁ = −4 ≠ 0 mod 11）。 |
+| `BSD/Sha11_389.lean:65` | `ThetaOrderTwo389` | ThetaOrderTwo389 : Prop | ord_T Θ_{f/K} = 2：E/K 反cyclotomic p-adic L 函数在 T=0 二阶消失。 |
+| `BSD/Sha11_389.lean:70` | `theta_order_two_389` | theta_order_two_389 : ThetaOrderTwo389 | ord_T Θ_{f/K} = 2（数值证据见下"Sage Brandt module 复刻"证据块）： Sage 复刻独立判定 T⁰ = T¹ = 0、T² ≢ 0 (mod 11)，与 CH22 Table 1 靶（ord_T = 2）一致； 709a1 交叉复现。逐系数对靶未达成（f_E 归一化细节，论文未给）——不影响 ord_T 判定（结构性质）。 |
+| `BSD/Sha11_389.lean:73` | `KatoNonzero389` | KatoNonzero389 : Prop | 广义 Kato 类 κ_{α,α⁻¹}(f,g,g*) ∈ Sel(ℚ,V₁₁E) 非零。 |
+| `BSD/Sha11_389.lean:136` | `L11OrderTwo389` | L11OrderTwo389 : Prop | L₁₁(T) 的 ord_T = 2：展开式 L₁₁(T) = c₂T² + c₃T³ + …（T=0 处二阶消失，c₂ ≢ 0 mod 11）。 |
+| `BSD/Sha11_389.lean:139` | `l11_order_two_389` | l11_order_two_389 : L11OrderTwo389 | series(11) 数值验证挂账：L₁₁(T) ≡ 9T² + 9T³ + … mod 11（T⁰≡0 mod 11⁴, T¹≡0 mod 11, T²≠0 mod 11）。 |
+| `BSD/Sha11_389.lean:164` | `LpOrder` | LpOrder (p : ℕ) : ℕ | 389a1 在 p 的 ordinary p-adic L 函数的消没阶 ord_T L_p（抽象为 ℕ，Iwasawa λ 相关）。 |
+| `BSD/Sha11_389.lean:167` | `lp_order_two_all_389` | lp_order_two_all_389 : ∀ p ∈ ({3, 5, 7, 11, 13, 17, 19} : Finset ℕ), LpOrder p = 2 | L_p 全素数二阶消没（单 axiom）：∀ p ∈ {3,5,7,11,13,17,19}，ord_T L_p = 2。 |
+| `BSD/Sha11_389.lean:194` | `LTwistNonzero389` | LTwistNonzero389 : Prop | L(E^K,1) ≠ 0：E^K = E^χ（389a1 的 ℚ(√−2)-twist，conductor 24896）的 Hasse–Weil L 值非零 （解析秩 0）。CH22 Theorem A 假设第 1 项。 数值证据：PARI ellanalyticrank 实测 rank(E^χ) = 0 且 L(E^χ,1) = 2.7884581989… ≠ 0（无条件）。 注：CH22 的 L(E^K,1) 指 E 的 K-二次扭 |
+| `BSD/Sha11_389.lean:197` | `l_twist_nonzero_389` | l_twist_nonzero_389 : LTwistNonzero389 | L(E^χ,1) ≠ 0 的数值-解析证据挂账（ellanalyticrank：rank 0 + L 值非零）。 |
+| `BSD/Sha11_389.lean:200` | `LambdaTwistZero389` | LambdaTwistZero389 : Prop | λ₁₁(E^χ) = 0：E^χ（conductor 24896）在 p = 11 的 Iwasawa λ 不变量为零。 |
+| `BSD/Sha11_389.lean:203` | `lambda_twist_zero_389` | lambda_twist_zero_389 : LambdaTwistZero389 | λ₁₁(E^χ) = 0 的数值-解析证据挂账（rank 0 + T⁰ ≡ 10 mod 11 ≠ 0）。 |
+| `BSD/Sha11_389.lean:206` | `LambdaEKTwo389` | LambdaEKTwo389 : Prop | λ₁₁(E/K) = 2：E/K 在 K 的 cyclotomic Z₁₁-扩张上的 Iwasawa λ 不变量为二。 |
+| `BSD/Sha11_389.lean:209` | `lambda_ek_add_of_decomp` | lambda_ek_add_of_decomp : L11OrderTwo389 → LambdaTwistZero389 → LambdaEKTwo389 | Iwasawa 特征分解（axiom，文献事实）：λ₁₁(E/K) = λ₁₁(E) + λ₁₁(E^χ)。 |
+| `BSD/Sha11_389.lean:247` | `LEKChi2Nonzero389` | LEKChi2Nonzero389 : Prop | — |
+| `BSD/Sha11_389.lean:250` | `l_ek_chi2_nonzero_389` | l_ek_chi2_nonzero_389 : LEKChi2Nonzero389 | L(E/K,χ²,1) ≠ 0 的挂账实例（χ₃² 真类数值核验已闭合，conductor 700200 数值判定）。 |
+| `BSD/Sha11_389.lean:253` | `ResidualIrreducible389` | ResidualIrreducible389 : Prop | ρ̄_{E,11} 不可约（Theorem A 假设第 3 项）：389a 类仅一条曲线 ⟹ E[11] 无 11-同源。 |
+| `BSD/Sha11_389.lean:256` | `residual_irreducible_389` | residual_irreducible_389 : ResidualIrreducible389 | ρ̄_{E,11} 不可约的挂账实例（389a 类仅一条曲线论据）。 |
+| `BSD/Sha11_389.lean:259` | `NSquarefree389` | NSquarefree389 : Prop | N⁻ 无平方（Theorem A 假设第 4 项）：(−2/389) = −1 ⟹ 389 inert in K ⟹ N⁻ = 389（素数）。 |
+| `BSD/Sha11_389.lean:262` | `n_squarefree_389` | n_squarefree_389 : NSquarefree389 | N⁻ 无平方的挂账实例（(−2/389) = −1 已核验）。 |
+| `BSD/Sha11_389.lean:265` | `RamifiedAtQ389` | RamifiedAtQ389 : Prop | ρ̄_{E,11} 在 q = 389 = N⁻ 分歧（Theorem A 假设第 5 项）：389 \| N 坏素（乘性归约）。 |
+| `BSD/Sha11_389.lean:268` | `ramified_at_q_389` | ramified_at_q_389 : RamifiedAtQ389 | ρ̄_{E,11} 在 389 分歧的挂账实例（389 \| N 坏素）。 |
+| `BSD/Sha11_389.lean:275` | `kato_nonzero_of_theta_order` | kato_nonzero_of_theta_order : LTwistNonzero389 → LEKChi2Nonzero389 → ResidualIrreducible389 → NSquarefree389 → RamifiedAtQ389 → ThetaOrderTwo389 → KatoNonzero389 | CH22 §5 主定理公式：Thm-A 假设 ∧ ord_T Θ_{f/K} = 2 ⟹ κ_{α,α⁻¹} ≠ 0。 （κ 的 derived p-adic height = 非零常数 × Θ 前导系数 × √(L(E/K,χ²,1))； 前导系数非零由 ord_T = 2 与 Thm-A 假设（尤其 L(E/K,χ²,1) ≠ 0）保证。） |
+| `BSD/Sha11_389.lean:280` | `sel_dim_two_of_kato_nonzero` | sel_dim_two_of_kato_nonzero : LTwistNonzero389 → LEKChi2Nonzero389 → ResidualIrreducible389 → NSquarefree389 → RamifiedAtQ389 → KatoNonzero389 → SelDim Curve389a1 11 = 2 | CH22 Corollary C：Thm-A 假设 ∧ κ_{α,α⁻¹} ≠ 0 ⟹ dim Sel(ℚ,V₁₁E) = 2。 |
+| `BSD/Sha11_389.lean:311` | `points_independent_q_389` | points_independent_q_389 : PointsIndependentQ389 | 数据锚点：P₁、P₂ 在 E(ℚ)/tors 中线性无关且非扭点。数值依据（G3/G4，2026-10-16）： · 独立：Sage regulator(precision=200) 高度配对矩阵 [[0.686667083305587, 0.268478098806726],[0.268478098806726, 0.327000773651605]]， det = 0.152460177943144（Python NT/Sage/M |
+| `BSD/Sha11_389.lean:327` | `sel2_order_four_389` | sel2_order_four_389 : SelPOrder Curve389a1 2 = 4 | \|Sel₂(389a1)\| = 4：A*/A*² 枚举 + 类数 h = 1 + N 条件 ⟹ \|H¹\| = 4，正合列 + rank = 2 ⟹ \|Sel₂\| = 4（纯 Python 独立复算，数据锚点；证据块见本文件 G4 节）。 |
+| `BSD/Sha11_389.lean:467` | `RegHighPrecision389` | RegHighPrecision389 : Prop | Reg(389a1) = 0.15246017794314375162...（Sage 200 位，四源一致 ~10⁻¹⁹；G2a 判别 Reg 误差 不再主导）。 |
+| `BSD/Sha11_389.lean:470` | `reg_high_precision_389` | reg_high_precision_389 : RegHighPrecision389 | Reg 高精度挂账实例（Sage regulator(precision=200) + 高度配对 det，三方一致数值）。 |
 | `BSD/ShaFreeLayer.lean:167` | `card_square_of_nondegenerate_alternating` | card_square_of_nondegenerate_alternating {G : Type*} [AddCommGroup G] [Fintype G] | *Cassels 平方结论（axiom 挂账）**：非退化交错配对 ⟹ \|G\| 是平方。 数学内容：有限阿贝尔群 G 上的非退化交错配对 ⟹ \|G\| = k²。 经典证明：Sylow 分解 + 双曲分解归纳 \|G\| = \|⟨x⟩\|² · \|⟨x⟩^⊥/⟨x⟩\|。 （完整 Lean 真证列为阶段 E 后续工程项；此处挂账以闭合免费层陈述。） |
 | `BSD/ShaFreeLayer.lean:175` | `Ediv2_389` | Ediv2_389 : Type | E(K)/2E(K)（389a1，K = E[2] 分裂域）。数值：torsion 平凡 + rank 2 ⟹ \|E(K)/2E(K)\| = 2^2 = 4（LMFDB 389a1 + Probe389 三次域复算）。 |
 | `BSD/ShaFreeLayer.lean:176` | `Ediv2_389_group` | Ediv2_389_group : AddCommGroup Ediv2_389 | — |
@@ -1629,7 +1627,7 @@
 | `BSD/LeibnizThird.lean` | 209 | `82a079244de15c63` |
 | `BSD/MWFinite.lean` | 85 | `cde39e22f82842f1` |
 | `BSD/MWRankBridge.lean` | 62 | `3d5a91ca93c415dc` |
-| `BSD/Main.lean` | 323 | `d268e91e289f9d0b` |
+| `BSD/Main.lean` | 324 | `10b0608b25197d2c` |
 | `BSD/MellinTail.lean` | 175 | `627e8980ad28175c` |
 | `BSD/MordellWeil.lean` | 178 | `10a8d6c2d7fcecaf` |
 | `BSD/Numeric.lean` | 135 | `ddc8545f64f63c8d` |
@@ -1647,10 +1645,11 @@
 | `BSD/Probe5077/Probe5077.lean` | 317 | `9fc5c1c3641110dc` |
 | `BSD/Probe5077/_check_probe5077.lean` | 28 | `85c1f6c11c5620f3` |
 | `BSD/RankLedgerBridge.lean` | 42 | `b30cceb92a138ca4` |
+| `BSD/RankLower.lean` | 104 | `cd9a897575a6d90b` |
 | `BSD/RankTwo389.lean` | 101 | `7f3dcbbb895a360b` |
 | `BSD/SelmerDescent.lean` | 107 | `8de43ab5253d833c` |
 | `BSD/SelmerLayer.lean` | 101 | `2329c7c8c054e20a` |
-| `BSD/Sha11_389.lean` | 468 | `4398ed47a4d65160` |
+| `BSD/Sha11_389.lean` | 475 | `44fe3ce3cdb31a34` |
 | `BSD/ShaFreeLayer.lean` | 222 | `33e3db2b69d6d85a` |
 | `BSD/ShaPComponent.lean` | 119 | `cc8f5bb63e35cd59` |
 | `BSD/Stage2/RankTwoExclusion.lean` | 241 | `bca6d93451aa9b6f` |
