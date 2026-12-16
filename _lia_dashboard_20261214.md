@@ -1908,3 +1908,57 @@ Mathlib 现状：`Module.free_of_finite_type_torsion_free'` 只给 `M ⧸ torsio
 只给自由模的有限指数子群。**没有**「`#(M ⧸ n • ⊤) = n ^ finrank`」这种现成结论。
 两条候选路线都写在该文件末尾：分裂正合列 `0 → T → M → Q → 0` 后算 `Q/2Q`；
 或直接对 `Q ⧸ 2Q` 造满射到 `Fin r → ZMod 2` 走 `quotientKerEquivRange`。
+
+## §37 `#(E/2E) = 2^rank` 群论核落地：`card_quot_twoM` 成为定理（`BSD/TwoTorsionQuotient.lean`）
+
+### 37.1 拿到手的（`#print axioms` 全部只有 `propext, Classical.choice, Quot.sound`）
+
+| 条目 | 内容 |
+|---|---|
+| `add_self_zmod2` | `ZMod 2` 里 `a + a = 0`（`show (2 : ZMod 2) = 0 from by decide`） |
+| `modTwo b` | 坐标模 2 映射 `Q →ₗ[ℤ] (ι → ZMod 2)` |
+| `mem_ker_modTwo` | `ker (modTwo b) = 2Q`（双向都真） |
+| `surjective_modTwo` | 坐标模 2 满射 |
+| `card_quot_twoM_basis` | `#(Q/2Q) = 2 ^ #ι`（`Q ⧸ 2Q ≃ₗ (ι → ZMod 2)`） |
+| `card_quot_twoM_of_free` | `#(Q/2Q) = 2 ^ finrank ℤ Q`（自由有限生成） |
+| `card_quot_twoM` | `#(M/2M) = 2 ^ finrank ℤ (M ⧸ torsion)`（`M[2]=0`、`M` 有限生成、商模自由有限生成） |
+
+`lake build BSD` 全绿（8858 jobs），以上 7 条无一 `sorry`、无一新 `axiom`。
+
+### 37.2 数学：为什么 `M[2]=0` 就够了
+
+`2M = range (y ↦ y + y)`。若 `M[2] = 0`，则 `2M` 是「可除性」的唯一障碍：
+
+* 若 `n • x = 0`、`n ≠ 0`，对 `n` 强归纳（奇支用 `x = (k•x + k•x) + x` 拆一次、偶支直接归约），
+  得 `x ∈ 2M`——**不需要** `M` 有限生成，也不需要 `x` 阶有限；
+* 于是 `Submodule.torsion ℤ M ≤ 2M`，`2M` 在 `M ⧸ torsion` 里原样穿过；
+* `M ⧸ torsion` 有限生成自由 ⟹ `#(Q/2Q) = 2 ^ finrank ℤ Q`（坐标模 2）。
+
+### 37.3 吃亏的地方（诚实记）
+
+1. `[Module.Finite ℤ (M ⧸ torsion)]`、`[Module.Free ℤ (M ⧸ torsion)]` 现在是**显式假设**，
+   不是从 `[Module.Finite ℤ M]` 自动推出来的。缺的是 PID 结构定理那一侧（`ℤ` 上 fg 无挠 ⟹ 自由）；
+   `Module.free_of_finite_type_torsion_free'` 是 instance，但需要先有 `IsTorsionFree` 与 `Finite`
+   在同一 `Module` 实例下——两者都卡在下面这个坑上。
+2. **`ℤ` 商模的两个 `Module` 实例不等**（新坑，比 §36.3 更狠）：
+   `Quotient.module T` 与默认 `AddCommGroup.toIntModule` 连 `Semiring ℤ` 都不同
+   （`Int.instRing.toSemiring` vs `Int.instSemiring`），于是
+   `T.mkQ : M →ₗ[ℤ] M ⧸ T` 与「默认实例下的 `twoM (M ⧸ T)`」类型即撞车，
+   `have e : (Q ⧸ 2Q) ≃ₗ[ℤ] _` 也会因实例不等而 fail（`rfl` 不行、`exact` 不行）。
+   本轮绕法：**商商同构只在 `AddSubgroup` 层面做**——`QuotientAddGroup.quotientQuotientEquivQuotient`
+   不涉及 `Module` 实例，`twoM` 的两份（Submodule/AddSubgroup）在上面用 `mem_twoM` 逐点对齐即可。
+   另有两个必须记住的细节：
+   * `have e : (Q ⧸ 2Q) ≃ₗ[ℤ] _` 的类型注解里，`⧸` 的优先级比 `≃ₗ` 松，
+     不加括号会被读成 `Q ⧸ (2Q ≃ₗ …)`，报 `HasQuotient Q (Type _)`；
+   * `hmap` 的 `rw` 收尾后仍要补一句 `rfl`（两边表达式相同但不 defeq，`rw` 不自闭）。
+
+### 37.4 下一步
+
+1. 把 `[Module.Finite/Free (M ⧸ torsion)]` 从假设变成推论：路径是
+   `Module.Finite.of_surjective`（用自造的 `mq : M →ₗ[ℤ] M ⧸ T`，值域走默认实例，
+   `map_smul'` 用 `Int.cast_smul_eq_zsmul` + `QuotientAddGroup.mk_zsmul`）
+   → 再补 `IsPrincipalIdealRing ℤ` 的实例（本文件 import 链里缺，`Module.free_of_finite_type_torsion_free'` 因此 synth 失败）。
+2. `MWRank`（`ℚ ⊗[ℤ] MW389` 的 `Module.rank`）与 `Module.finrank ℤ (MW389 ⧸ torsion)`
+   的口径桥接，仍未做；两个「rank」现在不能混用。
+3. `SelmerLayer.sel2_rank_bound` 那条大 axiom 的退役前提是还差 **Kummer 单射**
+   `E(ℚ)/2E(ℚ) ↪ Sel₂`，群论这一半现在有了。
