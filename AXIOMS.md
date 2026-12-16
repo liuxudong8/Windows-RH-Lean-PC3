@@ -2,10 +2,10 @@
 
 **欠账 617 条**：手写假设 351 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`e2f4af6d`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`5341b6cc`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1168 个 `.lean` 文件，清单 sha256 `cb5ef8e946fb651ba3768e02fa82a5a4c10acb3c8f204e5627367adfc87102e0`
-生成时间：2026-12-16T12:27:15
+扫描：1168 个 `.lean` 文件，清单 sha256 `0ee728137427c2c02e3056fa95405b8da8e583e41ea403d6b77fe5c8728a5f99`
+生成时间：2026-12-16T19:09:07
 
 ## 这张表是什么，不是什么
 
@@ -1664,7 +1664,7 @@
 | `BSD/Turan2/Turan2Main.lean` | 177 | `85f12a24189d0a88` |
 | `BSD/Turan2/_probe_B.lean` | 10 | `76ebfb626ce648bf` |
 | `BSD/TwoDescent.lean` | 338 | `9d87f6db57e86707` |
-| `BSD/TwoTorsionQuotient.lean` | 274 | `190d996ec3cc03e3` |
+| `BSD/TwoTorsionQuotient.lean` | 284 | `7de02882a0656e60` |
 | `BSD/ZeroGap/ZeroGap.lean` | 183 | `fcbbb81f448d576b` |
 | `BSD/ZeroGap/_check_zero_gap.lean` | 26 | `a765ff7eff8aeebc` |
 | `BSD/_audit_20261127.lean` | 17 | `48bf559d15356f25` |
