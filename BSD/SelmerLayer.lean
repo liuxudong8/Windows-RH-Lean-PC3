@@ -69,12 +69,32 @@ axiom sha_p_descent_order (E : Type) (p : ℕ) :
 axiom sel_p_order_eq_p_pow_dim (E : Type) (p : ℕ) :
     ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E p
 
+/-- Ш[p] 至少含单位类：`#Ш[p] ≥ 1`。
+
+    2026-12-16：**新加，用来替换 `sel2_rank_bound` 那条 axiom**。理由见下方
+    `sel2_rank_bound` 的 docstring：上界本身是 `sha_p_descent_order` 的推论，
+    真正需要的外部输入只剩「Ш[p] 非空（0 在里面）」这一条，它比原来那条把
+    Kummer 像落进 Sel₂ 的全套局部条件都吞掉的 axiom 弱得多。 -/
+axiom ShaPOrder_pos (E : Type) (p : ℕ) : 0 < ShaPOrder E p
+
 /-- 2-descent 阶上界：E(ℚ) 无 2-扭 ⟹ 2^rank(E/ℚ) ≤ #Sel₂(E)。
     数学来源：0 → E(ℚ)/2E(ℚ) → Sel₂(E) → Ш[2] → 0，
     |E(ℚ)/2E(ℚ)| = 2^{rank + dim E(ℚ)[2]}；E(ℚ)[2] = 0 ⟹ 2^rank | #Sel₂。
     2026-12-01（C 收口）：**去掉 `K` 形参，秩固定按 ℚ 计**。原式 `∀E ∀K` 是假陈述
     （旧 docstring 自认：取 `K` = 大扩域时 `2^rank(E/K)` 可能超过 `#Sel₂(E/ℚ)`）。
-    收紧后该缺口消失；调用点（37a1、389a1）本就传 ℚ，语义不变。 -/
-axiom sel2_rank_bound (E : Type) : 2 ^ Rank E Rat ≤ SelPOrder E 2
+    收紧后该缺口消失；调用点（37a1、389a1）本就传 ℚ，语义不变。
+
+    2026-12-16（**降级为定理**）：原为 axiom。它其实是 `sha_p_descent_order` 的推论：
+    `#Ш[p] = #Sel_p / p^rank` 已是下降正合列 `0 → E/pE → Sel_p → Ш[p] → 0` 的阶形式
+    （Kummer 单射 + 余核 Ш[p] 一并编码），于是只需 `#Ш[p] ≥ 1`（单位类存在）即得
+    `p^rank ≤ #Sel_p`。故本条**不再单独挂账**，改由 `ShaPOrder_pos` 支撑。
+    注意：这不是"证出了 Kummer 单射"——`sha_p_descent_order` 仍然把正合列当作假设，
+    只是把重复记账的那一份去掉了。 -/
+theorem sel2_rank_bound (E : Type) : 2 ^ Rank E Rat ≤ SelPOrder E 2 := by
+  have h := sha_p_descent_order E 2
+  have hq : 0 < SelPOrder E 2 / 2 ^ Rank E Rat := by
+    rw [← h]
+    exact ShaPOrder_pos E 2
+  exact le_trans (Nat.le_mul_of_pos_right (2 ^ Rank E Rat) hq) (Nat.mul_div_le _ _)
 
 end BSD.SelmerLayer

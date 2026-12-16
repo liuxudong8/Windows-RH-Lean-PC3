@@ -2,10 +2,10 @@
 
 **欠账 617 条**：手写假设 351 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`0327ea72`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`7aea73cd`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1169 个 `.lean` 文件，清单 sha256 `3f762af2fa317f3871fe30e39d828c861a5f953d55cb3a8cfd9dd9bf9d06868d`
-生成时间：2026-12-16T19:42:49
+扫描：1169 个 `.lean` 文件，清单 sha256 `9e32e83497f9ad4e9992b603e5e82ea77db4a33b7fdb5c220762cd32902d88d5`
+生成时间：2026-12-16T20:10:43
 
 ## 这张表是什么，不是什么
 
@@ -236,7 +236,7 @@
 | `BSD/SelmerLayer.lean:52` | `sel_dim_eq_rank_add_sha_corank` | sel_dim_eq_rank_add_sha_corank (E : Type) (p : ℕ) : SelDim E p = Rank E Rat + ShaCorank E p | descent 序列（ℚ 侧）：0 → E(ℚ)⊗ℚ_p → Sel(ℚ,V_pE) → T_p(Ш)⊗ℚ_p → 0 的维数形式。 2026-12-01（C 收口）：**去掉 `K` 形参，秩固定按 ℚ 计**。原式 `SelDim E = Rank E K + ShaCorank E p` 对**所有** `K` 成立，形式上等价于 "秩不随扩域增长"（`E: y² = x³ − x` 在 ℚ(i) 上秩从 0 升到 2），真实对象 |
 | `BSD/SelmerLayer.lean:59` | `sha_p_descent_order` | sha_p_descent_order (E : Type) (p : ℕ) : ShaPOrder E p = SelPOrder E p / (p ^ Rank E Rat) | descent 正合列 0 → E(ℚ)/pE(ℚ) → Sel_p(E) → Ш[p] → 0 的阶形式： E[p](ℚ) = 0 时 E(ℚ)/pE(ℚ) ≅ (ℤ/p)^rank，故 #Ш[p] = #Sel_p / p^rank。 2026-12-01（C 收口）：去掉 `K` 形参。理由同上——右侧 `Rank E K` 随 `K` 变， 左侧 `ShaPOrder E p` 不变，`∀K` 形式为假。 |
 | `BSD/SelmerLayer.lean:69` | `sel_p_order_eq_p_pow_dim` | sel_p_order_eq_p_pow_dim (E : Type) (p : ℕ) : ShaCorank E p = 0 → SelPOrder E p = p ^ SelDim E p | Selmer 群阶与维数的桥（结构 axiom，定理级）：Ш 的 p-部分 corank = 0 时， #Sel_p = p^{dim Sel(ℚ,V_pE)}。 依据：E[p](ℚ) = 0 且 corank_{ℤ_p} Ш = 0 时，Sel_p(E) 是 F_p-向量空间、 且 Sel(V_pE) = Sel_p(E) ⊗ ℚ_p，故 #Sel_p = p^dim（Silverman X §4 / Greenberg 控制定理的有 |
-| `BSD/SelmerLayer.lean:78` | `sel2_rank_bound` | sel2_rank_bound (E : Type) : 2 ^ Rank E Rat ≤ SelPOrder E 2 | 2-descent 阶上界：E(ℚ) 无 2-扭 ⟹ 2^rank(E/ℚ) ≤ #Sel₂(E)。 数学来源：0 → E(ℚ)/2E(ℚ) → Sel₂(E) → Ш[2] → 0， \|E(ℚ)/2E(ℚ)\| = 2^{rank + dim E(ℚ)[2]}；E(ℚ)[2] = 0 ⟹ 2^rank \| #Sel₂。 2026-12-01（C 收口）：**去掉 `K` 形参，秩固定按 ℚ 计**。原式 `∀E ∀K` 是假陈述 （旧  |
+| `BSD/SelmerLayer.lean:78` | `ShaPOrder_pos` | ShaPOrder_pos (E : Type) (p : ℕ) : 0 < ShaPOrder E p | Ш[p] 至少含单位类：`#Ш[p] ≥ 1`。 2026-12-16：**新加，用来替换 `sel2_rank_bound` 那条 axiom**。理由见下方 `sel2_rank_bound` 的 docstring：上界本身是 `sha_p_descent_order` 的推论， 真正需要的外部输入只剩「Ш[p] 非空（0 在里面）」这一条，它比原来那条把 Kummer 像落进 Sel₂ 的全套局部条件都吞掉的 axiom 弱得多 |
 | `BSD/Sha11_389.lean:61` | `Ordinary11_389` | Ordinary11_389 : OrdinaryAt Curve389a1 11 | 389a1 在 11 有 good ordinary 归约（a₁₁ = −4 ≠ 0 mod 11）。 |
 | `BSD/Sha11_389.lean:64` | `ThetaOrderTwo389` | ThetaOrderTwo389 : Prop | ord_T Θ_{f/K} = 2：E/K 反cyclotomic p-adic L 函数在 T=0 二阶消失。 |
 | `BSD/Sha11_389.lean:69` | `theta_order_two_389` | theta_order_two_389 : ThetaOrderTwo389 | ord_T Θ_{f/K} = 2（数值证据见下"Sage Brandt module 复刻"证据块）： Sage 复刻独立判定 T⁰ = T¹ = 0、T² ≢ 0 (mod 11)，与 CH22 Table 1 靶（ord_T = 2）一致； 709a1 交叉复现。逐系数对靶未达成（f_E 归一化细节，论文未给）——不影响 ord_T 判定（结构性质）。 |
@@ -1648,7 +1648,7 @@
 | `BSD/Probe5077/_check_probe5077.lean` | 28 | `85c1f6c11c5620f3` |
 | `BSD/RankTwo389.lean` | 101 | `7f3dcbbb895a360b` |
 | `BSD/SelmerDescent.lean` | 107 | `8de43ab5253d833c` |
-| `BSD/SelmerLayer.lean` | 81 | `ac102e498039f86b` |
+| `BSD/SelmerLayer.lean` | 101 | `2329c7c8c054e20a` |
 | `BSD/Sha11_389.lean` | 468 | `4398ed47a4d65160` |
 | `BSD/ShaFreeLayer.lean` | 222 | `33e3db2b69d6d85a` |
 | `BSD/ShaPComponent.lean` | 119 | `cc8f5bb63e35cd59` |
