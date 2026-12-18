@@ -2,10 +2,10 @@
 
 **欠账 615 条**：手写假设 349 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 818 个快照与变体文件里的 4304 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`1bdedd81`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`e7057938`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1270 个 `.lean` 文件，清单 sha256 `ff929b068f9504e9b5858a10983abdc970da0eef9278c78d3fd3e54ddaf88a4e`
-生成时间：2026-12-19T06:11:16
+扫描：1271 个 `.lean` 文件，清单 sha256 `006539bb5eaca6c33a7a7af75ad55aaa4af4752575121f9197b3ab4c76a2f4ea`
+生成时间：2026-12-19T07:00:07
 
 ## 这张表是什么，不是什么
 
@@ -30,14 +30,14 @@
 |---|---|---|---|---|---|---|
 | `(root)/` | 99 | 0 | 0 | 14 | 0 | — |
 | `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 567 / 536 |
-| `BSD/` | 202 | 325 | 127 | 3 | 1 | 15 / 198 |
+| `BSD/` | 203 | 325 | 127 | 3 | 1 | 15 / 198 |
 | `OrderPreservingBijection/` | 144 | 16 | 0 | 115 | 4 | 55 / 1631 |
 | `QRH/` | 3 | 8 | 0 | 0 | 1 | 70 / 100 |
 | `_probe/` | 4 | 0 | 0 | 1 | 0 | — |
 | `archive/` | 0 | 0 | 0 | 0 | 0 | 111 / 1839 |
-| **合计** | **452** | **349** | **127** | **133** | **6** | **818 / 4304** |
+| **合计** | **453** | **349** | **127** | **133** | **6** | **818 / 4304** |
 
-**欠账 = 615 条**（452 个现行文件）。含历史快照共 4919 条 / 1270 个文件。
+**欠账 = 615 条**（453 个现行文件）。含历史快照共 4919 条 / 1271 个文件。
 
 ## 手写假设（349）
 
@@ -83,15 +83,14 @@
 | `BSD/LSeries5_43.lean:250` | `Lambda_E5_43` | Lambda_E5_43 (s : ℝ) : ℝ | — |
 | `BSD/LSeries5_43.lean:256` | `L_E5_series_split_43` | L_E5_series_split_43 (N : ℕ) : L_E5_43 1 = 2 * (∑ n ∈ Finset.range N, fE5_43 n) + 2 * ∑' n : ℕ, fE5_43 (n + N) | Dokchitser 反射公式 s = 1 的 N-截断等式（axiom，设计口径同 37 版）。 |
 | `BSD/LeibnizReduction.lean:203` | `L_fun_structure` | L_fun_structure : ∃ (L_E_fun : ℝ → ℝ) (L_EK_fun : ℝ → ℝ), L_EK_fun = (fun s => L_E_fun s * BSD.LSeries5.L_E5 s) ∧ | P* 对象的函数层结构（挂账 axiom，实现缺口）： 存在 C² 函数 L_E_fun（E/ℚ 的 L 函数）、L_EK_fun（E/K 的 L 函数）， L_EK_fun = L_E_fun · L_E5（Artin 分解恒等式，Main.lean 注释的"待证明"项）， 且 Positivity 的全部数值对象（中心值、一阶导、二阶导）都是这些函数在 s = 1 的对应值/导数值。 数学依据：模性（Wiles）+ 解析延拓 ⟹ 自 |
-| `BSD/Main.lean:93` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
-| `BSD/Main.lean:198` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
-| `BSD/Main.lean:223` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
-| `BSD/Main.lean:228` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
-| `BSD/Main.lean:241` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
-| `BSD/Main.lean:272` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
-| `BSD/Main.lean:304` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
-| `BSD/Main.lean:316` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
-| `BSD/MordellWeil.lean:175` | `mw_finite` | mw_finite : Module.Finite ℤ MW389 | *Mordell–Weil 定理（外部定理，挂账 axiom）**：`E(ℚ)` 是有限生成阿贝尔群。 本文件唯一的 axiom，断言的是一句标准数学陈述（不是"某个 `ℕ` 等于 2"）。 Mathlib 有了 Weil–Châtelet / 高度下降之后这条可退役。 |
+| `BSD/Main.lean:94` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
+| `BSD/Main.lean:199` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
+| `BSD/Main.lean:224` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
+| `BSD/Main.lean:229` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
+| `BSD/Main.lean:242` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
+| `BSD/Main.lean:273` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
+| `BSD/Main.lean:305` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
+| `BSD/Main.lean:317` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
 | `BSD/PStarOr/PStarOr.lean:61` | `formula_holds` | formula_holds : Prop | Flag: the refined BSD formula family (Channel A) holds. Carries no content here; the content lives in the Channel-A axiom layer. |
 | `BSD/PStarOr/PStarOr.lean:66` | `uncond_holds` | uncond_holds : Prop | Flag: the unconditional analytic structure family (Channel B) holds. Carries no content here; the content lives in the Channel-B axiom layer (theorem-level axioms only; GRH retired). |
 | `BSD/PStarOr/PStarOr.lean:69` | `formula_or_uncond` | formula_or_uncond : formula_holds ∨ uncond_holds | Immunity statement: P* needs only one of the two families. |
@@ -354,6 +353,7 @@
 | `BSD/SymmetryReduction.lean:74` | `sha_finite_E_of_rank_le_one` | sha_finite_E_of_rank_le_one : BSD.Positivity.zeroOrderE ≤ 1 → ShaFiniteE | Kolyvagin 有限性（ℚ 侧）：解析秩 ≤ 1 ⟹ Sha(E/ℚ) 有限。 |
 | `BSD/SymmetryReduction.lean:77` | `sha_finite_E5_of_rank_le_one` | sha_finite_E5_of_rank_le_one : BSD.Positivity.zeroOrderE5 ≤ 1 → ShaFiniteE5 | Kolyvagin 有限性（E⁵ 侧）：解析秩 ≤ 1 ⟹ Sha(E⁵/ℚ) 有限。 |
 | `BSD/SymmetryReduction.lean:82` | `sha_finite_EK_of_descent` | sha_finite_EK_of_descent : ShaFiniteE → ShaFiniteE5 → ShaFiniteEK | 二次 descent（挂账，数学定理）：两侧 Sha 有限 ⟹ Sha(E/K) 有限。 正合列 0 → Sel(E,ℚ,p^∞) → Sel(E/K,p^∞) → Sel(E⁵,ℚ,p^∞) → 0 （坏 p 处有限修正）；两侧有限性经正合列给出整体有限。 |
+| `BSD/WeakMWAxiom.lean:39` | `weakMW_389` | weakMW_389 : WeakMW | *389a1 的弱 Mordell–Weil（外部定理，挂账）**：`MW389 ⧸ 2·MW389` 有限。 换成 `Module.Finite ℤ MW389` 需要 2-下降 + 高度机器，后者已在本仓库做完 （`BSD.ParaFull.mw_finite_of_hquot`），故本文件只挂这一条。 |
 | `BSD/ZeroGap/ZeroGap.lean:51` | `Lambda` | Lambda : ℝ → ℝ | Complete L-function Λ(s) on the real axis (N^{s/2}·Γ(s)·L(s) for E/K; positive Γ/N-factors on the axis). |
 | `BSD/ZeroGap/ZeroGap.lean:55` | `c0` | c0 : ℝ | Central Taylor coefficient c₀ = Λ⁽ᵏ⁾(1)/k! at the rank-2 center (k = 2): c₀ = Λ″(1)/2. |
 | `BSD/ZeroGap/ZeroGap.lean:59` | `c0_pos` | c0_pos : 0 < c0 | Positivity of the central coefficient (component positivity: L″(E/K,1) > 0 — P*, unconditional channel). |
@@ -1686,10 +1686,10 @@
 | `BSD/LeibnizReduction.lean` | 361 | `35fb61deb1d5aa47` |
 | `BSD/LeibnizThird.lean` | 209 | `82a079244de15c63` |
 | `BSD/MWFinite.lean` | 85 | `cde39e22f82842f1` |
-| `BSD/MWRankBridge.lean` | 62 | `3d5a91ca93c415dc` |
-| `BSD/Main.lean` | 344 | `68e927c3ece54623` |
+| `BSD/MWRankBridge.lean` | 63 | `de36e59539591ea9` |
+| `BSD/Main.lean` | 345 | `3366a814e717a64e` |
 | `BSD/MellinTail.lean` | 175 | `627e8980ad28175c` |
-| `BSD/MordellWeil.lean` | 178 | `10a8d6c2d7fcecaf` |
+| `BSD/MordellWeil.lean` | 184 | `783c9f0f5ed1e8b3` |
 | `BSD/Numeric.lean` | 135 | `ddc8545f64f63c8d` |
 | `BSD/PStarOr/PStarOr.lean` | 111 | `3af695c86c5c89eb` |
 | `BSD/PStarOr/_check_p_star_or.lean` | 12 | `4faa8ea845491ef4` |
@@ -1732,7 +1732,8 @@
 | `BSD/Turan2/_probe_B.lean` | 10 | `76ebfb626ce648bf` |
 | `BSD/TwoDescent.lean` | 338 | `9d87f6db57e86707` |
 | `BSD/TwoTorsionQuotient.lean` | 284 | `7de02882a0656e60` |
-| `BSD/WeakMW.lean` | 75 | `567831374da0cb95` |
+| `BSD/WeakMW.lean` | 87 | `1730e723c6e33e67` |
+| `BSD/WeakMWAxiom.lean` | 42 | `0f8dedde1ccc598e` |
 | `BSD/ZeroGap/ZeroGap.lean` | 183 | `fcbbb81f448d576b` |
 | `BSD/ZeroGap/_check_zero_gap.lean` | 26 | `a765ff7eff8aeebc` |
 | `BSD/_audit_20261127.lean` | 17 | `48bf559d15356f25` |
