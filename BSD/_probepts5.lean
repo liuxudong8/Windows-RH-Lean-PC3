@@ -1,0 +1,9 @@
+import BSD.MordellWeil
+import Mathlib.LinearAlgebra.Dimension.Localization
+namespace Probe6
+#check @lift_le
+#check @lift_le_lift
+#check @Module.le_rank_iff_exists_finset
+#check @linearIndepOn_pair
+#check @linearIndependent_pair
+end Probe6

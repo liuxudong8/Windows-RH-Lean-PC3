@@ -1,0 +1,4 @@
+import BSD.DescentAssembly
+#print axioms BSD.DescentAssembly.module_finite_of_descent
+#print axioms BSD.DescentAssembly.exists_representatives_MW389_of_finite
+#print axioms BSD.DescentAssembly.mw_finite_of_height_auto

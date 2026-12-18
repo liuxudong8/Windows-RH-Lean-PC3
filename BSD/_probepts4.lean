@@ -1,0 +1,9 @@
+import BSD.MordellWeil
+import Mathlib.LinearAlgebra.Dimension.Localization
+namespace Probe5
+#check @Cardinal.lift_le_lift
+#check @lift_le_lift
+#check @LinearMap.lift_rank_le_of_injective
+#check @Module.rank_lt_aleph0
+#check @LinearMap.rank_le_of_injective
+end Probe5

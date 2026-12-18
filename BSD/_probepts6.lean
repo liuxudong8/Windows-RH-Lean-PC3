@@ -1,0 +1,10 @@
+import BSD.MordellWeil
+import Mathlib.LinearAlgebra.Dimension.Localization
+namespace Probe7
+#check @LinearIndependent.le_rank
+#check @LinearIndependent.rank_le
+#check @Fintype.linearIndependent_iff
+#check @linearIndependent_iff'
+#check @Cardinal.lift_natCast
+#check @Cardinal.mk_fin
+end Probe7
