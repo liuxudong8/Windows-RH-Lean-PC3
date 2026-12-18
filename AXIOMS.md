@@ -1,11 +1,11 @@
 # AXIOMS — 全库信任账（源码级）
 
-**欠账 615 条**：手写假设 349 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 773 个快照与变体文件里的 4259 条）。
+**欠账 615 条**：手写假设 349 / 编译期计算 127 / 退化证明 133 / 退化定义 6（不含 818 个快照与变体文件里的 4304 条）。
 
-生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`0de23410`
+生成命令：`python lia.py --emit-axioms .`　生成时 HEAD：`1bdedd81`
 （HEAD 只是地点标记：本文件自身不在那个提交里，认源码以清单 sha256 为准）
-扫描：1184 个 `.lean` 文件，清单 sha256 `1617f39b411b0758c3d6f3cadcbd586816d6d508a6d3f848f44f30e23185a848`
-生成时间：2026-12-18T19:39:27
+扫描：1270 个 `.lean` 文件，清单 sha256 `ff929b068f9504e9b5858a10983abdc970da0eef9278c78d3fd3e54ddaf88a4e`
+生成时间：2026-12-19T06:11:16
 
 ## 这张表是什么，不是什么
 
@@ -29,21 +29,21 @@
 | 目录 | 文件 | 手写假设 | 编译期计算 | 退化证明 | 退化定义 | 快照（文件/条） |
 |---|---|---|---|---|---|---|
 | `(root)/` | 99 | 0 | 0 | 14 | 0 | — |
-| `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 529 / 501 |
-| `BSD/` | 161 | 325 | 127 | 3 | 1 | 15 / 198 |
+| `A5CharQ5/` | 0 | 0 | 0 | 0 | 0 | 567 / 536 |
+| `BSD/` | 202 | 325 | 127 | 3 | 1 | 15 / 198 |
 | `OrderPreservingBijection/` | 144 | 16 | 0 | 115 | 4 | 55 / 1631 |
-| `QRH/` | 3 | 8 | 0 | 0 | 1 | 63 / 90 |
+| `QRH/` | 3 | 8 | 0 | 0 | 1 | 70 / 100 |
 | `_probe/` | 4 | 0 | 0 | 1 | 0 | — |
 | `archive/` | 0 | 0 | 0 | 0 | 0 | 111 / 1839 |
-| **合计** | **411** | **349** | **127** | **133** | **6** | **773 / 4259** |
+| **合计** | **452** | **349** | **127** | **133** | **6** | **818 / 4304** |
 
-**欠账 = 615 条**（411 个现行文件）。含历史快照共 4874 条 / 1184 个文件。
+**欠账 = 615 条**（452 个现行文件）。含历史快照共 4919 条 / 1270 个文件。
 
 ## 手写假设（349）
 
 > `axiom` / `constant`（无 `:=` 的 `opaque`）——把命题当输入收下
 >
-> 另有 1443 条位于历史快照中，不计入本表，见附录 B。
+> 另有 1451 条位于历史快照中，不计入本表，见附录 B。
 
 | 位置 | 名称 | 内容 | 作者注释 |
 |---|---|---|---|
@@ -83,14 +83,14 @@
 | `BSD/LSeries5_43.lean:250` | `Lambda_E5_43` | Lambda_E5_43 (s : ℝ) : ℝ | — |
 | `BSD/LSeries5_43.lean:256` | `L_E5_series_split_43` | L_E5_series_split_43 (N : ℕ) : L_E5_43 1 = 2 * (∑ n ∈ Finset.range N, fE5_43 n) + 2 * ∑' n : ℕ, fE5_43 (n + N) | Dokchitser 反射公式 s = 1 的 N-截断等式（axiom，设计口径同 37 版）。 |
 | `BSD/LeibnizReduction.lean:203` | `L_fun_structure` | L_fun_structure : ∃ (L_E_fun : ℝ → ℝ) (L_EK_fun : ℝ → ℝ), L_EK_fun = (fun s => L_E_fun s * BSD.LSeries5.L_E5 s) ∧ | P* 对象的函数层结构（挂账 axiom，实现缺口）： 存在 C² 函数 L_E_fun（E/ℚ 的 L 函数）、L_EK_fun（E/K 的 L 函数）， L_EK_fun = L_E_fun · L_E5（Artin 分解恒等式，Main.lean 注释的"待证明"项）， 且 Positivity 的全部数值对象（中心值、一阶导、二阶导）都是这些函数在 s = 1 的对应值/导数值。 数学依据：模性（Wiles）+ 解析延拓 ⟹ 自 |
-| `BSD/Main.lean:90` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
-| `BSD/Main.lean:195` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
-| `BSD/Main.lean:220` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
-| `BSD/Main.lean:225` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
-| `BSD/Main.lean:238` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
-| `BSD/Main.lean:269` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
-| `BSD/Main.lean:301` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
-| `BSD/Main.lean:313` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
+| `BSD/Main.lean:93` | `analyticRank` | analyticRank (E : Type) (K : Type) : ℕ | 解析秩：L(E,s) 在 s = 1 的零点阶（文档 4.3 口径）。 待证明：自守 L 函数完整理论（mathlib LSeries 尚未覆盖椭圆曲线）。 |
+| `BSD/Main.lean:198` | `analytic_rank_K_eq_one_of_LK_prime_ne_zero` | analytic_rank_K_eq_one_of_LK_prime_ne_zero : LK_prime ≠ 0 → analyticRank Curve37a1 KFive = 1 | — |
+| `BSD/Main.lean:223` | `InfinitePointWitness` | InfinitePointWitness (E : Type) (K : Type) : Prop | 无限阶点见证（数据锚点型命题，与 389a1 的 `PointsIndependent389` 同层）。 |
+| `BSD/Main.lean:228` | `rank_ge_one_of_infinite_point` | rank_ge_one_of_infinite_point (E : Type) (K : Type) : InfinitePointWitness E K → 1 ≤ EulerSystem.Rank E K | Mordell–Weil 结构事实（定理级挂账）：存在无限阶点 ⟹ rank ≥ 1。 依据：E(K) 有限生成 ⟹ E(K) ≅ ℤ^r ⊕ (tors)，无限阶点迫使 r ≥ 1。 与 389a1 的 `rank_ge_two_of_points` 同类，本处给 rank +1 的版本。 |
+| `BSD/Main.lean:241` | `has_infinite_point_37a1` | has_infinite_point_37a1 : InfinitePointWitness Curve37a1 ℚ | *37a1 的无限阶点锚点**：E(ℚ) ∋ P₀ = (0,0)，P₀ ≠ O 且无限阶。 证据链（第 1–2 步已是 `BSD.Count37a1` 的定理，不再外部数值）： 1. `BSD.Count37a1.nPoints_two : #E(𝔽₂) = 5`、`nPoints_three : #E(𝔽₃) = 7` （`native_decide` 枚举；Python 独立复核同值，a₂ = −2、a₃ = −3 与 `ap_E |
+| `BSD/Main.lean:272` | `sel2_order_two_37a1` | sel2_order_two_37a1 : Sha11_389.SelPOrder Curve37a1 2 = 2 | *数据锚点：\|Sel₂(37a1)\| = 2**（2-下降 Selmer 群的阶）。 依据：E(ℚ) ≅ ℤ（LMFDB 37.a1，生成元 (0,0)；`rank_E_Q_eq_one` 已给出秩 1 的组织形态） ⟹ \|E(ℚ)/2E(ℚ)\| = 2（无 2-扭，`E(ℚ)[2] = {O}`）；Ш(37a1)[2] = 0（Ш 对 37a1 平凡， 文献与数值一致）⟹ 正合列 `0 → E(ℚ)/2E(ℚ) → Sel₂ → Ш[ |
+| `BSD/Main.lean:304` | `rank_E5_Q_eq_zero_of_L_E5_ne_zero` | rank_E5_Q_eq_zero_of_L_E5_ne_zero : LSeries5.L_E5 1 ≠ 0 → mwRank Twist5 ℚ = 0 | rank E⁵(ℚ) = 0（文档 5.4(iv)，确定性判定）。 纯文献断言：Kolyvagin 的 Euler 系统定理 [Kolyvagin 1989]——E 是模椭圆曲线且 L(E,1) ≠ 0 ⟹ rank E(ℚ) = 0（且 Ш(E,ℚ) 有限）。 适用范围核验：E⁵ = 37a1 的 5-扭（N = 925 = 5²·37，ε = +1）由 BCDT 2001 全模性保证模性（无需半稳定；Kolyvagin 定理对模曲线 |
+| `BSD/Main.lean:316` | `twist_decomposition` | twist_decomposition : mwRank Curve37a1 KFive = mwRank Curve37a1 ℚ + mwRank Twist5 ℚ | 二次扭分解：rank E(K) = rank E(ℚ) + rank E⁵(ℚ)，K = ℚ(√5)（文档 2.1）。 证明（纸面）：E(K) 是有限生成 ℤ[Gal(K/ℚ)]-模，σ 生成 Gal ⟹ 特征空间分解 E(K) ⊗ ℚ ≅ E(ℚ) ⊗ ℚ ⊕ E⁵(ℚ) ⊗ ℚ（Silverman [8]）。 待证明：Mordell–Weil 群的 Galois 模结构（特征空间分解）。 |
 | `BSD/MordellWeil.lean:175` | `mw_finite` | mw_finite : Module.Finite ℤ MW389 | *Mordell–Weil 定理（外部定理，挂账 axiom）**：`E(ℚ)` 是有限生成阿贝尔群。 本文件唯一的 axiom，断言的是一句标准数学陈述（不是"某个 `ℕ` 等于 2"）。 Mathlib 有了 Weil–Châtelet / 高度下降之后这条可退役。 |
 | `BSD/PStarOr/PStarOr.lean:61` | `formula_holds` | formula_holds : Prop | Flag: the refined BSD formula family (Channel A) holds. Carries no content here; the content lives in the Channel-A axiom layer. |
 | `BSD/PStarOr/PStarOr.lean:66` | `uncond_holds` | uncond_holds : Prop | Flag: the unconditional analytic structure family (Channel B) holds. Carries no content here; the content lives in the Channel-B axiom layer (theorem-level axioms only; GRH retired). |
@@ -401,7 +401,7 @@
 
 > `native_decide` 一族——信任编译器，不是信任证明
 >
-> 另有 270 条位于历史快照中，不计入本表，见附录 B。
+> 另有 290 条位于历史快照中，不计入本表，见附录 B。
 
 | 位置 | 名称 | 内容 |
 |---|---|---|
@@ -537,7 +537,7 @@
 
 > `sorry` / `admit`——命题没被证，只被跳过
 >
-> 另有 2429 条位于历史快照中，不计入本表，见附录 B。
+> 另有 2445 条位于历史快照中，不计入本表，见附录 B。
 
 | 位置 | 名称 | 内容 |
 |---|---|---|
@@ -679,7 +679,7 @@
 
 > `:= 0 / True / trivial …` 常量冒充结构（启发式，需 elaboration 确认）
 >
-> 另有 117 条位于历史快照中，不计入本表，见附录 B。
+> 另有 118 条位于历史快照中，不计入本表，见附录 B。
 
 | 位置 | 名称 | 内容 | 作者注释 |
 |---|---|---|---|
@@ -879,6 +879,19 @@
 | `A5CharQ5/2026-12-15/TestNth7.lean` | 0 | 0 | 4 | 0 | 4 |
 | `A5CharQ5/2026-12-15/TestNth9.lean` | 0 | 0 | 2 | 0 | 2 |
 | `A5CharQ5/2026-12-15/probe_native_decide.lean` | 0 | 5 | 0 | 0 | 5 |
+| `A5CharQ5/2026-12-19/ConjClasses.lean` | 0 | 5 | 0 | 0 | 5 |
+| `A5CharQ5/2026-12-19/ProbeCare.lean` | 0 | 1 | 0 | 0 | 1 |
+| `A5CharQ5/2026-12-19/ProbeConj.lean` | 0 | 4 | 0 | 0 | 4 |
+| `A5CharQ5/2026-12-19/ProbeFive3.lean` | 0 | 1 | 0 | 0 | 1 |
+| `A5CharQ5/2026-12-19/ProbeSeg.lean` | 0 | 1 | 0 | 0 | 1 |
+| `A5CharQ5/2026-12-19/ProbeTwoTwo.lean` | 0 | 1 | 0 | 0 | 1 |
+| `A5CharQ5/2026-12-19/ProbeTwoTwoCount.lean` | 0 | 2 | 0 | 0 | 2 |
+| `A5CharQ5/2026-12-19/TestNth2.lean` | 0 | 0 | 1 | 0 | 1 |
+| `A5CharQ5/2026-12-19/TestNth3.lean` | 0 | 0 | 3 | 0 | 3 |
+| `A5CharQ5/2026-12-19/TestNth4.lean` | 0 | 0 | 5 | 0 | 5 |
+| `A5CharQ5/2026-12-19/TestNth7.lean` | 0 | 0 | 4 | 0 | 4 |
+| `A5CharQ5/2026-12-19/TestNth9.lean` | 0 | 0 | 2 | 0 | 2 |
+| `A5CharQ5/2026-12-19/probe_native_decide.lean` | 0 | 5 | 0 | 0 | 5 |
 | `BSD/20261007_2a_group_law/Main.lean` | 7 | 0 | 0 | 0 | 7 |
 | `BSD/20261008_pstar3_strict/Main.lean` | 7 | 0 | 0 | 0 | 7 |
 | `BSD/20261008_pstar3_strict/Positivity.lean` | 78 | 0 | 0 | 0 | 78 |
@@ -964,6 +977,9 @@
 | `QRH/2026-12-15/Probe_norm.lean` | 0 | 0 | 1 | 0 | 1 |
 | `QRH/2026-12-15/S7_1_Main.lean` | 7 | 0 | 0 | 1 | 8 |
 | `QRH/2026-12-15/S7_1_Stage3.lean` | 1 | 0 | 0 | 0 | 1 |
+| `QRH/2026-12-19/Probe_norm.lean` | 0 | 0 | 1 | 0 | 1 |
+| `QRH/2026-12-19/S7_1_Main.lean` | 7 | 0 | 0 | 1 | 8 |
+| `QRH/2026-12-19/S7_1_Stage3.lean` | 1 | 0 | 0 | 0 | 1 |
 | `archive/snapshots/qrh/2026-10-27/S7_1_Core.lean` | 1 | 0 | 0 | 0 | 1 |
 | `archive/snapshots/qrh/2026-10-27/S7_1_Main.lean` | 19 | 0 | 0 | 1 | 20 |
 | `archive/snapshots/qrh/2026-10-27/S7_1_Stage3.lean` | 8 | 0 | 0 | 0 | 8 |
@@ -1583,6 +1599,44 @@
 | `A5CharQ5/2026-12-15/probe_api.lean` | 16 | `1b22740fc8a8a67f` |
 | `A5CharQ5/2026-12-15/probe_group.lean` | 30 | `fd2647e23b8234bf` |
 | `A5CharQ5/2026-12-15/probe_native_decide.lean` | 20 | `48d498993720ede6` |
+| `A5CharQ5/2026-12-19/A5CharQ5.lean` | 4 | `225248539af6903f` |
+| `A5CharQ5/2026-12-19/A5Defs.lean` | 1890 | `16f0d19882294802` |
+| `A5CharQ5/2026-12-19/CharValues.lean` | 68 | `05bf266f1abcb271` |
+| `A5CharQ5/2026-12-19/ConjClasses.lean` | 998 | `8e879aa7f60d7977` |
+| `A5CharQ5/2026-12-19/ProbeCare.lean` | 29 | `51f2460a60f81824` |
+| `A5CharQ5/2026-12-19/ProbeCent.lean` | 64 | `660af129933e18e5` |
+| `A5CharQ5/2026-12-19/ProbeCharBridge.lean` | 65 | `e67f570cde3a5534` |
+| `A5CharQ5/2026-12-19/ProbeCharInv.lean` | 50 | `d82eabe202840943` |
+| `A5CharQ5/2026-12-19/ProbeConj.lean` | 26 | `17fc926b6cb826b6` |
+| `A5CharQ5/2026-12-19/ProbeCycle.lean` | 82 | `a572c029c24d9354` |
+| `A5CharQ5/2026-12-19/ProbeFinal.lean` | 113 | `242550ea989fb521` |
+| `A5CharQ5/2026-12-19/ProbeFive.lean` | 27 | `250d40cb0c549440` |
+| `A5CharQ5/2026-12-19/ProbeFive2.lean` | 64 | `ac1c0ee7eec0551e` |
+| `A5CharQ5/2026-12-19/ProbeFive3.lean` | 123 | `01876533d4321fde` |
+| `A5CharQ5/2026-12-19/ProbeKer.lean` | 31 | `23de6f0c05decb12` |
+| `A5CharQ5/2026-12-19/ProbeSeg.lean` | 197 | `d786fb08ce5173a8` |
+| `A5CharQ5/2026-12-19/ProbeSum.lean` | 54 | `040be881f5786f14` |
+| `A5CharQ5/2026-12-19/ProbeSwap.lean` | 26 | `013288f92bdff18c` |
+| `A5CharQ5/2026-12-19/ProbeThree.lean` | 14 | `f8f9896e331a3b4d` |
+| `A5CharQ5/2026-12-19/ProbeThreeCount.lean` | 53 | `056f6b057a15b063` |
+| `A5CharQ5/2026-12-19/ProbeToLin.lean` | 17 | `a7532ce505628620` |
+| `A5CharQ5/2026-12-19/ProbeTwoTwo.lean` | 109 | `61e421b619b794e5` |
+| `A5CharQ5/2026-12-19/ProbeTwoTwoCount.lean` | 57 | `e303d6e20fd37cef` |
+| `A5CharQ5/2026-12-19/TestNth.lean` | 20 | `0550d4b00ae2e783` |
+| `A5CharQ5/2026-12-19/TestNth10.lean` | 104 | `ebaeb8a2fa305340` |
+| `A5CharQ5/2026-12-19/TestNth2.lean` | 146 | `9ed4f84244152ee5` |
+| `A5CharQ5/2026-12-19/TestNth3.lean` | 139 | `2a37c7c9fa4d1854` |
+| `A5CharQ5/2026-12-19/TestNth4.lean` | 75 | `da07a4aa2a19136e` |
+| `A5CharQ5/2026-12-19/TestNth5.lean` | 55 | `d4dcea1018d5a50f` |
+| `A5CharQ5/2026-12-19/TestNth6.lean` | 55 | `ff0a42d7b51b81a5` |
+| `A5CharQ5/2026-12-19/TestNth7.lean` | 75 | `8a58abc49fca282b` |
+| `A5CharQ5/2026-12-19/TestNth8.lean` | 94 | `340059468a6c551a` |
+| `A5CharQ5/2026-12-19/TestNth9.lean` | 89 | `81ce069a5a2ad5bc` |
+| `A5CharQ5/2026-12-19/probe3.lean` | 93 | `9e89d3f3c29138e3` |
+| `A5CharQ5/2026-12-19/probe4.lean` | 29 | `c8dbf3633d5ab683` |
+| `A5CharQ5/2026-12-19/probe_api.lean` | 16 | `1b22740fc8a8a67f` |
+| `A5CharQ5/2026-12-19/probe_group.lean` | 30 | `fd2647e23b8234bf` |
+| `A5CharQ5/2026-12-19/probe_native_decide.lean` | 20 | `48d498993720ede6` |
 | `BSD.lean` | 23 | `b20fc09daab532c0` |
 | `BSD/20261007_2a_group_law/Main.lean` | 191 | `689c23f898d9a5bc` |
 | `BSD/20261007_2a_group_law/TwoDescent.lean` | 338 | `9d87f6db57e86707` |
@@ -1633,7 +1687,7 @@
 | `BSD/LeibnizThird.lean` | 209 | `82a079244de15c63` |
 | `BSD/MWFinite.lean` | 85 | `cde39e22f82842f1` |
 | `BSD/MWRankBridge.lean` | 62 | `3d5a91ca93c415dc` |
-| `BSD/Main.lean` | 341 | `2b25f517c631b8b3` |
+| `BSD/Main.lean` | 344 | `68e927c3ece54623` |
 | `BSD/MellinTail.lean` | 175 | `627e8980ad28175c` |
 | `BSD/MordellWeil.lean` | 178 | `10a8d6c2d7fcecaf` |
 | `BSD/Numeric.lean` | 135 | `ddc8545f64f63c8d` |
@@ -1678,10 +1732,26 @@
 | `BSD/Turan2/_probe_B.lean` | 10 | `76ebfb626ce648bf` |
 | `BSD/TwoDescent.lean` | 338 | `9d87f6db57e86707` |
 | `BSD/TwoTorsionQuotient.lean` | 284 | `7de02882a0656e60` |
+| `BSD/WeakMW.lean` | 75 | `567831374da0cb95` |
 | `BSD/ZeroGap/ZeroGap.lean` | 183 | `fcbbb81f448d576b` |
 | `BSD/ZeroGap/_check_zero_gap.lean` | 26 | `a765ff7eff8aeebc` |
 | `BSD/_audit_20261127.lean` | 17 | `48bf559d15356f25` |
 | `BSD/_audit_main.lean` | 6 | `d0ee8fa5966b2617` |
+| `BSD/_axcheck.lean` | 5 | `4a8b419531a41963` |
+| `BSD/_axcheck2.lean` | 3 | `a7ca4daec0440e1a` |
+| `BSD/_axcheck3.lean` | 4 | `a011425e248d8350` |
+| `BSD/_axcheck_da.lean` | 5 | `eb0ff12a771b20b8` |
+| `BSD/_axcheck_dg.lean` | 5 | `ff5297860ff7d6e3` |
+| `BSD/_axcheck_dup.lean` | 6 | `db26de2bb2021074` |
+| `BSD/_axcheck_hd.lean` | 5 | `beed43ddd1539516` |
+| `BSD/_axcheck_hd2.lean` | 4 | `a2d07f4d95c8c086` |
+| `BSD/_axcheck_hn.lean` | 4 | `f14dccefa27a50a9` |
+| `BSD/_axcheck_para.lean` | 14 | `fb299f75f93c1aca` |
+| `BSD/_axcheck_pf.lean` | 12 | `4adc477a64d7adf2` |
+| `BSD/_axcheck_pp.lean` | 7 | `475e797d80bce99b` |
+| `BSD/_axcheck_rb.lean` | 8 | `5898b6640c456531` |
+| `BSD/_axcheck_rl.lean` | 5 | `10212d77ff19c79d` |
+| `BSD/_axcheck_s2.lean` | 3 | `ddae45b75e3a5b94` |
 | `BSD/_check_1a.lean` | 5 | `169e0197281990b8` |
 | `BSD/_check_1b.lean` | 178 | `9eeb0e81eea8b77f` |
 | `BSD/_check_1b2.lean` | 104 | `69729861f40bdbe2` |
@@ -1691,6 +1761,7 @@
 | `BSD/_check_2b_ax.lean` | 10 | `3667e8975f4d41e8` |
 | `BSD/_check_43a1.lean` | 26 | `948c4ad9c43185af` |
 | `BSD/_check_E1nonneg.lean` | 13 | `cee09f14a1a2b8ce` |
+| `BSD/_check_addsub.lean` | 11 | `ae024d0cddb0573e` |
 | `BSD/_check_axioms.lean` | 8 | `3eb5ca445535542d` |
 | `BSD/_check_bidegree11.lean` | 7 | `be995d40beaa52a4` |
 | `BSD/_check_bsd.lean` | 6 | `226daaf38169aa65` |
@@ -1724,6 +1795,8 @@
 | `BSD/_check_leibniz_third.lean` | 10 | `c4a0989ff46cc2cb` |
 | `BSD/_check_ls5.lean` | 7 | `a09f0d7b3bbbf623` |
 | `BSD/_check_mw.lean` | 10 | `fb599c30dfbb889c` |
+| `BSD/_check_mw2.lean` | 7 | `c76ac259824895d2` |
+| `BSD/_check_mw3.lean` | 8 | `7e60dd63d67072d8` |
 | `BSD/_check_nonneg.lean` | 8 | `ffce111b9d93035f` |
 | `BSD/_check_parallelogram.lean` | 7 | `2b977a1f92b5731c` |
 | `BSD/_check_pi.lean` | 22 | `96d26c51d8a589be` |
@@ -1754,7 +1827,29 @@
 | `BSD/_probe_exclusion.lean` | 13 | `3d0160faf4a1f507` |
 | `BSD/_probe_nat_sq.lean` | 22 | `94bd1f950f51b0fb` |
 | `BSD/_probe_pow.lean` | 7 | `3b04113c0d542e9c` |
+| `BSD/_probebridge.lean` | 35 | `3c7e38e71429dbdf` |
+| `BSD/_probeite.lean` | 11 | `d5e8bb332444c8f9` |
+| `BSD/_probepts.lean` | 25 | `039661ef844947a7` |
+| `BSD/_probepts2.lean` | 15 | `781c2387d6f58e17` |
+| `BSD/_probepts3.lean` | 14 | `d2fdeebf3cac957b` |
+| `BSD/_probepts4.lean` | 10 | `08662b07588e38a6` |
+| `BSD/_probepts5.lean` | 10 | `5e172a4c3073c4a2` |
+| `BSD/_probepts6.lean` | 11 | `d4bd1633a5578f4c` |
+| `BSD/_probepts7.lean` | 6 | `7ff5a9bca0da9f35` |
+| `BSD/_probepts8.lean` | 26 | `1eef1759938dfd2d` |
+| `BSD/_probepts9.lean` | 25 | `cbac20838d5687e3` |
+| `BSD/_t1.lean` | 4 | `d1a7482e357999e6` |
+| `BSD/_t2.lean` | 7 | `7c19a9e44c45de24` |
+| `BSD/_t3.lean` | 4 | `ab4421b2e365ab6a` |
+| `BSD/_t4.lean` | 9 | `30ce29b5e8abb18f` |
 | `BSD/_t43.lean` | 18 | `02b02a483583faa2` |
+| `BSD/_t5.lean` | 19 | `93bafdd092f74541` |
+| `BSD/_t_deg.lean` | 13 | `d28b1df4937445d3` |
+| `BSD/_t_ev.lean` | 12 | `1d458894abc16981` |
+| `BSD/_t_hom.lean` | 23 | `711ec8a5dd94164b` |
+| `BSD/_t_mw.lean` | 10 | `eeaadec7f0e1e324` |
+| `BSD/_t_rb.lean` | 16 | `73370ad39507db91` |
+| `BSD/_t_ring.lean` | 5 | `3aaa820d00ca84d6` |
 | `BSD/aE389_table.lean` | 809 | `257ee62a71b3cf81` |
 | `BSD/aE5_table.lean` | 807 | `57da49af1040379f` |
 | `BSD/aE5_table_43.lean` | 807 | `dcff6f050cc3dde6` |
@@ -2028,6 +2123,13 @@
 | `QRH/2026-12-15/S7_1_Main.lean` | 1942 | `b6c87dd74f126a9d` |
 | `QRH/2026-12-15/S7_1_Stage3.lean` | 2145 | `7b51405d26740aa5` |
 | `QRH/2026-12-15/Test_import.lean` | 38 | `0d85736542ff4bb3` |
+| `QRH/2026-12-19/Dbg_Khat.lean` | 630 | `4ae52521f0bc65a3` |
+| `QRH/2026-12-19/Probe_f0.lean` | 27 | `28bae8b77530e823` |
+| `QRH/2026-12-19/Probe_norm.lean` | 26 | `ff1f2b3a6a5de79a` |
+| `QRH/2026-12-19/S7_1_Core.lean` | 1216 | `66a29eac747724f3` |
+| `QRH/2026-12-19/S7_1_Main.lean` | 1942 | `b6c87dd74f126a9d` |
+| `QRH/2026-12-19/S7_1_Stage3.lean` | 2145 | `7b51405d26740aa5` |
+| `QRH/2026-12-19/Test_import.lean` | 38 | `0d85736542ff4bb3` |
 | `QRH/S7_1_Core.lean` | 1216 | `66a29eac747724f3` |
 | `QRH/S7_1_Main.lean` | 1942 | `b6c87dd74f126a9d` |
 | `QRH/S7_1_Stage3.lean` | 2145 | `7b51405d26740aa5` |
